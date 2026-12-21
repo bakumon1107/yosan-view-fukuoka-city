@@ -182,8 +182,13 @@ def build_flows(general: list[dict], gf_rows: list[dict], table: dict, fails: li
     return flows
 
 
-def build_supplementary_flows(rows: list[dict], table: dict) -> tuple[list[dict] | None, list[str]]:
-    """補正の回の「歳入の款 → 財源」の帯（額は増減で符号あり。設計: docs/local-gov/tasks/20261204_1614_かんたんの図を補正後に広げる設計.md 2章）。"""
+def build_supplementary_flows(
+    rows: list[dict],
+    table: dict,
+    general_overrides: dict[int, int] | None = None,
+) -> tuple[list[dict] | None, list[str]]:
+    """補正の回の「歳入の款 → 財源」の帯（額は増減で符号あり。設計: docs/local-gov/tasks/20261204_1614_かんたんの図を補正後に広げる設計.md 2章）。
+    general_overrides: 補正説明書の注に明記された「款番号 → 一般財源額（円）」の明示指定（残りは mapping または other）。"""
     general = [r for r in rows if r["account"] == "general"]
     problems: list[str] = []
     kan_name: dict[int, str] = {}
@@ -218,9 +223,14 @@ def build_supplementary_flows(rows: list[dict], table: dict) -> tuple[list[dict]
         return None, problems
     left = dict(want)
     flows = []
+    overrides = general_overrides or {}
     for k in sorted(kan_total):
         name, v = kan_name[k], kan_total[k]
-        if name in mapping:
+        if k in overrides:
+            gen_v = overrides[k]
+            rest_f = mapping.get(name, "other")
+            parts = [("general", gen_v), (rest_f, v - gen_v)]
+        elif name in mapping:
             f = mapping[name]
             part = (1 if v > 0 else -1) * min(abs(v), abs(left[f])) if v * left[f] > 0 else 0
             left[f] -= part

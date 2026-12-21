@@ -5,6 +5,8 @@ import path from 'node:path';
 import { validateAgainstIndex, validateBudgetFile, validateFiscalFile, validateFundsFile } from '@/app/lib/local-gov/validate';
 import { simpleDisplay } from '@/app/lib/local-gov/graph-view';
 import { previousBoxValues, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
+import { composeLatest } from '@/app/lib/local-gov/supplement';
+import { supplementDiffTree, withoutZero } from '@/app/lib/local-gov/supplement-diff';
 import { fundProfiles, fundRows } from '@/app/lib/local-gov/funds';
 import type { LocalBudgetFile, LocalFiscalFile, LocalFundsFile, LocalGovIndex } from '@/types/local-gov';
 
@@ -88,4 +90,26 @@ test('福岡市の財政の指標データ（H28〜R7・20政令市比較）が�
     assert.equal(ind.values[ind.values.length - 1].year, 2025);
   }
   assert.equal(fiscal.indicators.find(i => i.key === 'future_burden')?.threshold, 350);
+});
+
+test('福岡市の R8 6月補正データが検証を通り、補正後3列のかんたん図と増減の表が作れる', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  const initial = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-initial.json'), 'utf-8')) as LocalBudgetFile;
+  const sup = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-supplementary-1.json'), 'utf-8')) as LocalBudgetFile;
+
+  assert.deepEqual(validateBudgetFile(sup).errors, []);
+  assert.deepEqual(validateAgainstIndex(sup, index, '2026-supplementary-1.json'), []);
+
+  const composed = composeLatest(initial, [sup]);
+  assert.ok(composed.composed?.flows);
+  const disp = simpleDisplay(composed, 'general', 0, '国県支出金');
+  assert.ok(disp.fundingColors);
+  assert.equal(disp.graph.totals.gross, 1_132_170_016_000);
+
+  const tree = withoutZero(supplementDiffTree(composed, { side: 'expense', byAccount: false }));
+  assert.equal(tree.length, 3);
+  assert.equal(
+    tree.reduce((s, n) => s + (n.after - n.before), 0),
+    359_016_000
+  );
 });

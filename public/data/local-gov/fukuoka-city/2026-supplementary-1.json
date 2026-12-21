@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "year": 2026,
+  "year_label": "令和8年度",
+  "basis": "supplementary",
+  "granularity": "kan",
+  "supplementary": {
+    "round": "6月補正",
+    "kind": "定例"
+  },
+  "unit_source": "千円",
+  "accounts": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "一般会計"
+    }
+  ],
+  "rows": [
+    {
+      "id": "general/revenue/19",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 19,
+        "name": "県支出金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 62697122000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 53352000,
+        "src": "text"
+      },
+      "after": {
+        "v": 62750474000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/21",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 21,
+        "name": "寄附金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 4307015000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 96000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 4403015000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/22",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 22,
+        "name": "繰入金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 20902814000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 60664000,
+        "src": "text"
+      },
+      "after": {
+        "v": 20963478000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 53102333000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 149000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 53251333000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "general/expense/4",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 4,
+        "name": "保健福祉費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 263476880000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 80000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 263556880000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 96000000,
+          "src": "text"
+        },
+        "general": {
+          "v": -16000000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "general/expense/6",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 6,
+        "name": "農林水産業費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 9581807000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 80025000,
+        "src": "text"
+      },
+      "after": {
+        "v": 9661832000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 53352000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 26673000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "general/expense/7",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 7,
+        "name": "経済観光文化費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 175146143000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 198991000,
+        "src": "text"
+      },
+      "after": {
+        "v": 175345134000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 149000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 49991000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "supplementary_flows": [
+    {
+      "kan": 19,
+      "kan_name": "県支出金",
+      "funding": "national",
+      "amount": 53352000
+    },
+    {
+      "kan": 21,
+      "kan_name": "寄附金",
+      "funding": "other",
+      "amount": 96000000
+    },
+    {
+      "kan": 22,
+      "kan_name": "繰入金",
+      "funding": "general",
+      "amount": 60664000
+    },
+    {
+      "kan": 25,
+      "kan_name": "市債",
+      "funding": "bond",
+      "amount": 149000000
+    }
+  ],
+  "checks": {
+    "rows": 7,
+    "all_ok": 7,
+    "rules": {
+      "funding": 3,
+      "before_plus_amount": 7
+    },
+    "external": {
+      "補正前_当初予算": "全41款 一致",
+      "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
+    }
+  }
+}

@@ -128,5 +128,15 @@
     "use": [
       "fund"
     ]
+  },
+  {
+    "id": "r8-hosei-6gatsu",
+    "title": "令和8年度6月 一般会計及び特別会計補正予算案説明書",
+    "url": "https://www.city.fukuoka.lg.jp/shisei/zaisei-kifu/zaisei-yosan/yosan-r08.html",
+    "sha256": "2d59c9fb936436b9c221c7ca51bd41114528b05de4ca4d847f12cf93041b6dc5",
+    "retrieved": "2026-12-04",
+    "use": [
+      "supplementary"
+    ]
   }
 ]

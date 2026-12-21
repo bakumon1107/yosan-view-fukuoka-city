@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "peer_group": {
+    "label": "20政令市",
+    "count": 20
+  },
+  "indicators": [
+    {
+      "key": "fiscal_capacity",
+      "label": "財政力指数",
+      "unit": "",
+      "good": "high",
+      "threshold": null,
+      "values": [
+        {
+          "year": 2016,
+          "value": 0.89,
+          "median": 0.89,
+          "rank": 10,
+          "of": 20,
+          "source": "h28-shihyo-seirei"
+        },
+        {
+          "year": 2017,
+          "value": 0.89,
+          "median": 0.89,
+          "rank": 10,
+          "of": 20,
+          "source": "h29-shihyo-seirei"
+        },
+        {
+          "year": 2018,
+          "value": 0.89,
+          "median": 0.885,
+          "rank": 10,
+          "of": 20,
+          "source": "h30-shihyo-seirei"
+        },
+        {
+          "year": 2019,
+          "value": 0.89,
+          "median": 0.88,
+          "rank": 8,
+          "of": 20,
+          "source": "r1-shihyo-seirei"
+        },
+        {
+          "year": 2020,
+          "value": 0.89,
+          "median": 0.875,
+          "rank": 8,
+          "of": 20,
+          "source": "r2-shihyo-seirei"
+        },
+        {
+          "year": 2021,
+          "value": 0.88,
+          "median": 0.855,
+          "rank": 8,
+          "of": 20,
+          "source": "r3-shihyo-seirei"
+        },
+        {
+          "year": 2022,
+          "value": 0.88,
+          "median": 0.84,
+          "rank": 8,
+          "of": 20,
+          "source": "r4-shihyo-seirei"
+        },
+        {
+          "year": 2023,
+          "value": 0.87,
+          "median": 0.82,
+          "rank": 8,
+          "of": 20,
+          "source": "r5-shihyo-seirei"
+        },
+        {
+          "year": 2024,
+          "value": 0.87,
+          "median": 0.815,
+          "rank": 7,
+          "of": 20,
+          "source": "r6-shihyo-seirei"
+        },
+        {
+          "year": 2025,
+          "value": 0.86,
+          "median": 0.795,
+          "rank": 7,
+          "of": 20,
+          "source": "r7-shihyo-seirei"
+        }
+      ]
+    },
+    {
+      "key": "current_balance",
+      "label": "経常収支比率",
+      "unit": "%",
+      "good": "low",
+      "threshold": null,
+      "values": [
+        {
+          "year": 2016,
+          "value": 94.3,
+          "median": 97.65,
+          "rank": 5,
+          "of": 20,
+          "source": "h28-shihyo-seirei"
+        },
+        {
+          "year": 2017,
+          "value": 92.5,
+          "median": 97.8,
+          "rank": 5,
+          "of": 20,
+          "source": "h29-shihyo-seirei"
+        },
+        {
+          "year": 2018,
+          "value": 91.9,
+          "median": 97.7,
+          "rank": 4,
+          "of": 20,
+          "source": "h30-shihyo-seirei"
+        },
+        {
+          "year": 2019,
+          "value": 92.9,
+          "median": 98.6,
+          "rank": 4,
+          "of": 20,
+          "source": "r1-shihyo-seirei"
+        },
+        {
+          "year": 2020,
+          "value": 93.8,
+          "median": 97.55,
+          "rank": 4,
+          "of": 20,
+          "source": "r2-shihyo-seirei"
+        },
+        {
+          "year": 2021,
+          "value": 90.3,
+          "median": 93.5,
+          "rank": 5,
+          "of": 20,
+          "source": "r3-shihyo-seirei"
+        },
+        {
+          "year": 2022,
+          "value": 93.6,
+          "median": 97.0,
+          "rank": 6,
+          "of": 20,
+          "source": "r4-shihyo-seirei"
+        },
+        {
+          "year": 2023,
+          "value": 94.1,
+          "median": 96.5,
+          "rank": 6,
+          "of": 20,
+          "source": "r5-shihyo-seirei"
+        },
+        {
+          "year": 2024,
+          "value": 93.6,
+          "median": 98.2,
+          "rank": 4,
+          "of": 20,
+          "source": "r6-shihyo-seirei"
+        },
+        {
+          "year": 2025,
+          "value": 92.1,
+          "median": 97.45,
+          "rank": 3,
+          "of": 20,
+          "source": "r7-shihyo-seirei"
+        }
+      ]
+    },
+    {
+      "key": "debt_service",
+      "label": "実質公債費比率",
+      "unit": "%",
+      "good": "low",
+      "threshold": 25.0,
+      "values": [
+        {
+          "year": 2016,
+          "value": 12.2,
+          "median": 8.85,
+          "rank": 15,
+          "of": 20,
+          "source": "h28-shihyo-seirei"
+        },
+        {
+          "year": 2017,
+          "value": 11.7,
+          "median": 7.8,
+          "rank": 15,
+          "of": 20,
+          "source": "h29-shihyo-seirei"
+        },
+        {
+          "year": 2018,
+          "value": 11.0,
+          "median": 7.25,
+          "rank": 15,
+          "of": 20,
+          "source": "h30-shihyo-seirei"
+        },
+        {
+          "year": 2019,
+          "value": 10.2,
+          "median": 6.5,
+          "rank": 15,
+          "of": 20,
+          "source": "r1-shihyo-seirei"
+        },
+        {
+          "year": 2020,
+          "value": 9.7,
+          "median": 6.3,
+          "rank": 14,
+          "of": 20,
+          "source": "r2-shihyo-seirei"
+        },
+        {
+          "year": 2021,
+          "value": 8.8,
+          "median": 6.7,
+          "rank": 14,
+          "of": 20,
+          "source": "r3-shihyo-seirei"
+        },
+        {
+          "year": 2022,
+          "value": 8.4,
+          "median": 6.55,
+          "rank": 13,
+          "of": 20,
+          "source": "r4-shihyo-seirei"
+        },
+        {
+          "year": 2023,
+          "value": 8.0,
+          "median": 6.2,
+          "rank": 13,
+          "of": 20,
+          "source": "r5-shihyo-seirei"
+        },
+        {
+          "year": 2024,
+          "value": 7.7,
+          "median": 6.0,
+          "rank": 13,
+          "of": 20,
+          "source": "r6-shihyo-seirei"
+        },
+        {
+          "year": 2025,
+          "value": 6.9,
+          "median": 6.1,
+          "rank": 13,
+          "of": 20,
+          "source": "r7-shihyo-seirei"
+        }
+      ]
+    },
+    {
+      "key": "future_burden",
+      "label": "将来負担比率",
+      "unit": "%",
+      "good": "low",
+      "threshold": 350.0,
+      "values": [
+        {
+          "year": 2016,
+          "value": 152.7,
+          "median": 113.4,
+          "rank": 15,
+          "of": 20,
+          "source": "h28-shihyo-seirei"
+        },
+        {
+          "year": 2017,
+          "value": 135.5,
+          "median": 111.4,
+          "rank": 14,
+          "of": 20,
+          "source": "h29-shihyo-seirei"
+        },
+        {
+          "year": 2018,
+          "value": 123.2,
+          "median": 101.05,
+          "rank": 14,
+          "of": 20,
+          "source": "h30-shihyo-seirei"
+        },
+        {
+          "year": 2019,
+          "value": 112.3,
+          "median": 91.8,
+          "rank": 12,
+          "of": 20,
+          "source": "r1-shihyo-seirei"
+        },
+        {
+          "year": 2020,
+          "value": 107.1,
+          "median": 87.8,
+          "rank": 12,
+          "of": 20,
+          "source": "r2-shihyo-seirei"
+        },
+        {
+          "year": 2021,
+          "value": 82.9,
+          "median": 71.0,
+          "rank": 11,
+          "of": 20,
+          "source": "r3-shihyo-seirei"
+        },
+        {
+          "year": 2022,
+          "value": 74.3,
+          "median": 67.6,
+          "rank": 11,
+          "of": 20,
+          "source": "r4-shihyo-seirei"
+        },
+        {
+          "year": 2023,
+          "value": 66.9,
+          "median": 64.75,
+          "rank": 11,
+          "of": 20,
+          "source": "r5-shihyo-seirei"
+        },
+        {
+          "year": 2024,
+          "value": 58.8,
+          "median": 61.65,
+          "rank": 10,
+          "of": 20,
+          "source": "r6-shihyo-seirei"
+        },
+        {
+          "year": 2025,
+          "value": 50.4,
+          "median": 56.3,
+          "rank": 10,
+          "of": 20,
+          "source": "r7-shihyo-seirei"
+        }
+      ]
+    }
+  ]
+}

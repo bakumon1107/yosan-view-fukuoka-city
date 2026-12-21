@@ -17,18 +17,24 @@ const MEDIAN = '#9ca3af';
 const H = 150;
 const PAD = { l: 44, r: 52, t: 12, b: 24 };
 
-/** 画面の一言の説明（設計 4.1） */
-const ABOUT: Record<FiscalIndicator['key'], string> = {
-  fiscal_capacity: '標準的な行政に要るお金のうち、県の税などでまかなえる割合（3年平均）。1 に近いほど自前でまかなえます',
-  current_balance:
-    '毎年入るお金のうち、人件費・社会保障・借金の返済など毎年決まって出ていくお金に回る割合。高いほど自由に使える分が少なくなります',
-  debt_service: '収入に対する借金の返済の重さ（3年平均）。25% を超えると早期健全化の対象になります',
-  future_burden: '収入に対する、県債の残高など将来払う負担の重さ。400% を超えると早期健全化の対象になります',
-};
+/** 画面の一言の説明（設計 4.1）。自治体種別・早期健全化基準に合わせて組み立てる */
+function aboutIndicator(ind: FiscalIndicator, govKind: 'prefecture' | 'municipality'): string {
+  const isMuni = govKind === 'municipality';
+  if (ind.key === 'fiscal_capacity') {
+    return `標準的な行政に要るお金のうち、${isMuni ? '市' : '県'}の税などでまかなえる割合（3年平均）。1 に近いほど自前でまかなえます`;
+  }
+  if (ind.key === 'current_balance') {
+    return '毎年入るお金のうち、人件費・社会保障・借金の返済など毎年決まって出ていくお金に回る割合。高いほど自由に使える分が少なくなります';
+  }
+  if (ind.key === 'debt_service') {
+    return `収入に対する借金の返済の重さ（3年平均）。${ind.threshold ?? 25}% を超えると早期健全化の対象になります`;
+  }
+  return `収入に対する、${isMuni ? '市債' : '県債'}の残高など将来払う負担の重さ。${ind.threshold ?? (isMuni ? 350 : 400)}% を超えると早期健全化の対象になります`;
+}
 
 const DIRECTION_LABEL = { better: '前の年度より良くなった', worse: '前の年度より悪くなった', same: '前の年度と同じ' } as const;
 
-function MiniChart({ ind }: { ind: FiscalIndicator }) {
+function MiniChart({ ind, govName, peerLabel }: { ind: FiscalIndicator; govName: string; peerLabel: string }) {
   const { ref, width } = useElementWidth<HTMLDivElement>(320);
   const [active, setActive] = useState<number | null>(null);
   const vs = [...ind.values].sort((a, b) => a.year - b.year);
@@ -51,7 +57,7 @@ function MiniChart({ ind }: { ind: FiscalIndicator }) {
   return (
     // 測る枠は中身で広がらないようにする（広がると、その幅を測って図を描き、また広がる）
     <div ref={ref} className="relative w-full min-w-0 overflow-hidden">
-      <svg width={W} height={H} role="group" aria-label={`${ind.label}の推移（福岡県と47都道府県の中央値）`} className="block">
+      <svg width={W} height={H} role="group" aria-label={`${ind.label}の推移（${govName}と${peerLabel}の中央値）`} className="block">
         {[lo, hi].map((t, i) => (
           <g key={i}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} className="stroke-mirai-border" strokeWidth={1} />
@@ -117,7 +123,17 @@ function MiniChart({ ind }: { ind: FiscalIndicator }) {
   );
 }
 
-export function FiscalIndicators({ file }: { file: LocalFiscalFile }) {
+export function FiscalIndicators({
+  file,
+  govName = '福岡県',
+  govKind = 'prefecture',
+}: {
+  file: LocalFiscalFile;
+  govName?: string;
+  govKind?: 'prefecture' | 'municipality';
+}) {
+  const peerLabel = file.peer_group?.label ?? '47都道府県';
+  const peerCount = file.peer_group?.count ?? 47;
   const years = [...new Set(file.indicators.flatMap(i => i.values.map(v => v.year)))].sort((a, b) => a - b);
   return (
     <div className="space-y-3">
@@ -127,13 +143,13 @@ export function FiscalIndicators({ file }: { file: LocalFiscalFile }) {
           <svg width="18" height="8" aria-hidden="true">
             <line x1="0" y1="4" x2="18" y2="4" stroke={LINE} strokeWidth="2" />
           </svg>
-          福岡県
+          {govName}
         </span>
         <span className="inline-flex items-center gap-1">
           <svg width="18" height="8" aria-hidden="true">
             <line x1="0" y1="4" x2="18" y2="4" stroke={MEDIAN} strokeWidth="2" strokeDasharray="4 3" />
           </svg>
-          47都道府県の中央値
+          {peerLabel}の中央値
         </span>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -152,14 +168,14 @@ export function FiscalIndicators({ file }: { file: LocalFiscalFile }) {
                 <p className="text-sm">
                   <b className="text-lg">{formatIndicator(ind, c.latest.value)}</b>
                   <span className="ml-1 text-xs text-mirai-text-muted">
-                    （{eraLabel(c.latest.year)}年度。47都道府県中 {c.latest.rank}位・{ind.good === 'high' ? '高い' : '低い'}方から
-                    {c.latest.of < 47 ? `。値のある ${c.latest.of} 団体で数えた` : ''}
+                    （{eraLabel(c.latest.year)}年度。{peerLabel}中 {c.latest.rank}位・{ind.good === 'high' ? '高い' : '低い'}方から
+                    {c.latest.of < peerCount ? `。値のある ${c.latest.of} 団体で数えた` : ''}
                     {c.direction ? `。${DIRECTION_LABEL[c.direction]}` : ''}）
                   </span>
                 </p>
               )}
-              <p className="text-xs text-mirai-text-muted">{ABOUT[ind.key]}</p>
-              <MiniChart ind={ind} />
+              <p className="text-xs text-mirai-text-muted">{aboutIndicator(ind, govKind)}</p>
+              <MiniChart ind={ind} govName={govName} peerLabel={peerLabel} />
             </section>
           );
         })}

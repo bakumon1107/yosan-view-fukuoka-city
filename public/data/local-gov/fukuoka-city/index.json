@@ -44,7 +44,108 @@
       "use": [
         "fund"
       ]
+    },
+    {
+      "id": "h28-shihyo-seirei",
+      "title": "総務省 平成28年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000522529.xlsx",
+      "sha256": "7a683948dd21a8ab479f8eb996f7396c9eb110faa139dd01f5c4b07b6b46c3e0",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "h29-shihyo-seirei",
+      "title": "総務省 平成29年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000588547.xlsx",
+      "sha256": "90b04aff5e93352221026d5f84c7f7ffe7e3a29d703122fe22a811bb22bb2642",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "h30-shihyo-seirei",
+      "title": "総務省 平成30年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000659499.xlsx",
+      "sha256": "c107eee3a6635f8d8bb230001661e184b1c105bb4a51d51e045caa806c1d2b8b",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r1-shihyo-seirei",
+      "title": "総務省 令和元年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000722370.xlsx",
+      "sha256": "87db37dbd7b90b64af808af33f84c7d627cb2799f4cc0f8e59b76c71f3c15218",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r2-shihyo-seirei",
+      "title": "総務省 令和2年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000781158.xlsx",
+      "sha256": "fd98d7be8b0906cdfa979d4210cc7e4e321cc301ca4726d4c9dafd00681e945e",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r3-shihyo-seirei",
+      "title": "総務省 令和3年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000850001.xlsx",
+      "sha256": "73f32298b2228ee3474bb6bd224a8823e18063ae9e9f33cc91542854c03202f1",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r4-shihyo-seirei",
+      "title": "総務省 令和4年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000917812.xlsx",
+      "sha256": "3945c51920cd9e697fbbb515ef85845e353840e341ff099c58688b7db78fd82f",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r5-shihyo-seirei",
+      "title": "総務省 令和5年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/000983096.xlsx",
+      "sha256": "1c0f680398c810929eceec9fa3816c4a6c2bf21b1dd9a02f5efee1c1894b4b48",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r6-shihyo-seirei",
+      "title": "総務省 令和6年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/001045032.xlsx",
+      "sha256": "5e26b6cc824b4cd5d35aa8a96bd950148e5f7020179892908f95ef2477381555",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
+    },
+    {
+      "id": "r7-shihyo-seirei",
+      "title": "総務省 令和7年度地方公共団体の主要財政指標一覧（政令指定都市の主要財政指標）",
+      "url": "https://www.soumu.go.jp/main_content/001105492.xlsx",
+      "sha256": "bdffed5227f9eb2e1c29706e3a2cfb64c483de3fab42b8a4deddf3ae6d8c43be",
+      "retrieved": "2026-12-21",
+      "use": [
+        "indicator"
+      ]
     }
   ],
-  "funds": "funds.json"
+  "funds": "funds.json",
+  "fiscal": "fiscal-indicators.json"
 }

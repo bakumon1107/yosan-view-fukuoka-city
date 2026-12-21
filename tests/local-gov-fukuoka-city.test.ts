@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { validateAgainstIndex, validateBudgetFile, validateFundsFile } from '@/app/lib/local-gov/validate';
+import { validateAgainstIndex, validateBudgetFile, validateFiscalFile, validateFundsFile } from '@/app/lib/local-gov/validate';
 import { simpleDisplay } from '@/app/lib/local-gov/graph-view';
 import { previousBoxValues, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
 import { fundProfiles, fundRows } from '@/app/lib/local-gov/funds';
-import type { LocalBudgetFile, LocalFundsFile, LocalGovIndex } from '@/types/local-gov';
+import type { LocalBudgetFile, LocalFiscalFile, LocalFundsFile, LocalGovIndex } from '@/types/local-gov';
 
 const DATA_DIR = path.join(__dirname, '..', 'public', 'data', 'local-gov', 'fukuoka-city');
 
@@ -67,4 +67,20 @@ test('福岡市の基金データ（R7 決算・38調書）が検証を通り、
   const rows = fundRows(fundsFile.funds, null);
   assert.equal(rows.length, 38);
   assert.equal(rows[0].name, '市債管理基金');
+});
+
+test('福岡市の財政の指標データ（H28〜R7・20政令市比較）が検証を通る', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  const fiscal = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'fiscal-indicators.json'), 'utf-8')) as LocalFiscalFile;
+
+  assert.equal(index.fiscal, 'fiscal-indicators.json');
+  assert.deepEqual(validateFiscalFile(fiscal, index), []);
+  assert.deepEqual(fiscal.peer_group, { label: '20政令市', count: 20 });
+  assert.equal(fiscal.indicators.length, 4);
+  for (const ind of fiscal.indicators) {
+    assert.equal(ind.values.length, 10);
+    assert.equal(ind.values[0].year, 2016);
+    assert.equal(ind.values[ind.values.length - 1].year, 2025);
+  }
+  assert.equal(fiscal.indicators.find(i => i.key === 'future_burden')?.threshold, 350);
 });

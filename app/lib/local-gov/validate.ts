@@ -503,27 +503,33 @@ export function validateFiscalFile(file: LocalFiscalFile, index?: LocalGovIndex)
   const src = (where: string, id: string) => {
     if (ids && !ids.has(id)) errors.push(`${where}: 出典 ${id} が index の sources にない`);
   };
+  if (file.peer_group !== undefined) {
+    if (typeof file.peer_group?.label !== 'string' || !file.peer_group.label) errors.push('peer_group.label がない');
+    if (!Number.isInteger(file.peer_group?.count) || file.peer_group.count < 1) errors.push('peer_group.count が 1 以上の整数でない');
+  }
   const r = file.reserve;
-  if (!Array.isArray(r?.history) || r.history.length === 0) {
-    errors.push('reserve.history が空');
-  } else {
-    r.history.forEach((h, i) => {
-      const where = `reserve.history ${h.year}`;
-      if (i > 0 && h.year !== r.history[i - 1].year + 1) errors.push(`${where}: 年度が続いていない（前は ${r.history[i - 1].year}）`);
-      if (!isYen(h.total)) errors.push(`${where}: total が円の整数でない`);
-      if (!Array.isArray(h.parts) || h.parts.length !== r.parts.length) errors.push(`${where}: parts の数が内訳の名前（${r.parts.length}）と違う`);
-      else if (!h.parts.every(isYen) || h.parts.reduce((s, x) => s + x, 0) !== h.total) errors.push(`${where}: parts の合計 ≠ total`);
-      src(where, h.source);
-    });
-    const last = r.history[r.history.length - 1].year;
-    if (r.outlook) {
-      if (r.outlook.year !== last + 1) errors.push(`reserve.outlook: 年度 ${r.outlook.year} が最後の実績（${last}）の次でない`);
-      if (!isYen(r.outlook.total)) errors.push('reserve.outlook: total が円の整数でない');
-      src('reserve.outlook', r.outlook.source);
-    }
-    if (r.target) {
-      if (!isYen(r.target.min) || !isYen(r.target.max) || r.target.min > r.target.max) errors.push('reserve.target: min ≦ max の円の整数でない');
-      src('reserve.target', r.target.source);
+  if (r !== undefined) {
+    if (!Array.isArray(r?.history) || r.history.length === 0) {
+      errors.push('reserve.history が空');
+    } else {
+      r.history.forEach((h, i) => {
+        const where = `reserve.history ${h.year}`;
+        if (i > 0 && h.year !== r.history[i - 1].year + 1) errors.push(`${where}: 年度が続いていない（前は ${r.history[i - 1].year}）`);
+        if (!isYen(h.total)) errors.push(`${where}: total が円の整数でない`);
+        if (!Array.isArray(h.parts) || h.parts.length !== r.parts.length) errors.push(`${where}: parts の数が内訳の名前（${r.parts.length}）と違う`);
+        else if (!h.parts.every(isYen) || h.parts.reduce((s, x) => s + x, 0) !== h.total) errors.push(`${where}: parts の合計 ≠ total`);
+        src(where, h.source);
+      });
+      const last = r.history[r.history.length - 1].year;
+      if (r.outlook) {
+        if (r.outlook.year !== last + 1) errors.push(`reserve.outlook: 年度 ${r.outlook.year} が最後の実績（${last}）の次でない`);
+        if (!isYen(r.outlook.total)) errors.push('reserve.outlook: total が円の整数でない');
+        src('reserve.outlook', r.outlook.source);
+      }
+      if (r.target) {
+        if (!isYen(r.target.min) || !isYen(r.target.max) || r.target.min > r.target.max) errors.push('reserve.target: min ≦ max の円の整数でない');
+        src('reserve.target', r.target.source);
+      }
     }
   }
   const keys = (file.indicators ?? []).map(x => x.key);

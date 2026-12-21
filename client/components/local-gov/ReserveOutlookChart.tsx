@@ -24,8 +24,9 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
   const { ref, width } = useElementWidth<HTMLDivElement>(640);
   const [active, setActive] = useState<number | null>(null);
   const pts = reservePoints(file);
-  const target = file.reserve.target;
-  if (pts.length === 0) return null;
+  const reserve = file.reserve;
+  if (!reserve || pts.length === 0) return null;
+  const target = reserve.target;
   // 枠の幅で描く（下限を付けると、幅 320px の画面で枠からはみ出して横スクロールが出る）
   const W = width;
   const { top, step } = niceScale(Math.max(...pts.map(p => p.total), target?.max ?? 0));
@@ -46,7 +47,7 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
       {/* 測る枠は中身で広がらないようにする（広がると、その幅を測って図を描き、また広がる） */}
       <div ref={ref} className="relative w-full min-w-0 overflow-hidden">
         {/* role="img" だと中の点（ボタン）が支援技術から隠れるので group にする */}
-        <svg width={W} height={H} role="group" aria-label={`${file.reserve.label}の年度末残高の推移と見込み`} className="block">
+        <svg width={W} height={H} role="group" aria-label={`${reserve.label}の年度末残高の推移と見込み`} className="block">
           {ticks.map(t => (
             <g key={t}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} className="stroke-mirai-border" strokeWidth={1} />
@@ -149,7 +150,7 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
             </div>
             {tip.kind === 'actual' && tip.parts ? (
               <ul className="mt-1 space-y-0.5 text-mirai-text-muted">
-                {file.reserve.parts.map((name, j) => (
+                {reserve.parts.map((name, j) => (
                   <li key={name} className="flex justify-between gap-2">
                     <span>{name}</span>
                     <span>{oku(tip.parts![j])}</span>
@@ -157,7 +158,7 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-1 text-mirai-text-muted">{file.reserve.outlook?.as_of}の県の見込み。補正予算や決算で変わります</p>
+              <p className="mt-1 text-mirai-text-muted">{reserve.outlook?.as_of}の県の見込み。補正予算や決算で変わります</p>
             )}
           </div>
         )}
@@ -172,7 +173,7 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
             <tr className="text-mirai-text-muted">
               <th className="py-1 text-left font-normal">年度末</th>
               <th className="py-1 text-right font-normal">計</th>
-              {file.reserve.parts.map(n => (
+              {reserve.parts.map(n => (
                 <th key={n} className="hidden py-1 text-right font-normal sm:table-cell">
                   {n}
                 </th>
@@ -187,7 +188,7 @@ export function ReserveOutlookChart({ file }: { file: LocalFiscalFile }) {
                   {p.kind === 'outlook' ? '（見込み）' : ''}
                 </td>
                 <td className="py-1 text-right">{oku(p.total)}</td>
-                {file.reserve.parts.map((n, j) => (
+                {reserve.parts.map((n, j) => (
                   <td key={n} className="hidden py-1 text-right sm:table-cell">
                     {p.parts ? oku(p.parts[j]) : '—'}
                   </td>

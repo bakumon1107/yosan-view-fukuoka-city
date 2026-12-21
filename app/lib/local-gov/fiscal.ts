@@ -15,6 +15,7 @@ export interface ReservePoint {
 
 /** 三基金のグラフの点: 実績を年度順に、最後に見込み（あれば）。見込みは最後の実績の次の年度のときだけ */
 export function reservePoints(file: LocalFiscalFile): ReservePoint[] {
+  if (!file.reserve) return [];
   const hist = [...file.reserve.history].sort((a, b) => a.year - b.year);
   const pts: ReservePoint[] = hist.map(h => ({ year: h.year, total: h.total, kind: 'actual', parts: h.parts }));
   const o = file.reserve.outlook;

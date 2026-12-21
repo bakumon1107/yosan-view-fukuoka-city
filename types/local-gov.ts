@@ -435,7 +435,10 @@ export interface LocalFundsFile {
 export interface LocalFiscalFile {
   schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
   gov_id: string;
-  reserve: {
+  /** 比べる相手の集団（省略時は 47都道府県）。政令市なら { label: '20政令市', count: 20 } */
+  peer_group?: { label: string; count: number };
+  /** 三基金の推移と見込み（財政改革プラン等の目標がある自治体だけ） */
+  reserve?: {
     /** 「財政調整基金等三基金（財源調整分）」 */
     label: string;
     /** 内訳の名前（history の parts の並び） */

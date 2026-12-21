@@ -192,7 +192,7 @@ function LocalFundsContent() {
         {fiscal.status === 'error' && (
           <p className="text-xs text-destructive">三基金の見込みと財政の指標を読み込めませんでした: {fiscal.message}</p>
         )}
-        {fiscal.status === 'ready' && (
+        {fiscal.status === 'ready' && fiscal.file.reserve && (
           <section className="space-y-2">
             <h2 className="text-base font-bold">いざというときの蓄え（{fiscal.file.reserve.label}）</h2>
             <p className="text-xs text-mirai-text-muted">
@@ -212,10 +212,11 @@ function LocalFundsContent() {
           <section id="indicators" tabIndex={-1} className="scroll-mt-24 space-y-2 outline-none">
             <h2 className="text-base font-bold">財政の指標（決算）</h2>
             <p className="text-xs text-mirai-text-muted">
-              総務省「地方公共団体の主要財政指標一覧」の値。比べる線は47都道府県の中央値です（平均だと東京都など飛び抜けた団体に引っぱられるため）。
+              総務省「地方公共団体の主要財政指標一覧」の値。比べる線は{fiscal.file.peer_group?.label ?? '47都道府県'}の中央値です
+              {isMunicipality ? '。' : '（平均だと東京都など飛び抜けた団体に引っぱられるため）。'}
               順位は良い方から数えています。最新の年度の決算の値は、総務省の一覧が出たら足します
             </p>
-            <FiscalIndicators file={fiscal.file} />
+            <FiscalIndicators file={fiscal.file} govName={index.gov.name} govKind={index.gov.kind} />
           </section>
         )}
 
@@ -287,16 +288,17 @@ function LocalFundsContent() {
             </li>
             {fiscal.status === 'ready' && (
               <>
+                {fiscal.file.reserve && (
                 <li>
                   基金積立状況（三基金）:{' '}
                   <SourceLinks
                     ids={fiscal.file.reserve.history.map(h => h.source)}
                     index={fiscal.index}
-                    label={id => `${eraLabel(fiscal.file.reserve.history.find(h => h.source === id)!.year)}`}
+                    label={id => `${eraLabel(fiscal.file.reserve!.history.find(h => h.source === id)!.year)}`}
                   />
                   {(() => {
                     // 見込みと目標の出典（別の資料のこともある。同じ資料は1つにまとめる）
-                    const refs = [fiscal.file.reserve.outlook, fiscal.file.reserve.target].filter(
+                    const refs = [fiscal.file.reserve!.outlook, fiscal.file.reserve!.target].filter(
                       (r): r is NonNullable<typeof r> => r !== null
                     );
                     const ids = [...new Set(refs.map(r => r.source))];
@@ -319,6 +321,7 @@ function LocalFundsContent() {
                     );
                   })()}
                 </li>
+                )}
                 {fiscal.file.fund_balances && (
                   <li>
                     基金ごとの詳細グラフの{eraLabel(fiscal.file.fund_balances.year)}年度末は基金積立状況（
@@ -353,7 +356,7 @@ function LocalFundsContent() {
                       return y ? eraLabel(y) : id;
                     }}
                   />
-                  。福岡県の値は、総務省の財政状況資料集（総括表）の値と突き合わせて確かめています
+                  {gov === 'fukuoka-pref' && '。福岡県の値は、総務省の財政状況資料集（総括表）の値と突き合わせて確かめています'}
                 </li>
               </>
             )}

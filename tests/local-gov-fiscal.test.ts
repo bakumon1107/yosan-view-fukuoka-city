@@ -51,7 +51,7 @@ test('三基金の点: 実績を年度順に、見込みは最後の実績の次
   const pts = reservePoints(fiscal());
   assert.deepEqual(pts.map(p => [p.year, p.kind]), [[2024, 'actual'], [2025, 'actual'], [2026, 'outlook']]);
   const gap = fiscal();
-  gap.reserve.outlook = { ...gap.reserve.outlook!, year: 2027 };
+  gap.reserve!.outlook = { ...gap.reserve!.outlook!, year: 2027 };
   assert.equal(reservePoints(gap).length, 2);
 });
 
@@ -87,16 +87,16 @@ test('財政の指標のファイルの検証: 正しいものは誤りなし。
   assert.deepEqual(validateFiscalFile(fiscal(), index), []);
   const errs = (f: LocalFiscalFile) => validateFiscalFile(f, index);
   const bad = fiscal();
-  bad.reserve.history[1] = { ...bad.reserve.history[1], parts: [15, 24] };
+  bad.reserve!.history[1] = { ...bad.reserve!.history[1], parts: [15, 24] };
   assert.ok(errs(bad).some(e => e.includes('parts の合計')));
   const gap = fiscal();
-  gap.reserve.history[1] = { ...gap.reserve.history[1], year: 2026 };
+  gap.reserve!.history[1] = { ...gap.reserve!.history[1], year: 2026 };
   assert.ok(errs(gap).some(e => e.includes('年度が続いていない')));
   const outlook = fiscal();
-  outlook.reserve.outlook = { ...outlook.reserve.outlook!, year: 2027 };
+  outlook.reserve!.outlook = { ...outlook.reserve!.outlook!, year: 2027 };
   assert.ok(errs(outlook).some(e => e.includes('最後の実績')));
   const target = fiscal();
-  target.reserve.target = { ...target.reserve.target!, min: 40 };
+  target.reserve!.target = { ...target.reserve!.target!, min: 40 };
   assert.ok(errs(target).some(e => e.includes('min ≦ max')));
   assert.ok(errs(fiscal({ indicators: [ind('fiscal_capacity')] })).some(e => e.includes('種類がそろわない')));
   assert.ok(errs(fiscal({ indicators: [ind('fiscal_capacity', { threshold: 1 }), ind('current_balance'), ind('debt_service'), ind('future_burden')] }))
@@ -104,7 +104,7 @@ test('財政の指標のファイルの検証: 正しいものは誤りなし。
   const rank = ind('debt_service', { values: [{ year: 2024, value: 1, median: 1, rank: 48, of: 47, source: 'r6-shihyo' }] });
   assert.ok(errs(fiscal({ indicators: [ind('fiscal_capacity'), ind('current_balance'), rank, ind('future_burden')] })).some(e => e.includes('順位')));
   const src = fiscal();
-  src.reserve.history[0] = { ...src.reserve.history[0], source: 'r9-unknown' };
+  src.reserve!.history[0] = { ...src.reserve!.history[0], source: 'r9-unknown' };
   assert.ok(errs(src).some(e => e.includes('出典 r9-unknown')));
   assert.ok(validateFiscalFile(fiscal({ gov_id: 'other' }), index).some(e => e.includes('gov_id')));
   assert.ok(errs(fiscal({ indicators: [ind('fiscal_capacity', { unit: '%' }), ind('current_balance'), ind('debt_service'), ind('future_burden')] }))

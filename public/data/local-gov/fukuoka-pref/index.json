@@ -56,455 +56,652 @@
    "title": "令和8年度当初予算に関する説明書（一般会計）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/281298.pdf",
    "sha256": "c48e3e10bb5c19dc96c470fdf5e14e3316efedaba344e99ec66d66a1d5e5bcfc",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-setsumeisho-toku",
    "title": "令和8年度当初予算に関する説明書（特別会計・公営企業会計）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/281299.pdf",
    "sha256": "ddfdb27c3fd58c3f542d77d6e37d1644a1c2eadc5bab8dfed8ece0a3667d6c12",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-gian",
    "title": "令和8年度一般会計予算及び特別会計予算（議案）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/281297.pdf",
    "sha256": "f0fa72762abf6c301d405bef253ad2bc3b231fb2435cf30ef80e1eba86ef8c2f",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-keijougaku-sokatsu",
    "title": "令和8年度当初予算計上額調（総括）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277209.pdf",
    "sha256": "6a5501c0fc49a92e25c5f55b4da00a748ad6c5cf95551d3b74362c19eb3dccfa",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-keijougaku-sainyu",
    "title": "令和8年度当初予算計上額調（一般会計歳入）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277210.pdf",
    "sha256": "265ff0f8ac3f7b0b96bfd701dd9dcd85eaf193c8a058ef5f3a23ca633ddf61c8",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-keijougaku-saishutsu",
    "title": "令和8年度当初予算計上額調（一般会計歳出）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277211.pdf",
    "sha256": "2841524f16d76b1f35170780970dd03d117ff4d36b2fe1f2cc573118328b3496",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r8-keijougaku-tokubetsu",
    "title": "令和8年度当初予算計上額調（特別会計）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277212.pdf",
    "sha256": "ecf23d0e7d91e9263a5ef35f1e8feaeae2c76d17a9b441652eaadec82c475523",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "initial"
+   ]
   },
   {
    "id": "r6-kessan-gaiyou",
    "title": "令和6年度歳入歳出決算概要説明書",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272595.pdf",
    "sha256": "0bfa60a10dabdb14ac75a01c8a0b24e6a7b57b9ad3fe5ab0b0478e6056efbec7",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "settlement",
+    "names"
+   ]
   },
   {
    "id": "r6-kessan-jikou",
    "title": "令和6年度歳入歳出決算事項別明細書",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272615.pdf",
    "sha256": "50cbdd27dbccbfbcb6525c0f8dff224f154fd74e431108f0b6bf8bfe3245a417",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "settlement",
+    "names"
+   ]
   },
   {
    "id": "r6-kessansho",
    "title": "令和6年度福岡県歳入歳出決算書その他（議案。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272758.pdf",
    "sha256": "3238818ff07b7020686f9da1d715d235e98cfd4503d63ee4f2017c488677e66d",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r6-seika",
    "title": "令和6年度決算に係る主要施策の成果に関する説明書（名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272597.pdf",
    "sha256": "29effe1f3931890239c2cf26d61ca8b03876fdca76bc4bc1641e3c168dde6a30",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-sankou",
    "title": "令和8年度当初予算 参考資料（名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/276937.pdf",
    "sha256": "07e674c0cda47ee806d524e55102396d8629664c47f637c36e91a0c46cb8b3f5",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-gaiyou",
    "title": "令和8年度当初予算の概要（名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277131.pdf",
    "sha256": "b97f7b346c6216cf2dd3e85bedc9a1c419de3e1c4629367ff6794aad619b98bd",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-hensei",
    "title": "令和8年度当初予算の編成概要（名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/278127.pdf",
    "sha256": "3780f491dc4b300e8b57e555a0103cf17c04ec62e79a9845edf84d8750d75855",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-taikei",
    "title": "令和8年度 編成概要の施策別資料（施策体系。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277213.pdf",
    "sha256": "5a42147e2aaddae7e2a6603da2a447ea8cc8e6784caf8a016c08d9a03301ba6d",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-1",
    "title": "令和8年度 編成概要の施策別資料（柱1。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277214.pdf",
    "sha256": "b730a2d4e63c338a1e50cc5b9e49977bbd9612efb674ed0d2731dfab149b18f7",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-2",
    "title": "令和8年度 編成概要の施策別資料（柱2。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/278133.pdf",
    "sha256": "3069028eb6d5c7ee6f5df21f6449e12eea1352f4a71a497578037fad1a928799",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-3",
    "title": "令和8年度 編成概要の施策別資料（柱3。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277217.pdf",
    "sha256": "e8c906ef63597c01112f923c34c190d5dd3834d28ceb0030c07c7f67c1e928cb",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-4",
    "title": "令和8年度 編成概要の施策別資料（柱4。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277218.pdf",
    "sha256": "3f51eb6f6398009e0a40170f4bbd904dda1677fd735e7f2d460f974d947992ec",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-shisaku-kiban",
    "title": "令和8年度 編成概要の施策別資料（計画推進の基盤づくり。名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277220.pdf",
    "sha256": "0e5585d224e6bb2df09b068c912bf7cee7b2ea372bd5f315c0c47a963947fda5",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r8-hosei-06-gian",
    "title": "令和8年度6月補正予算議案（第1号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/289924.pdf",
    "sha256": "22baaff94425605283ab1544f4ccccaac430acdb653ff1db4fea6b81512f5ba3",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-06-setsumeisho",
    "title": "令和8年度6月補正予算に関する説明書（第1号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/289925.pdf",
    "sha256": "daf9ba4986cf92594a9fc0688cff331d2d7ab0c7a09fe82591c981d7a58fd87f",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-08-setsumeisho",
    "title": "令和8年度8月専決補正予算に関する説明書",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/298206.pdf",
    "sha256": "df3065bfda2949bce4677d0a053f3507c9962ae5d3a162fb7aeb43bb565809b5",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-09-3-gian",
    "title": "令和8年度9月補正予算議案（第3号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/298929.pdf",
    "sha256": "545c5af36fde654a967b546f1404cb1c562043abd41b369445a5e95511cf01b7",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-09-3-setsumeisho",
    "title": "令和8年度9月補正予算に関する説明書（第3号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/298930.pdf",
    "sha256": "f507d9cac8523b77b7c324a494273891fbb9e99fa90c54be4ffba86a1ca219e9",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-09-4-gian",
    "title": "令和8年度9月補正予算議案（追加提案分。第4号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/298208.pdf",
    "sha256": "edb3f50f2a77e6f83370972f9bb9a53e14cddbdadf2547989a9a30ea6804f2cd",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-hosei-09-4-setsumeisho",
    "title": "令和8年度9月補正予算に関する説明書（追加提案分。第4号）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/298207.pdf",
    "sha256": "171bb668ee2fbed925e4236994933833fa7894f1ce05838aca4c5a9cf5e54734",
-   "retrieved": "2026-11-14"
+   "retrieved": "2026-11-14",
+   "use": [
+    "supplementary"
+   ]
   },
   {
    "id": "r8-minaoshi",
    "title": "令和8年度 主な見直し事項一覧表（名前の検索に使用）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/277047.pdf",
    "sha256": "70362708e511b00e471dff9072f8793abb4c70be137ca4bb503f5c302e0c575f",
-   "retrieved": "2026-11-06"
+   "retrieved": "2026-11-06",
+   "use": [
+    "names"
+   ]
   },
   {
    "id": "r6-zaisan",
    "title": "令和6年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/272596.pdf",
    "sha256": "a4949ee1567296c6e7f320e2ef5558d52f443e7717c021d23bdfaa6fed4d8a74",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r5-zaisan",
    "title": "令和5年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/238290.pdf",
    "sha256": "d743956d2685f97cc84bbc0c813b12ac72ce441e8cdb0ec4d80e769555427a85",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r4-zaisan",
    "title": "令和4年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/208106.pdf",
    "sha256": "300aed5b22cc8225d8f52705cf1ebbfc79fb4717dadbc557d1d4765da30ec57c",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r3-zaisan",
    "title": "令和3年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/180331.pdf",
    "sha256": "6f6dfc4baa6270264066faa6f45fc2ece792e8807f129791d4ae9bc3f275dfa0",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r2-zaisan",
    "title": "令和2年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/151877.pdf",
    "sha256": "1405615eb01143bc2f83c3f7f695fd4d3a65b9c7544d2b6a0206b83252785d7e",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h30-zaisan",
    "title": "平成30年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/60772.pdf",
    "sha256": "a7c07a828c82f046b391dcece45156f0a1bdebf09f0651c11a039ff44b4c4325",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h29-zaisan",
    "title": "平成29年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/46773.pdf",
    "sha256": "ed1caf3e46e378e39d8df3b544a0e5ed8654b2c9bef37053b7900888a903260b",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h28-zaisan",
    "title": "平成28年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800079_62749621_misc.pdf",
    "sha256": "8a83977ddebade01b341b4f5fb4a85d5be3b92043e1e285a692db7663dfa429c",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h27-zaisan",
    "title": "平成27年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800079_62749618_misc.pdf",
    "sha256": "55f9bf9307c7e2e8b92020feba4c51984c2b784316f404296b279172497bc056",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h25-zaisan",
    "title": "平成25年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800079_62749605_misc.pdf",
    "sha256": "39f4a52b18ae7dd454e415cde2dd6868693c85ca75571e8cdb78118a7716bcdf",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h24-zaisan",
    "title": "平成24年度 実質収支・財産に関する調書（基金の現在高。画像。OCR）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800079_62749599_misc.pdf",
    "sha256": "1a240172b55faeecb075409b94f9eaac2ae1878b2534d786e6aee9521a4ae2e6",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h23-zaisan",
    "title": "平成23年度 実質収支・財産に関する調書（基金の現在高）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800079_62749591_misc.pdf",
    "sha256": "0cc70eb873d1f979595d615db74bd7a02fd7442a99382e63c0427269945612b8",
-   "retrieved": "2026-11-20"
+   "retrieved": "2026-11-20",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r7-kikin",
    "title": "令和7年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/834889_63010204_misc.pdf",
    "sha256": "db15aaac09e731961ec3cf282cbcf424701471a1768a951a4f9ed6a2d1867f8d",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r7-jbaudit",
    "title": "会計検査院 令和7年度決算検査報告（全文）",
    "url": "https://www.jbaudit.go.jp/report/new/all/pdf/fy07_zenbun.pdf",
    "sha256": "2ee40753059357a28c90b96552dc4be6a1c2514644796e3ec2025c6369da16db",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "use": [
+    "audit"
+   ]
   },
   {
    "id": "r7-kansa-kessan",
    "title": "令和7年度福岡県歳入歳出決算審査意見書（監査委員）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/847230_63105365_misc.pdf",
    "sha256": "9537080e4554eec78e7783d3f82e1aa615d830acb1ec86841e9e16f4b8907d3d",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "use": [
+    "audit"
+   ]
   },
   {
    "id": "r7-kansa-kikin",
    "title": "令和7年度 土地開発基金・市町村振興基金・県立美術館美術品取得基金の運用状況審査意見書（監査委員）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/847230_63105364_misc.pdf",
    "sha256": "b8aa66c3149988ef023182c2e15cfa2460847cc470656760c3f9c2e92c5aab45",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "use": [
+    "audit"
+   ]
   },
   {
    "id": "r6-gaibu",
    "title": "令和6年度福岡県包括外部監査報告書（観光に関連する事業に関する財務事務の執行）",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/828260_62964084_misc.pdf",
    "sha256": "3b11a9e3d7986cecc868a34a5a513eb257ebb25ffd3e4508f81a11616dcb05bd",
-   "retrieved": "2026-12-04"
+   "retrieved": "2026-12-04",
+   "use": [
+    "audit"
+   ]
   },
   {
    "id": "r6-kikin",
    "title": "令和6年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/265097.pdf",
    "sha256": "4e5915070c252927d43ac02c08d74ba9c06a56af833115da2f2d7cca19d58b29",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r5-kikin",
    "title": "令和5年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/229347.pdf",
    "sha256": "37eed4ee918da55bead71682f96fc3a1c4aebf8e71fc175fca41e87093d49dd1",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r4-kikin",
    "title": "令和4年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/201527.pdf",
    "sha256": "9cfd36effead39cb6bfde40f6144487104003515db579ca52f1c60583e7c73ac",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r3-kikin",
    "title": "令和3年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/attachment/173546.pdf",
    "sha256": "547baf9f6422882c9a0080045adc84ef14017a24964e2ff34abc2339a12365b3",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r2-kikin",
    "title": "令和2年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/834889_63010177_misc.pdf",
    "sha256": "c00d3bcd364c0c43b3ff3f561c9467e2e4b121c5ee4290d370b1300b52f805e7",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r1-kikin",
    "title": "令和元年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/834889_63010175_misc.pdf",
    "sha256": "4101f54ef7028c724a6d5fa99a0ed51263c9f8d0c5f7b7a5651f2aea3c266b01",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h30-kikin",
    "title": "平成30年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/834889_63010174_misc.pdf",
    "sha256": "6fbbf6b8eb1bfd04d5bab2c583db46f78a468ecfd713242b9ecb2c92dd79a684",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "h29-kikin",
    "title": "平成29年度基金積立状況",
    "url": "https://www.pref.fukuoka.lg.jp/uploaded/life/834889_63010171_misc.pdf",
    "sha256": "d6eaeb620e28b57d23d440c400dafb7427a4093ecfcf48472c24a229e88072e6",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "fund"
+   ]
   },
   {
    "id": "r6-shihyo",
    "title": "総務省 令和6年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/001044528.xlsx",
    "sha256": "75529b377f8816489b5b855540129b3dec773caf65116fd2e0057fb621f1331a",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r5-shihyo",
    "title": "総務省 令和5年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000983093.xlsx",
    "sha256": "a815efbd67664b56df50d3147adfbca7871b8456038cf1c68a73c920103a58e2",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r4-shihyo",
    "title": "総務省 令和4年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000917807.xlsx",
    "sha256": "3b98a6a3fbec8ff17d0af780e17c3237c53ae498e17ebd8f4c7de37ed1d44095",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r3-shihyo",
    "title": "総務省 令和3年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000849997.xlsx",
    "sha256": "1baf69f16a7b4929da451b97c9c0c370aa0525aafee392ddb442829d80bf4b29",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r2-shihyo",
    "title": "総務省 令和2年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000781155.xlsx",
    "sha256": "4ff1224faf40b52da938b01c5bbb9f8e2ec85bb1beb157169620bd013bea3a51",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r1-shihyo",
    "title": "総務省 令和元年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000722367.xlsx",
    "sha256": "62fa1eaaba6606b0c95e461db317c086dfacea343482e78e2d8e78f94f6eb4c2",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "h30-shihyo",
    "title": "総務省 平成30年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000659496.xlsx",
    "sha256": "b4bad2b4080c8aa6594d965d1bd48116438ac82f412630407b5c4d7f5491d3c5",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "h29-shihyo",
    "title": "総務省 平成29年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000588540.xlsx",
    "sha256": "a9764ee416c25c40e6fb70b6650a23838d45d62539bb53dcab59f76c7bac2145",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "h28-shihyo",
    "title": "総務省 平成28年度地方公共団体の主要財政指標一覧（全都道府県の主要財政指標）",
    "url": "https://www.soumu.go.jp/main_content/000522527.xlsx",
    "sha256": "b734a513bb72bbfc4706acd1d8f3094cb997b4cd1ad140ab39b1c25f45490e31",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r6-jokyo",
    "title": "総務省 令和6年度財政状況資料集（福岡県。主要財政指標一覧の突き合わせに使用）",
    "url": "https://www.soumu.go.jp/main_content/001063415.xlsx",
    "sha256": "10cfffb0934ef4674e829c8849b7c7648c4899c4fafe04bdfeb7bb7916dc9462",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r3-jokyo",
    "title": "総務省 令和3年度財政状況資料集（福岡県。主要財政指標一覧の突き合わせに使用）",
    "url": "https://www.soumu.go.jp/main_content/000873224.xlsx",
    "sha256": "b01154f2124bb54f6fe833053867ffac5093cf17180301ce3a6fcbfe035194c2",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   },
   {
    "id": "r1-jokyo",
    "title": "総務省 令和元年度財政状況資料集（福岡県。主要財政指標一覧の突き合わせに使用）",
    "url": "https://www.soumu.go.jp/main_content/000740551.xlsx",
    "sha256": "812dd6880acff2174b4888345ea3865ba57e046407a2d5eef1b0dfb9385665aa",
-   "retrieved": "2026-11-28"
+   "retrieved": "2026-11-28",
+   "use": [
+    "indicator"
+   ]
   }
  ]
 }

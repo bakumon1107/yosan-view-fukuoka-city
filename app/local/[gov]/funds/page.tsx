@@ -10,7 +10,7 @@
  * 設計: docs/local-gov/tasks/20261129_2158_基金のR8試算と予算現額の内訳の設計.md 2章）
  */
 import Link from 'next/link';
-import { Suspense, useMemo } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import { LocalPageLoading } from '@/client/components/local-gov/LocalPageLoading';
 import { LocalHeaderSpacer } from '@/client/components/local-gov/LocalHeaderSpacer';
@@ -104,6 +104,18 @@ function LocalFundsContent() {
   const auditList = fiscal.status === 'ready' ? fiscal.file.audits : undefined;
   const audits = useMemo(() => auditsByFund(auditList), [auditList]);
 
+  // 「データについて」の関連図の「財政の指標」の箱は #indicators へ案内する。節はデータを読み終えるまでないので、
+  // ブラウザの「#…」へのスクロールが効かない。読み終えてから一度だけ動かす（データについてのページと同じ）
+  const fiscalReady = settlement.status === 'ready' && fiscal.status === 'ready';
+  const scrolledToHash = useRef(false);
+  useEffect(() => {
+    if (!fiscalReady || scrolledToHash.current || window.location.hash !== '#indicators') return;
+    scrolledToHash.current = true;
+    const el = document.getElementById('indicators');
+    el?.scrollIntoView();
+    el?.focus({ preventScroll: true });
+  }, [fiscalReady]);
+
   if (settlement.status === 'loading') return <LocalPageLoading />;
   // ヘッダーは固定で重なるので、エラー・データなしのときも LocalHeaderSpacer を置いて下の余白を作る（ないと文言がヘッダーに隠れる）
   if (settlement.status === 'error' || !funds) {
@@ -180,7 +192,7 @@ function LocalFundsContent() {
 
         {/* 県の財政の全体を、基金の細部（推移・基金ごとの表）より先に見せる（2026-12-04 ユーザー決定） */}
         {fiscal.status === 'ready' && (
-          <section className="space-y-2">
+          <section id="indicators" tabIndex={-1} className="scroll-mt-24 space-y-2 outline-none">
             <h2 className="text-base font-bold">財政の指標（決算）</h2>
             <p className="text-xs text-mirai-text-muted">
               総務省「地方公共団体の主要財政指標一覧」の値。比べる線は47都道府県の中央値です（平均だと東京都など飛び抜けた団体に引っぱられるため）。

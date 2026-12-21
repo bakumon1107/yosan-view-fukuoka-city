@@ -675,6 +675,29 @@ def name_source_counts(rows):
     return dict(sorted(c.items()))
 
 
+# 資料の使い道（index.json の sources[].use。「データについて」の資料と設計書の関連図がまとまりごとに数える）。
+# 設計: docs/local-gov/tasks/20261206_1337_データについてのページに資料と設計書の関連図を載せる設計.md 3.2。
+# 値は types/local-gov.ts の SOURCE_USES と同じ。1つの資料が複数の使い道を持つ（決算の資料は名前の裏付けにも使う）
+SOURCE_USE_RULES = (
+    ("initial", re.compile(r"^r8-(setsumeisho-|gian$|keijougaku-)")),
+    ("supplementary", re.compile(r"^r8-hosei-")),
+    ("settlement", re.compile(r"^r6-kessan-(gaiyou|jikou)$")),
+    # 監査委員の基金の運用状況審査意見書（r7-kansa-kikin）も末尾が -kikin なので除く（audit だけ）
+    ("fund", re.compile(r"^(?!r\d+-kansa-).*-(zaisan|kikin)$")),
+    ("indicator", re.compile(r"-(shihyo|jokyo)$")),
+    ("audit", re.compile(r"^(r7-jbaudit|r7-kansa-.+|r6-gaibu)$")),
+)
+
+
+def source_uses(s: dict) -> list[str]:
+    """資料（sources.json の1件）の使い道。名前の全文検索に使う資料（corpus）は names も持つ。
+    どの規則にも当たらない資料は空（書き出しが止める。新しい資料を足したら規則も足す）"""
+    uses = [use for use, pat in SOURCE_USE_RULES if pat.search(s["id"])]
+    if s.get("corpus"):
+        uses.append("names")
+    return uses
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -932,6 +955,9 @@ def main():
     w = lambda name: os.path.join(a.work, name)  # noqa: E731
     vote = load_vote()
     source_list = json.load(open(SOURCES_FILE, encoding="utf-8"))["sources"]
+    no_use = [s["id"] for s in source_list if not source_uses(s)]
+    if no_use:
+        sys.exit(f"使い道の決まらない資料がある: {', '.join(no_use)}（SOURCE_USE_RULES に規則を足す）")
     # 三基金の推移と見込み・財政の指標（extract_fiscal.py の fiscal.json）。回帰テストは抽出が失敗しても標準出力を書くので、
     # 空・形の違うものもありうる
     # 既定では、ない・読めないときは止まる（公開データを書き出すときに、三基金・指標の区画が黙って消えないように）。
@@ -1162,7 +1188,7 @@ def main():
         fiscal_line = (f"財政の指標のファイル: 三基金 {len(res['history'])} 年分・見込み {res['outlook']['total']:,} 円・"
                        f"指標 {len(fiscal['indicators'])} 種 × {len(ys)} 年")
 
-    sources = [{k: s[k] for k in ("id", "title", "url", "sha256", "retrieved")} for s in source_list]
+    sources = [{**{k: s[k] for k in ("id", "title", "url", "sha256", "retrieved")}, "use": source_uses(s)} for s in source_list]
     index = {
         "schema_version": 1,
         "gov": {"id": GOV_ID, "name": "福岡県", "kind": "prefecture"},

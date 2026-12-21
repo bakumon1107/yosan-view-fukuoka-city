@@ -6,7 +6,7 @@
  * 設計: docs/local-gov/tasks/20261106_1327_地方版サンキー図の画面とグラフの設計.md 4.2
  */
 import Link from 'next/link';
-import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import { LocalPageLoading } from '@/client/components/local-gov/LocalPageLoading';
 import { LocalHeaderSpacer } from '@/client/components/local-gov/LocalHeaderSpacer';
@@ -23,7 +23,9 @@ import {
   valueSourceCounts,
   zeroAmountRows,
 } from '@/app/lib/local-gov/summary';
-import type { Basis, MokuRow, ValueSource } from '@/types/local-gov';
+import type { Basis, MokuRow, SourceUse, ValueSource } from '@/types/local-gov';
+import { SOURCE_GROUP_LABEL, buildSourceMap, sourceInGroup } from '@/app/lib/local-gov/source-map';
+import { SourceViewCards } from '@/client/components/local-gov/SourceViewCards';
 import {
   NAME_SOURCE_ORDER,
   NAME_SRC_LABEL,
@@ -80,6 +82,23 @@ function LocalGovAboutContent() {
       noAmount: noAmountPrintedCount(f),
     };
   }, [state]);
+
+  // 資料と画面の関連図。資料に使い道（use）のある自治体だけ出す
+  const readyIndex = state.status === 'ready' ? state.index : null;
+  const sourceMap = useMemo(
+    () => (readyIndex ? buildSourceMap(readyIndex.sources, new Set(readyIndex.datasets.map(d => d.basis))) : null),
+    [readyIndex],
+  );
+  // 関連図の資料のまとまりを押したとき: 資料の一覧でそのまとまりの資料に色を付け、一覧へ移る
+  const [picked, setPicked] = useState<SourceUse | null>(null);
+  const pickGroup = useCallback((use: SourceUse) => {
+    setPicked(use);
+    requestAnimationFrame(() => {
+      const el = document.getElementById('sources');
+      el?.scrollIntoView({ behavior: 'smooth' });
+      el?.focus({ preventScroll: true });
+    });
+  }, []);
 
   // データを読み終えるまで節がないので、ブラウザの「#…」へのスクロールが効かない。読み終えてから該当の節へ動かす
   // （一般会計・全会計の見方の「調べた内訳はデータについて」は #funding へ案内する）
@@ -436,15 +455,48 @@ function LocalGovAboutContent() {
           </section>
         )}
 
-        <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
+        {/* 資料と画面の関連図（設計: docs/local-gov/tasks/20261206_1538_関連図を資料どうしのつながりと画面の図にする設計.md）。
+            ページの末尾、資料の一覧の直前に置く（資料を押すと、すぐ下の一覧へ移る） */}
+        {sourceMap && (
+          <section className="space-y-3 rounded-2xl bg-card p-4 shadow-soft">
+            <h2 className="font-bold">資料と画面の関連図</h2>
+            <p className="text-xs text-mirai-text-muted">
+              {index.gov.name}などが公開している {index.sources.length} 点の資料を、使い道ごとにまとめています（1つの資料が2つのまとまりに入ることがあります）。
+              1つの資料が、いくつもの画面の元になっています。資料に乗せると、その資料を使っている画面が分かります。
+            </p>
+            <SourceViewCards
+              gov={gov}
+              map={sourceMap}
+              origin={{
+                // 補正後の見方から来たときも、このページは当初予算のデータ（補正後は当初＋補正で組み立てるため）。
+                // 来た見方はサンキー図のクエリ（back）の basis で見分ける
+                basis: isSettlement ? 'settlement' : new URLSearchParams(back ?? '').get('basis') === 'latest' ? 'latest' : 'initial',
+                year: file.year,
+                supplementYears: index.datasets.filter(d => d.basis === 'supplementary').map(d => d.year),
+              }}
+              checkLine={`${dataset.label}${isSettlement ? '決算' : '当初予算'}では、目 ${c.rows.toLocaleString()} 件のうち ${c.all_ok.toLocaleString()} 件で、行った検算がすべて一致しています。`}
+              onPickGroup={pickGroup}
+            />
+          </section>
+        )}
+
+        <section id="sources" tabIndex={-1} className="scroll-mt-24 space-y-2 rounded-2xl bg-card p-4 shadow-soft outline-none">
           <h2 className="font-bold">資料（{index.sources.length} 点）</h2>
           <p className="text-xs text-mirai-text-muted">
             {index.gov.name}のデータの作成と確認に使った資料です（名前の裏付けに別の年度の資料も使うため、年度で絞っていません）。
             SHA256 は取得した PDF のハッシュ値です。{index.gov.name}が資料を差し替えた場合は、この値で気づけるようにしています。
           </p>
+          {picked && (
+            <p className="flex flex-wrap items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs">
+              「{SOURCE_GROUP_LABEL[picked].label}」の資料 {index.sources.filter(s => sourceInGroup(s, picked)).length} 点に色を付けています
+              <button type="button" onClick={() => setPicked(null)} className="text-primary-accent underline">
+                解除
+              </button>
+            </p>
+          )}
           <ul className="space-y-1 text-xs">
             {index.sources.map(s => (
-              <li key={s.id}>
+              <li key={s.id} className={picked && sourceInGroup(s, picked) ? '-mx-2 rounded-lg bg-primary/15 px-2 py-0.5' : undefined}>
                 <a href={s.url} target="_blank" rel="noreferrer" className="text-primary-accent underline">
                   {s.title}
                 </a>

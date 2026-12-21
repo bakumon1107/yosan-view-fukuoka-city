@@ -379,12 +379,22 @@ export interface LocalBudgetFile {
   };
 }
 
+/**
+ * 資料の使い道（「データについて」の資料と設計書の関連図がまとまりごとに数える）。
+ * 設計: docs/local-gov/tasks/20261206_1337_データについてのページに資料と設計書の関連図を載せる設計.md 3.2。
+ * 福岡県の書き出しの SOURCE_USE_RULES と同じ値
+ */
+export type SourceUse = 'initial' | 'supplementary' | 'settlement' | 'names' | 'fund' | 'indicator' | 'audit';
+export const SOURCE_USES: readonly SourceUse[] = ['initial', 'supplementary', 'settlement', 'names', 'fund', 'indicator', 'audit'];
+
 export interface SourceDocument {
   id: string;
   title: string;
   url: string;
   sha256: string;
   retrieved: string;
+  /** 使い道（1つ以上。決算の資料は決算と名前の裏付けの両方）。ない自治体のデータでは関連図の上段を出さない */
+  use?: SourceUse[];
 }
 
 export interface LocalGovIndex {

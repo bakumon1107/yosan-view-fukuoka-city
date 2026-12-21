@@ -418,6 +418,23 @@ def test_audits_problem_checks_evidence_sources_funds_and_breakdown():
     assert "読めない" in ex.audits_problem([_audit()], {"r7-jbaudit"}, {"減債基金"}, broken)
 
 
+def test_every_source_has_a_use():
+    """資料の一覧のすべてに使い道がある（ないと書き出しが止まる）。決算の資料は決算と名前の裏付けの両方"""
+    import json
+    source_list = json.load(open(ex.SOURCES_FILE, encoding="utf-8"))["sources"]
+    assert [s["id"] for s in source_list if not ex.source_uses(s)] == []
+    by_id = {s["id"]: ex.source_uses(s) for s in source_list}
+    assert by_id["r8-setsumeisho-ippan"] == ["initial"]
+    assert by_id["r8-hosei-06-gian"] == ["supplementary"]
+    assert by_id["r6-kessan-gaiyou"] == ["settlement", "names"]
+    assert by_id["r8-shisaku-1"] == ["names"]
+    assert by_id["r7-kikin"] == ["fund"]
+    assert by_id["r6-jokyo"] == ["indicator"]
+    assert by_id["r6-gaibu"] == ["audit"]
+    # 監査委員の基金の運用状況審査意見書は、id の末尾が -kikin でも基金の資料ではない
+    assert by_id["r7-kansa-kikin"] == ["audit"]
+
+
 def test_audits_file_is_well_formed():
     """手で書いた表（audit/audits.json）の形と、基金の名前が公開データの調書の基金にあること。
     出典のページの文字との突き合わせは書き出し（原本が要る）で確かめる"""

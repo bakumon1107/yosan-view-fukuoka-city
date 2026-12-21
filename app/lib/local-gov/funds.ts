@@ -80,6 +80,10 @@ export const FUND_RULES: Record<string, FundRules> = {
       '財政調整基金への決算剰余金の積み立て（前年度の実質収支の2分の1以上。地方自治法第233条の2）は予算を通らないので、表の積み立てに出ません' +
       '（R6 の積み立て約 300億円のうち約 59億円がこの分でした）',
   },
+  'fukuoka-city': {
+    fundAccounts: {},
+    aliases: [],
+  },
 };
 
 export function fundRulesFor(gov: string): FundRules {
@@ -302,9 +306,18 @@ export interface FundProfile {
   owner: string;
 }
 
-/** 基金の名前 → 設置目的・所管（基金積立状況の 1 ページ目。調書の後に設けた基金は予算の名前で引く） */
-export function fundProfiles(balances: LocalFiscalFile['fund_balances'] | undefined): Map<string, FundProfile> {
+/**
+ * 基金の名前 → 設置目的・所管。
+ * 基金積立状況（balances）にある自治体はそちらを優先し、調書自体（items）に目的・所管がある自治体はその値をフォールバックとして使う
+ */
+export function fundProfiles(
+  balances: LocalFiscalFile['fund_balances'] | undefined,
+  items?: readonly FundItem[],
+): Map<string, FundProfile> {
   const out = new Map<string, FundProfile>();
+  for (const it of items ?? []) {
+    if (it.purpose && it.owner) out.set(it.name, { purpose: it.purpose, owner: it.owner });
+  }
   for (const i of balances?.items ?? []) {
     if (i.purpose && i.owner) out.set(i.name, { purpose: i.purpose, owner: i.owner });
   }

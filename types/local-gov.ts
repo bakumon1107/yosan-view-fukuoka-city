@@ -295,6 +295,10 @@ export interface FundItem {
   history: FundYearValue[];
   /** 改称前の名前（推移はつないである） */
   renamed_from?: string[];
+  /** 設置目的（基金概況調書などに直接載る自治体用） */
+  purpose?: string;
+  /** 所管課・所管局（基金概況調書などに直接載る自治体用） */
+  owner?: string;
   /** 調書の額がすべて「－」（OCR の年度は額の行がない） */
   no_figures?: true;
 }
@@ -410,9 +414,18 @@ export interface LocalGovIndex {
   };
   /** ファイルがあるデータだけ（latest = 当初 + Σ補正 は画面で組み立てるので書かない。共通 JSON 形式の設計 3.1・5章） */
   datasets: { year: number; label: string; basis: Basis; file: string; status: 'verified' | 'partial' }[];
+  /** 独立した基金ファイル（LocalFundsFile。決算ファイルに funds がない自治体・段階で使う） */
+  funds?: string;
   /** 三基金の推移と見込み・財政の指標のファイル（LocalFiscalFile。ないときは画面の区画を出さない） */
   fiscal?: string;
   sources: SourceDocument[];
+}
+
+/** 独立した基金ファイル（funds.json。決算ファイルがない段階でも基金タブを表示するための入れ物） */
+export interface LocalFundsFile {
+  schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
+  gov_id: string;
+  funds: LocalFunds;
 }
 
 /**

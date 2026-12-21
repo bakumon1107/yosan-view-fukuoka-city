@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { validateAgainstIndex, validateBudgetFile } from '@/app/lib/local-gov/validate';
+import { validateAgainstIndex, validateBudgetFile, validateFundsFile } from '@/app/lib/local-gov/validate';
 import { simpleDisplay } from '@/app/lib/local-gov/graph-view';
 import { previousBoxValues, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
-import type { LocalBudgetFile, LocalGovIndex } from '@/types/local-gov';
+import { fundProfiles, fundRows } from '@/app/lib/local-gov/funds';
+import type { LocalBudgetFile, LocalFundsFile, LocalGovIndex } from '@/types/local-gov';
 
 const DATA_DIR = path.join(__dirname, '..', 'public', 'data', 'local-gov', 'fukuoka-city');
 
@@ -48,4 +49,22 @@ test('福岡市の公開データ（R8 当初・一般会計）が検証を通�
   const prev = previousBoxValues(file);
   assert.equal(prev.get('kan:general:expense:3'), 168_112_263_000);
   assert.equal(prev.get('revenue:自動車取得税交付金'), 1_000);
+});
+
+test('福岡市の基金データ（R7 決算・38調書）が検証を通り、設置目的と所管が取れる', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  const fundsFile = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'funds.json'), 'utf-8')) as LocalFundsFile;
+
+  assert.equal(index.funds, 'funds.json');
+  assert.deepEqual(validateFundsFile(fundsFile, index), []);
+  assert.equal(fundsFile.funds.items.length, 38);
+
+  const profiles = fundProfiles(undefined, fundsFile.funds.items);
+  assert.equal(profiles.size, 38);
+  assert.ok(profiles.get('財政調整基金')?.purpose.includes('財政の健全な運営'));
+  assert.equal(profiles.get('市債管理基金')?.owner, '財政局財政部総務資金課');
+
+  const rows = fundRows(fundsFile.funds, null);
+  assert.equal(rows.length, 38);
+  assert.equal(rows[0].name, '市債管理基金');
 });

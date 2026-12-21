@@ -7,24 +7,35 @@
 import type { FundTotals } from '@/types/local-gov';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 
-const SERIES = [
-  { key: 'debt_reduction', label: '減債基金（県債の返済の備え）', className: 'fill-teal-700' },
-  { key: 'fiscal_adjustment', label: '財政調整基金（年度間の財源の調整）', className: 'fill-amber-500' },
-  { key: 'other', label: 'その他の基金（特定の目的）', className: 'fill-slate-400' },
-] as const;
+function seriesOf(bondLabel: string) {
+  return [
+    { key: 'debt_reduction', label: `減債基金（${bondLabel}の返済の備え）`, className: 'fill-teal-700' },
+    { key: 'fiscal_adjustment', label: '財政調整基金（年度間の財源の調整）', className: 'fill-amber-500' },
+    { key: 'other', label: 'その他の基金（特定の目的）', className: 'fill-slate-400' },
+  ] as const;
+}
 
 /** 年度の短い和暦（2024 → R6、2018 → H30）。基金ごとの推移のグラフ（FundHistoryChart）でも使う */
 export function eraLabel(year: number): string {
   return year >= 2019 ? `R${year - 2018}` : `H${year - 1988}`;
 }
 
-export function FundsTrendChart({ totals }: { totals: FundTotals[] }) {
+export function FundsTrendChart({
+  totals,
+  bondLabel = '県債',
+  captionNote = '年度末（3月31日）の現在高。* は画像の調書を OCR で読んだ年度（前後の年度との一致で確かめた）',
+}: {
+  totals: FundTotals[];
+  bondLabel?: string;
+  captionNote?: string;
+}) {
+  const series = seriesOf(bondLabel);
   const W = 720;
   const H = 260;
   const PAD = { l: 64, r: 8, t: 12, b: 36 };
   const max = Math.max(...totals.map(t => t.fiscal_adjustment + t.debt_reduction + t.other), 1);
-  // 目盛りは 2,000億円ごと（1兆円に届かない額）。最大に合わせて切り上げる
-  const step = 200_000_000_000;
+  // 目盛りは最大 6,000億円以下なら 1,000億円ごと、それ超は 2,000億円ごと
+  const step = max <= 600_000_000_000 ? 100_000_000_000 : 200_000_000_000;
   const top = Math.ceil(max / step) * step;
   const y = (v: number) => PAD.t + (H - PAD.t - PAD.b) * (1 - v / top);
   const bw = (W - PAD.l - PAD.r) / totals.length;
@@ -49,7 +60,7 @@ export function FundsTrendChart({ totals }: { totals: FundTotals[] }) {
               <title>
                 {`${eraLabel(t.year)}年度末 計 ${formatBudgetFromYen(total)}（減債 ${formatBudgetFromYen(t.debt_reduction)}・財政調整 ${formatBudgetFromYen(t.fiscal_adjustment)}・その他 ${formatBudgetFromYen(t.other)}）${t.src === 'ocr' ? '。画像の調書を OCR で読んだ年度' : ''}`}
               </title>
-              {SERIES.map(s => {
+              {series.map(s => {
                 const v = t[s.key];
                 const y0 = y(acc + v);
                 const h = y(acc) - y0;
@@ -65,7 +76,7 @@ export function FundsTrendChart({ totals }: { totals: FundTotals[] }) {
         })}
       </svg>
       <figcaption className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mirai-text-muted">
-        {SERIES.map(s => (
+        {series.map(s => (
           <span key={s.key} className="inline-flex items-center gap-1">
             <svg width="10" height="10" aria-hidden="true">
               <rect width="10" height="10" className={s.className} />
@@ -73,7 +84,7 @@ export function FundsTrendChart({ totals }: { totals: FundTotals[] }) {
             {s.label}
           </span>
         ))}
-        <span>年度末（3月31日）の現在高。* は画像の調書を OCR で読んだ年度（前後の年度との一致で確かめた）</span>
+        <span>{captionNote}</span>
       </figcaption>
     </figure>
   );

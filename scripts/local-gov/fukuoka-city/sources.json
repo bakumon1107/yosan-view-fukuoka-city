@@ -5,7 +5,9 @@
     "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8Ntoushoyosanan_2.html",
     "sha256": "eed7b9108c37d0e7b400b145f367cf3ead9cd7dd3b4969320c42992fc627b7cf",
     "retrieved": "2026-12-04",
-    "use": ["initial"]
+    "use": [
+      "initial"
+    ]
   },
   {
     "id": "r8-yosanan",
@@ -13,6 +15,18 @@
     "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8Ntoushoyosanan_2.html",
     "sha256": "4eb1a4a498cc94e3ae41efba8febbb2523ef0ff6ef687b1aa6b6aefb38914478",
     "retrieved": "2026-12-04",
-    "use": ["initial"]
+    "use": [
+      "initial"
+    ]
+  },
+  {
+    "id": "r7-kikin-genkyo",
+    "title": "基金の現況（令和7年度決算）",
+    "url": "https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/kikin_kouhyou.html",
+    "sha256": "7e4d1ddf7d41168139fe98d458b06c8e6bc672089a13af0ea7cb19badf044044",
+    "retrieved": "2026-12-04",
+    "use": [
+      "fund"
+    ]
   }
 ]

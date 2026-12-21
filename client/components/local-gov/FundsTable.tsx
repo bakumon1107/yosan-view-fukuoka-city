@@ -47,6 +47,8 @@ interface Props {
   audits?: Map<string, LocalAudit[]>;
   /** 出典の id → リンク（なければ文字だけ） */
   sourceUrl?: (id: string) => string | undefined;
+  /** 予算の予定（積み立て・取り崩し）列を出すか。款単位データのみの段階では false（既定 true） */
+  showPlan?: boolean;
 }
 
 /** 行を開いたときの、外部の検査・監査の1件 */
@@ -102,7 +104,20 @@ function AmountHead({ label, when }: { label: string; when: string }) {
   );
 }
 
-export function FundsTable({ rows, asOfLabel, budgetLabel, budgetHead = budgetLabel, gov, plan, estimates, latest = false, profiles, audits, sourceUrl }: Props) {
+export function FundsTable({
+  rows,
+  asOfLabel,
+  budgetLabel,
+  budgetHead = budgetLabel,
+  gov,
+  plan,
+  estimates,
+  latest = false,
+  profiles,
+  audits,
+  sourceUrl,
+  showPlan = true,
+}: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const planCell = (v: number) => (plan === 'ready' ? yen(v) : plan === 'loading' ? '…' : '?');
   // 額の列: 小さい画面でも横にはみ出さないよう、表の幅は画面に合わせ（最小幅を付けない）、基金の名前の列を早めに折り返す。
@@ -115,11 +130,21 @@ export function FundsTable({ rows, asOfLabel, budgetLabel, budgetHead = budgetLa
     <div className="overflow-x-auto">
       <table className="w-full min-w-[340px] table-fixed text-[11px] sm:text-sm">
         <colgroup>
-          <col className="w-[35%] sm:w-[34%]" />
-          <col className="w-[22%] sm:w-[17%]" />
-          <col className="w-0 sm:w-[13%]" />
-          <col className="w-[21.5%] sm:w-[18%]" />
-          <col className="w-[21.5%] sm:w-[18%]" />
+          {showPlan ? (
+            <>
+              <col className="w-[35%] sm:w-[34%]" />
+              <col className="w-[22%] sm:w-[17%]" />
+              <col className="w-0 sm:w-[13%]" />
+              <col className="w-[21.5%] sm:w-[18%]" />
+              <col className="w-[21.5%] sm:w-[18%]" />
+            </>
+          ) : (
+            <>
+              <col className="w-[65%] sm:w-[58%]" />
+              <col className="w-[35%] sm:w-[24%]" />
+              <col className="w-0 sm:w-[18%]" />
+            </>
+          )}
         </colgroup>
         <thead>
           <tr className="text-xs text-mirai-text-muted">
@@ -129,8 +154,8 @@ export function FundsTable({ rows, asOfLabel, budgetLabel, budgetHead = budgetLa
             <th className="overflow-hidden p-0 py-1 text-center align-bottom font-normal">
               <span className="hidden sm:inline">推移</span>
             </th>
-            <AmountHead label="積み立て" when={budgetHead} />
-            <AmountHead label="取り崩し" when={budgetHead} />
+            {showPlan && <AmountHead label="積み立て" when={budgetHead} />}
+            {showPlan && <AmountHead label="取り崩し" when={budgetHead} />}
           </tr>
         </thead>
         <tbody>
@@ -183,12 +208,12 @@ export function FundsTable({ rows, asOfLabel, budgetLabel, budgetHead = budgetLa
                   <td className="overflow-hidden p-0 py-1.5 text-center">
                     <span className="hidden sm:inline">{r.fund && <Spark values={r.fund.history.map(h => h.end)} />}</span>
                   </td>
-                  <td className={num}>{planCell(r.deposit)}</td>
-                  <td className={num}>{planCell(r.withdraw)}</td>
+                  {showPlan && <td className={num}>{planCell(r.deposit)}</td>}
+                  {showPlan && <td className={num}>{planCell(r.withdraw)}</td>}
                 </tr>
                 {isOpen && (
                   <tr className="bg-mirai-surface">
-                    <td colSpan={5} className="space-y-3 px-2 py-3 text-xs">
+                    <td colSpan={showPlan ? 5 : 3} className="space-y-3 px-2 py-3 text-xs">
                       {profile && (
                         <p>
                           <span className="text-mirai-text-muted">設置目的: </span>

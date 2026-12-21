@@ -14,6 +14,8 @@ import {
   VALUE_SOURCES,
   type LocalBudgetFile,
   type LocalFiscalFile,
+  type LocalFunds,
+  type LocalFundsFile,
   type LocalGovIndex,
   type MokuRow,
   type NameWithSource,
@@ -378,32 +380,11 @@ export function validateBudgetFile(file: LocalBudgetFile): ValidationResult {
     }
   }
 
-  // 基金: 決算のファイルだけ。区分ごとに 前年度末 + 増減 = 年度末、年度末 + 出納整理 = 出納閉鎖日。基金の額 = 区分の合計。
-  // 推移の決算年度の値 = 年度末。年度ごとの合計 = その年度の基金の推移の合計（今ある基金の分を含む。廃止した基金があるので ≧）
+  // 基金: 決算のファイルだけ。共通の validateFundsData で検算する
   const funds = file.funds;
   if (funds) {
     if (file.basis !== 'settlement') err('funds は決算のファイルだけ');
-    const isYen = (n: unknown) => Number.isInteger(n);
-    for (const f of funds.items) {
-      for (const h of f.holdings) {
-        if (![h.start, h.change, h.end, h.closing_change, h.after_closing].every(isYen)) err(`funds ${f.name} ${h.kind}: 額が整数でない`);
-        if (h.start + h.change !== h.end) err(`funds ${f.name} ${h.kind}: 前年度末 + 増減 ≠ 年度末`);
-        if (h.end + h.closing_change !== h.after_closing) err(`funds ${f.name} ${h.kind}: 年度末 + 出納整理 ≠ 出納閉鎖日`);
-      }
-      if (f.holdings.reduce((s, h) => s + h.end, 0) !== f.end) err(`funds ${f.name}: 区分の年度末の合計 ≠ end`);
-      if (f.holdings.reduce((s, h) => s + h.after_closing, 0) !== f.after_closing) err(`funds ${f.name}: 区分の出納閉鎖日の合計 ≠ after_closing`);
-      const last = f.history.find(h => h.year === funds.as_of.year);
-      if (!last || last.end !== f.end) err(`funds ${f.name}: 推移の ${funds.as_of.year} 年度の値が年度末現在高と違う`);
-      // 過年度の推移も1円単位の整数（合計の比較は ≧ なので、端数があっても通ってしまう）
-      for (const h of f.history) if (!isYen(h.end) || h.end < 0) err(`funds ${f.name} ${h.year}: 推移の額が 0 以上の整数でない`);
-    }
-    for (const t of funds.totals) {
-      if (![t.fiscal_adjustment, t.debt_reduction, t.other].every(n => isYen(n) && n >= 0)) {
-        err(`funds.totals ${t.year}: 額が 0 以上の整数でない`);
-      }
-      const current = funds.items.reduce((s, f) => s + (f.history.find(h => h.year === t.year)?.end ?? 0), 0);
-      if (t.fiscal_adjustment + t.debt_reduction + t.other < current) err(`funds.totals ${t.year}: 合計が今ある基金の推移の合計より小さい`);
-    }
+    for (const e of validateFundsData(funds)) err(e);
   }
 
   // 公営企業会計: 行には条（enterprise_section）がある。補填財源の内訳の合計 = 不足額 = 資本的支出 − 資本的収入
@@ -633,6 +614,49 @@ export function validateFiscalFile(file: LocalFiscalFile, index?: LocalGovIndex)
         }
         src(where, a.source);
       }
+    }
+  }
+  return errors;
+}
+
+/** LocalFunds（決算ファイル内の funds または独立した funds.json）の共通検算 */
+export function validateFundsData(funds: LocalFunds): string[] {
+  const errors: string[] = [];
+  const err = (msg: string) => errors.push(msg);
+  const isYen = (n: unknown) => Number.isInteger(n);
+  for (const f of funds.items) {
+    for (const h of f.holdings) {
+      if (![h.start, h.change, h.end, h.closing_change, h.after_closing].every(isYen)) err(`funds ${f.name} ${h.kind}: 額が整数でない`);
+      if (h.start + h.change !== h.end) err(`funds ${f.name} ${h.kind}: 前年度末 + 増減 ≠ 年度末`);
+      if (h.end + h.closing_change !== h.after_closing) err(`funds ${f.name} ${h.kind}: 年度末 + 出納整理 ≠ 出納閉鎖日`);
+    }
+    if (f.holdings.reduce((s, h) => s + h.end, 0) !== f.end) err(`funds ${f.name}: 区分の年度末の合計 ≠ end`);
+    if (f.holdings.reduce((s, h) => s + h.after_closing, 0) !== f.after_closing) err(`funds ${f.name}: 区分の出納閉鎖日の合計 ≠ after_closing`);
+    const last = f.history.find(h => h.year === funds.as_of.year);
+    if (!last || last.end !== f.end) err(`funds ${f.name}: 推移の ${funds.as_of.year} 年度の値が年度末現在高と違う`);
+    // 過年度の推移も1円単位の整数（合計の比較は ≧ なので、端数があっても通ってしまう）
+    for (const h of f.history) if (!isYen(h.end) || h.end < 0) err(`funds ${f.name} ${h.year}: 推移の額が 0 以上の整数でない`);
+  }
+  for (const t of funds.totals) {
+    if (![t.fiscal_adjustment, t.debt_reduction, t.other].every(n => isYen(n) && n >= 0)) {
+      err(`funds.totals ${t.year}: 額が 0 以上の整数でない`);
+    }
+    const current = funds.items.reduce((s, f) => s + (f.history.find(h => h.year === t.year)?.end ?? 0), 0);
+    if (t.fiscal_adjustment + t.debt_reduction + t.other < current) err(`funds.totals ${t.year}: 合計が今ある基金の推移の合計より小さい`);
+  }
+  return errors;
+}
+
+/** 独立した基金ファイル（LocalFundsFile）の検証。index を渡すと gov_id・出典の資料 id も確かめる */
+export function validateFundsFile(file: LocalFundsFile, index?: LocalGovIndex): string[] {
+  const errors: string[] = [];
+  if (file.schema_version !== LOCAL_GOV_SCHEMA_VERSION) errors.push(`schema_version ${file.schema_version}`);
+  if (index && file.gov_id !== index.gov.id) errors.push(`gov_id ${file.gov_id} が index の ${index.gov.id} と違う`);
+  errors.push(...validateFundsData(file.funds));
+  if (index) {
+    const ids = new Set(index.sources.map(s => s.id));
+    for (const st of file.funds.statements ?? []) {
+      if (!ids.has(st.source)) errors.push(`funds: ${st.label} の調書 ${st.source} が index の sources にない`);
     }
   }
   return errors;

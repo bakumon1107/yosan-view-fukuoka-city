@@ -16,6 +16,7 @@ import { LocalPageLoading } from '@/client/components/local-gov/LocalPageLoading
 import { LocalHeaderSpacer } from '@/client/components/local-gov/LocalHeaderSpacer';
 import { supplementDatasets, useLocalBudget } from '@/client/hooks/useLocalBudget';
 import { useLocalFiscal } from '@/client/hooks/useLocalFiscal';
+import { useLocalFunds } from '@/client/hooks/useLocalFunds';
 import { ReserveOutlookChart } from '@/client/components/local-gov/ReserveOutlookChart';
 import { FiscalIndicators } from '@/client/components/local-gov/FiscalIndicators';
 import { FundsTrendChart, eraLabel } from '@/client/components/local-gov/FundsTrendChart';
@@ -66,6 +67,8 @@ function SourceLinks({ ids, index, label }: { ids: string[]; index: LocalGovInde
 
 function LocalFundsContent() {
   const { gov } = useParams<{ gov: string }>();
+  // 独立した基金ファイル（index.funds）がある自治体はそちらを使い、ない自治体（福岡県）は決算ファイル内の funds を使う
+  const standaloneFunds = useLocalFunds(gov);
   const settlement = useLocalBudget(gov, undefined, 'settlement');
   const initial = useLocalBudget(gov, undefined, 'initial');
   // 三基金の推移と見込み・財政の指標（ファイルのない自治体・読み込めないときは区画を出さない）
@@ -73,8 +76,10 @@ function LocalFundsContent() {
   // 積み立て・取り崩しは補正後（当初＋補正の各回）で数える。その年度に補正のデータがないときだけ当初で数える
   // （補正のファイルを読めなかったときは、当初だけの額を補正後と取り違えないよう、読み込めなかったと知らせる）
   const latestBudget = useLocalBudget(gov, undefined, 'latest');
-  const funds = settlement.status === 'ready' ? settlement.file.funds ?? null : null;
+  const useStandalone = standaloneFunds.status === 'ready';
+  const funds = useStandalone ? standaloneFunds.file.funds : settlement.status === 'ready' ? settlement.file.funds ?? null : null;
   const rules = fundRulesFor(gov);
+  const hasMokuBudget = initial.status === 'ready' && initial.file.granularity !== 'kan';
   const budget = useMemo(() => {
     if (latestBudget.status === 'ready' && latestBudget.initial) {
       const files = [latestBudget.initial, ...(latestBudget.supplements ?? [])];
@@ -88,25 +93,25 @@ function LocalFundsContent() {
     }
     return { status: 'error' as const, message: `補正予算のデータを読み込めませんでした（${latestBudget.status === 'error' ? latestBudget.message : ''}）` };
   }, [rules, latestBudget, initial]);
-  const flows = budget.status === 'ready' ? budget.flows : null;
+  const flows = budget.status === 'ready' && hasMokuBudget ? budget.flows : null;
   const rows = useMemo(() => (funds ? fundRows(funds, flows) : []), [funds, flows]);
   // 各基金の詳細グラフの、最新の年度末（基金積立状況）と次の年度末の試算。予算の読み込み中は出さない
   // （読み込み中に「予算を読み込めていない」と理由を出すと、失敗したように見える）
   const balances = fiscal.status === 'ready' ? fiscal.file.fund_balances : undefined;
   const estimates = useMemo(
     () =>
-      budget.status === 'loading'
+      budget.status === 'loading' || !hasMokuBudget
         ? undefined
         : new Map(rows.map(r => [r.name, fundEstimate(r, balances, budget.status === 'ready' ? budget.year : null, rules)])),
-    [rows, balances, budget, rules],
+    [rows, balances, budget, rules, hasMokuBudget],
   );
-  const profiles = useMemo(() => fundProfiles(balances), [balances]);
+  const profiles = useMemo(() => fundProfiles(balances, funds?.items), [balances, funds]);
   const auditList = fiscal.status === 'ready' ? fiscal.file.audits : undefined;
   const audits = useMemo(() => auditsByFund(auditList), [auditList]);
 
   // 「データについて」の関連図の「財政の指標」の箱は #indicators へ案内する。節はデータを読み終えるまでないので、
   // ブラウザの「#…」へのスクロールが効かない。読み終えてから一度だけ動かす（データについてのページと同じ）
-  const fiscalReady = settlement.status === 'ready' && fiscal.status === 'ready';
+  const fiscalReady = !!funds && fiscal.status === 'ready';
   const scrolledToHash = useRef(false);
   useEffect(() => {
     if (!fiscalReady || scrolledToHash.current || window.location.hash !== '#indicators') return;
@@ -116,20 +121,30 @@ function LocalFundsContent() {
     el?.focus({ preventScroll: true });
   }, [fiscalReady]);
 
-  if (settlement.status === 'loading') return <LocalPageLoading />;
+  if (standaloneFunds.status === 'loading' || (standaloneFunds.status === 'none' && settlement.status === 'loading')) {
+    return <LocalPageLoading />;
+  }
+  const loadError =
+    standaloneFunds.status === 'error'
+      ? standaloneFunds.message
+      : standaloneFunds.status === 'none' && settlement.status === 'error'
+        ? settlement.message
+        : null;
+  const index = useStandalone ? standaloneFunds.index : settlement.status === 'ready' ? settlement.index : null;
   // ヘッダーは固定で重なるので、エラー・データなしのときも LocalHeaderSpacer を置いて下の余白を作る（ないと文言がヘッダーに隠れる）
-  if (settlement.status === 'error' || !funds) {
+  if (loadError || !funds || !index) {
     return (
       <div className="min-h-screen bg-mirai-surface">
         <LocalHeaderSpacer />
-        <p className={`px-4 pt-4 text-sm ${settlement.status === 'error' ? 'text-destructive' : ''}`}>
-          {settlement.status === 'error' ? `読み込めませんでした: ${settlement.message}` : 'この自治体の基金のデータはまだありません。'}
+        <p className={`px-4 pt-4 text-sm ${loadError ? 'text-destructive' : ''}`}>
+          {loadError ? `読み込めませんでした: ${loadError}` : 'この自治体の基金のデータはまだありません。'}
         </p>
       </div>
     );
   }
 
-  const { index } = settlement;
+  const isMunicipality = index.gov.kind === 'municipality';
+  const bondLabel = isMunicipality ? '市債' : '県債';
   const budgetLabel =
     budget.status === 'ready' ? `${budget.label}${budget.rounds > 0 ? `補正後（当初＋補正${budget.rounds}回）` : '当初予算'}` : '予算';
   // 表の列の見出しは狭いので短く（回数は表の上の文に出る）
@@ -154,11 +169,12 @@ function LocalFundsContent() {
           </Link>
         </div>
         <p className="text-sm">
-          基金は、特定の目的のために県が積み立てているお金です。{funds.as_of.label}の現在高は、調書に載る {funds.items.length} 基金
-          （うち残高のあるもの {holding}）の計 <b>{formatBudgetFromYen(total)}</b>。うち県債（借金）の返済に備える減債基金が {formatBudgetFromYen(latest.debt_reduction)}、
+          基金は、特定の目的のために{index.gov.name}が積み立てているお金です。{funds.as_of.label}の現在高は、調書に載る {funds.items.length} 基金
+          （うち残高のあるもの {holding}）の計 <b>{formatBudgetFromYen(total)}</b>。うち{bondLabel}（借金）の返済に備える減債基金が {formatBudgetFromYen(latest.debt_reduction)}、
           年度間の財源の調整に使う財政調整基金が {formatBudgetFromYen(latest.fiscal_adjustment)} です。
         </p>
         {/* 残高（決算）と予定（当初予算）は時点が違う。間の年度は残高も予定もないことを先に示す（設計: 公開前のサンキー図の足し 3章） */}
+        {hasMokuBudget && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           時点に注意: 残高は{funds.as_of.label}（決算。財産に関する調書）、積み立て・取り崩しは{budgetLabel}の予定です。
           {/* 決算の次の年度が当初予算の年度より前のときだけ（間の年度の残高がない）、更新の予定を書く */}
@@ -170,6 +186,7 @@ function LocalFundsContent() {
               // 試算は、次の年度の予算を読めたときだけ描く（描かないときに試算に触れない）
               (budget.status === 'ready' && budget.year === balances.year + 1 ? '。その次の年度末のこのサイトの試算も出します。' : '。')}
         </p>
+        )}
 
         {/* 読み込みの失敗は、データのない自治体（区画を出さない）と見分けられるように知らせる */}
         {fiscal.status === 'error' && (
@@ -204,25 +221,37 @@ function LocalFundsContent() {
 
         <section className="space-y-2">
           <h2 className="text-base font-bold">年度末の現在高の推移（決算）</h2>
-          <FundsTrendChart totals={funds.totals} />
+          <FundsTrendChart
+            totals={funds.totals}
+            bondLabel={bondLabel}
+            captionNote={useStandalone ? '年度末（出納整理後）の現在高。' : undefined}
+          />
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold">基金ごとの現在高（{funds.as_of.label}）と{budgetLabel}の予定</h2>
-          <p className="text-xs text-mirai-text-muted">
-            現在高は{funds.as_of.label}（決算）、積み立て・取り崩しは{budgetLabel}の予定で、時点が違います
-            {plan === 'ready'
-              ? `（${budgetLabel}の積み立て 計 ${formatSignedYen(deposit)}・取り崩し 計 ${formatSignedYen(withdraw)}）`
-              : budget.status === 'loading'
-                ? '（予算を読み込み中）'
-                : `（予算を読み込めませんでした: ${budget.status === 'error' ? budget.message : ''}）`}
-            。
-            取り崩しは歳入「〇〇基金繰入金」、積み立ては歳出の「〇〇基金積立金」などを名前で結んだもの（一般会計と特別会計{rules.flowNote ? `。${rules.flowNote}` : ''}）。
-            基金の名前を押すと、その基金の現在高の推移のグラフと内訳を開きます。
-          </p>
+          <h2 className="text-base font-bold">
+            {hasMokuBudget ? `基金ごとの現在高（${funds.as_of.label}）と${budgetLabel}の予定` : `基金ごとの現在高（${funds.as_of.label}）`}
+          </h2>
+          {hasMokuBudget ? (
+            <p className="text-xs text-mirai-text-muted">
+              現在高は{funds.as_of.label}（決算）、積み立て・取り崩しは{budgetLabel}の予定で、時点が違います
+              {plan === 'ready'
+                ? `（${budgetLabel}の積み立て 計 ${formatSignedYen(deposit)}・取り崩し 計 ${formatSignedYen(withdraw)}）`
+                : budget.status === 'loading'
+                  ? '（予算を読み込み中）'
+                  : `（予算を読み込めませんでした: ${budget.status === 'error' ? budget.message : ''}）`}
+              。
+              取り崩しは歳入「〇〇基金繰入金」、積み立ては歳出の「〇〇基金積立金」などを名前で結んだもの（一般会計と特別会計{rules.flowNote ? `。${rules.flowNote}` : ''}）。
+              基金の名前を押すと、その基金の現在高の推移のグラフと内訳を開きます。
+            </p>
+          ) : (
+            <p className="text-xs text-mirai-text-muted">
+              基金の名前を押すと、設置目的・現在高の推移のグラフと内訳を開きます。
+            </p>
+          )}
           {rules.outsideBudgetNote && <p className="text-xs text-mirai-text-muted">{rules.outsideBudgetNote}。</p>}
           <FundsTable rows={rows} asOfLabel={funds.as_of.label} budgetLabel={budgetLabel} budgetHead={budgetHead} gov={gov} plan={plan} estimates={estimates}
-            latest={budget.status === 'ready' && budget.rounds > 0} profiles={profiles} audits={audits}
+            latest={budget.status === 'ready' && budget.rounds > 0} profiles={profiles} audits={audits} showPlan={hasMokuBudget}
             sourceUrl={id => (fiscal.status === 'ready' ? fiscal.index.sources.find(s => s.id === id)?.url : undefined)} />
         </section>
 
@@ -237,7 +266,7 @@ function LocalFundsContent() {
               <li key={n}>{n}</li>
             ))}
             <li>
-              財産に関する調書（決算）:{' '}
+              {useStandalone ? '基金の現況（決算）' : '財産に関する調書（決算）'}:{' '}
               {funds.statements.map((s, i) => {
                 const src = index.sources.find(x => x.id === s.source);
                 return (

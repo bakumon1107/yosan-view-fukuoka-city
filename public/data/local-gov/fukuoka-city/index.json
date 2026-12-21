@@ -34,6 +34,17 @@
       "use": [
         "initial"
       ]
+    },
+    {
+      "id": "r7-kikin-genkyo",
+      "title": "基金の現況（令和7年度決算）",
+      "url": "https://www.city.fukuoka.lg.jp/zaisei/somushikin/shisei/kikin_kouhyou.html",
+      "sha256": "7e4d1ddf7d41168139fe98d458b06c8e6bc672089a13af0ea7cb19badf044044",
+      "retrieved": "2026-12-04",
+      "use": [
+        "fund"
+      ]
     }
-  ]
+  ],
+  "funds": "funds.json"
 }

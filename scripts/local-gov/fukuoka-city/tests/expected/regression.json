@@ -1,0 +1,102 @@
+{
+  "steps": {
+    "r8_detail": [
+      "Expense parsed: rows=143, setsu_ok=139, setsu_err=0, item_ok=139, item_err=0",
+      "Expense parsed: rows=5, setsu_ok=4, setsu_err=0, item_ok=4, item_err=0",
+      "Expense parsed: rows=16, setsu_ok=13, setsu_err=0, item_ok=13, item_err=0",
+      "Expense parsed: rows=9, setsu_ok=9, setsu_err=0, item_ok=9, item_err=0",
+      "Expense parsed: rows=4, setsu_ok=4, setsu_err=0, item_ok=3, item_err=0",
+      "Expense parsed: rows=2, setsu_ok=1, setsu_err=0, item_ok=1, item_err=0",
+      "Expense parsed: rows=9, setsu_ok=8, setsu_err=0, item_ok=8, item_err=0",
+      "Expense parsed: rows=9, setsu_ok=8, setsu_err=0, item_ok=8, item_err=0",
+      "Expense parsed: rows=7, setsu_ok=6, setsu_err=0, item_ok=6, item_err=0",
+      "Expense parsed: rows=5, setsu_ok=4, setsu_err=0, item_ok=4, item_err=0",
+      "Expense parsed: rows=5, setsu_ok=5, setsu_err=0, item_ok=5, item_err=0",
+      "Expense parsed: rows=2, setsu_ok=2, setsu_err=0, item_ok=2, item_err=0",
+      "Expense parsed: rows=3, setsu_ok=3, setsu_err=0, item_ok=3, item_err=0",
+      "Expense parsed: rows=14, setsu_ok=13, setsu_err=0, item_ok=13, item_err=0",
+      "OK: 20 accounts, 666 rows (general=343, special=237, enterprise=86), setsu=554, items=218, transfers=20, gross=1,823,711,951,000 yen, ent_exp=339,500,924,000 yen"
+    ],
+    "r8_hosei": [
+      "OK: 6月補正 2 accts, 9 rows, gen_delta=+359,016,000 yen, flows=4",
+      "OK: 6月補正（追加） 1 accts, 2 rows, gen_delta=+450,000,000 yen, flows=1",
+      "OK: 9月補正 3 accts, 21 rows, gen_delta=+1,343,964,000 yen, flows=4"
+    ],
+    "funds": [
+      "OK: 38 funds extracted, R7 total=513,894,567,000 yen (overview=513,895,000,000 yen)"
+    ],
+    "r7_settlement": [
+      "OK: R7決算 14 accounts, 29 expense rows (spent=1,788,782,842,669 yen), 39 revenue_by_kan (collected=1,812,551,494,988 yen)"
+    ],
+    "fiscal": [
+      "OK: 10 years (2016..2025), reserve=4y, audits=1, latest={'財政力指数': (0.86, 7), '経常収支比率': (92.1, 3), '実質公債費比率': (6.9, 13), '将来負担比率': (50.4, 10)}"
+    ]
+  },
+  "datasets": {
+    "2026-initial.json": {
+      "basis": "initial",
+      "accounts": 20,
+      "rows": 666,
+      "gen_exp": 1131811000000,
+      "gen_rev": 1131811000000,
+      "all_exp": 2163212875000,
+      "checks_ok": 666,
+      "checks_inferred": 0
+    },
+    "2026-supplementary-1.json": {
+      "basis": "supplementary",
+      "accounts": 2,
+      "rows": 9,
+      "gen_exp": 359016000,
+      "gen_rev": 359016000,
+      "all_exp": 508016000,
+      "checks_ok": 9,
+      "checks_inferred": 0
+    },
+    "2026-supplementary-2.json": {
+      "basis": "supplementary",
+      "accounts": 1,
+      "rows": 2,
+      "gen_exp": 450000000,
+      "gen_rev": 450000000,
+      "all_exp": 450000000,
+      "checks_ok": 2,
+      "checks_inferred": 0
+    },
+    "2026-supplementary-3.json": {
+      "basis": "supplementary",
+      "accounts": 3,
+      "rows": 21,
+      "gen_exp": 1343964000,
+      "gen_rev": 1343964000,
+      "all_exp": 2148866000,
+      "checks_ok": 21,
+      "checks_inferred": 0
+    },
+    "2025-settlement.json": {
+      "basis": "settlement",
+      "accounts": 14,
+      "rows": 29,
+      "gen_exp": 1134940721760,
+      "gen_rev": 0,
+      "all_exp": 1788782842669,
+      "checks_ok": 29,
+      "checks_inferred": 0,
+      "revenue_by_kan": 39,
+      "revenue_collected": 1812551494988
+    }
+  },
+  "funds": {
+    "as_of": {
+      "year": 2025,
+      "label": "令和7年度末"
+    },
+    "items": 38,
+    "total_end": 513894567000
+  },
+  "fiscal": {
+    "years": 10,
+    "reserve_years": 4,
+    "audits": 1
+  }
+}

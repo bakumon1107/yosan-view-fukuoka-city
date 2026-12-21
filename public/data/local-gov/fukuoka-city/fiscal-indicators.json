@@ -5,6 +5,52 @@
     "label": "20政令市",
     "count": 20
   },
+  "reserve": {
+    "label": "財政調整基金",
+    "parts": [
+      "財政調整基金"
+    ],
+    "history": [
+      {
+        "year": 2022,
+        "total": 36831577000,
+        "parts": [
+          36831577000
+        ],
+        "source": "r7-kikin-genkyo",
+        "page": 3
+      },
+      {
+        "year": 2023,
+        "total": 36622529000,
+        "parts": [
+          36622529000
+        ],
+        "source": "r7-kikin-genkyo",
+        "page": 3
+      },
+      {
+        "year": 2024,
+        "total": 36615418000,
+        "parts": [
+          36615418000
+        ],
+        "source": "r7-kikin-genkyo",
+        "page": 3
+      },
+      {
+        "year": 2025,
+        "total": 36853419000,
+        "parts": [
+          36853419000
+        ],
+        "source": "r7-kikin-genkyo",
+        "page": 3
+      }
+    ],
+    "outlook": null,
+    "target": null
+  },
   "indicators": [
     {
       "key": "fiscal_capacity",
@@ -360,6 +406,25 @@
           "of": 20,
           "source": "r7-shihyo-seirei"
         }
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "id": "r7-kansa-kikin-unyo",
+      "body": "監査委員",
+      "report": "令和7年度 福岡市一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書",
+      "date": "2026-08-25",
+      "title": "令和7年度 福岡市基金運用状況審査意見",
+      "kind": "審査の意見",
+      "finding": false,
+      "summary": "地方自治法第241条第5項に基づく定額運用基金3基金（土地開発基金・国民健康保険高額療養費貸付基金・介護保険資金貸付基金）の運用状況審査。いずれも計数は正確であり、設置目的に従って確実に運用されているものと認められた。",
+      "source": "r7-kessan-shinsa",
+      "page": 86,
+      "funds": [
+        "土地開発基金",
+        "国民健康保険高額療養費貸付基金",
+        "介護保険資金貸付基金"
       ]
     }
   ]

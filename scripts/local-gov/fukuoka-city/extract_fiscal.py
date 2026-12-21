@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -20,6 +21,7 @@ LOCAL_GOV_DIR = os.path.dirname(HERE)
 REPO_ROOT = os.path.dirname(os.path.dirname(LOCAL_GOV_DIR))
 
 SOUMU_DIR_DEFAULT = os.path.expanduser("~/data/fukuoka-city/soumu")
+PDF_DIR_DEFAULT = os.path.expanduser("~/data/fukuoka-city/pdf")
 TARGET_CITY = "福岡市"
 PEER_COUNT = 20
 
@@ -148,7 +150,80 @@ def era_full_label(fy: int) -> str:
     return f"平成{fy - 1988}年度"
 
 
-def export_fiscal(soumu_dir: str, out_dir: str) -> None:
+def _pdftotext_pages(pdf_path: str, first: int, last: int) -> str:
+    res = subprocess.run(
+        ["pdftotext", "-enc", "UTF-8", "-f", str(first), "-l", str(last), pdf_path, "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return res.stdout
+
+
+def build_reserve(out_dir: str) -> dict | None:
+    """funds.json（R8kikinkouhyou_R7kessan.pdf p.3）の財政調整基金推移（R4〜R7）から reserve を組み立てる。"""
+    funds_path = os.path.join(out_dir, "funds.json")
+    if not os.path.exists(funds_path):
+        return None
+    with open(funds_path, encoding="utf-8") as f:
+        funds_file = json.load(f)
+    zaicho = next((it for it in funds_file["funds"]["items"] if it["name"] == "財政調整基金"), None)
+    if zaicho is None:
+        raise ValueError("funds.json に財政調整基金が見つからない")
+    history = [
+        {
+            "year": h["year"],
+            "total": h["end"],
+            "parts": [h["end"]],
+            "source": "r7-kikin-genkyo",
+            "page": 3,
+        }
+        for h in sorted(zaicho["history"], key=lambda x: x["year"])
+    ]
+    return {
+        "label": "財政調整基金",
+        "parts": ["財政調整基金"],
+        "history": history,
+        "outlook": None,
+        "target": None,
+    }
+
+
+def build_audits(pdf_dir: str) -> list[dict]:
+    """令和7年度 福岡市基金運用状況審査意見（R7kessann_i.pdf p.3, p.86-87）を原本テキスト照合付きで組み立てる。"""
+    pdf_path = os.path.join(pdf_dir, "R7kessann_i.pdf")
+    if not os.path.exists(pdf_path):
+        return []
+    p3 = re.sub(r"\s+", "", _pdftotext_pages(pdf_path, 3, 3))
+    p86_87 = re.sub(r"\s+", "", _pdftotext_pages(pdf_path, 86, 87))
+    funds = [
+        "土地開発基金",
+        "国民健康保険高額療養費貸付基金",
+        "介護保険資金貸付基金",
+    ]
+    if "令和８年８月25日" not in p3 and "令和8年8月25日" not in p3:
+        raise ValueError("R7kessann_i.pdf p.3 に提出日（令和8年8月25日）が見つからない")
+    for needle in ("基金運用状況審査", "確実に運用されているものと認められた", *funds):
+        if needle not in p86_87:
+            raise ValueError(f"R7kessann_i.pdf p.86-87 に {needle!r} が見つからない")
+    return [
+        {
+            "id": "r7-kansa-kikin-unyo",
+            "body": "監査委員",
+            "report": "令和7年度 福岡市一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書",
+            "date": "2026-08-25",
+            "title": "令和7年度 福岡市基金運用状況審査意見",
+            "kind": "審査の意見",
+            "finding": False,
+            "summary": "地方自治法第241条第5項に基づく定額運用基金3基金（土地開発基金・国民健康保険高額療養費貸付基金・介護保険資金貸付基金）の運用状況審査。いずれも計数は正確であり、設置目的に従って確実に運用されているものと認められた。",
+            "source": "r7-kessan-shinsa",
+            "page": 86,
+            "funds": funds,
+        }
+    ]
+
+
+def export_fiscal(soumu_dir: str, out_dir: str, pdf_dir: str = PDF_DIR_DEFAULT) -> None:
     with open(os.path.join(soumu_dir, "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
 
@@ -212,12 +287,18 @@ def export_fiscal(soumu_dir: str, out_dir: str) -> None:
             "values": values,
         })
 
-    fiscal_file = {
+    fiscal_file: dict = {
         "schema_version": 1,
         "gov_id": "fukuoka-city",
         "peer_group": {"label": "20政令市", "count": PEER_COUNT},
-        "indicators": series,
     }
+    reserve = build_reserve(out_dir)
+    if reserve is not None:
+        fiscal_file["reserve"] = reserve
+    fiscal_file["indicators"] = series
+    audits = build_audits(pdf_dir)
+    if audits:
+        fiscal_file["audits"] = audits
 
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "fiscal-indicators.json"), "w", encoding="utf-8") as f:
@@ -230,6 +311,10 @@ def export_fiscal(soumu_dir: str, out_dir: str) -> None:
         sources = json.load(f)
     new_ids = {s["id"] for s in new_sources}
     sources = [s for s in sources if s["id"] not in new_ids] + new_sources
+    if audits:
+        for s in sources:
+            if s["id"] == "r7-kessan-shinsa" and "audit" not in s.get("use", []):
+                s.setdefault("use", []).append("audit")
     with open(sources_path, "w", encoding="utf-8") as f:
         json.dump(sources, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -244,15 +329,19 @@ def export_fiscal(soumu_dir: str, out_dir: str) -> None:
         f.write("\n")
 
     latest = {s["label"]: (s["values"][-1]["value"], s["values"][-1]["rank"]) for s in series}
-    print(f"OK: {len(by_year)} years ({min(by_year)}..{max(by_year)}), latest={latest}")
+    print(
+        f"OK: {len(by_year)} years ({min(by_year)}..{max(by_year)}), "
+        f"reserve={len(reserve['history']) if reserve else 0}y, audits={len(audits)}, latest={latest}"
+    )
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--soumu-dir", default=SOUMU_DIR_DEFAULT)
+    p.add_argument("--pdf-dir", default=PDF_DIR_DEFAULT)
     p.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "public", "data", "local-gov", "fukuoka-city"))
     args = p.parse_args()
-    export_fiscal(args.soumu_dir, args.out_dir)
+    export_fiscal(args.soumu_dir, args.out_dir, args.pdf_dir)
 
 
 if __name__ == "__main__":

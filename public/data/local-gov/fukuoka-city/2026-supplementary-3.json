@@ -1,0 +1,1407 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "year": 2026,
+  "year_label": "令和8年度",
+  "basis": "supplementary",
+  "supplementary": {
+    "round": "9月補正",
+    "kind": "定例"
+  },
+  "unit_source": "千円",
+  "accounts": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "一般会計"
+    },
+    {
+      "id": "special:kokumin-kenko-hoken",
+      "kind": "special",
+      "name": "国民健康保険事業特別会計"
+    },
+    {
+      "id": "special:shisai-kanri",
+      "kind": "special",
+      "name": "市債管理特別会計"
+    }
+  ],
+  "rows": [
+    {
+      "id": "general/revenue/18-2-7",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 18,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "国庫補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 7,
+        "name": "土木費国庫補助金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 10604340000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 13000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 10617340000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 3,
+          "no_src": "text",
+          "name": "河川水路改修費補助金",
+          "name_src": "text",
+          "amount": {
+            "v": 13000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/18-2-8",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 18,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "国庫補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 8,
+        "name": "都市計画費国庫補助金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 3932315000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 456592000,
+        "src": "text"
+      },
+      "after": {
+        "v": 4388907000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 3,
+          "no_src": "text",
+          "name": "街路新設改良費補助金",
+          "name_src": "text",
+          "amount": {
+            "v": 456592000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/18-2-9",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 18,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "国庫補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 9,
+        "name": "港湾空港費国庫補助金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 491386000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 74500000,
+        "src": "text"
+      },
+      "after": {
+        "v": 565886000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "港湾改修費補助金",
+          "name_src": "text",
+          "amount": {
+            "v": 74500000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/19-2-6",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 19,
+        "name": "県支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "県補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 6,
+        "name": "土木費県補助金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 159732000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 11000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 170732000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "福岡県流域治水協働推進事業(整備費)補助金",
+          "name_src": "text",
+          "amount": {
+            "v": 11000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/23-1-1",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 23,
+        "name": "繰越金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "繰越金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "繰越金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 100000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 200872000,
+        "src": "text"
+      },
+      "after": {
+        "v": 300872000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "前年度繰越金",
+          "name_src": "text",
+          "amount": {
+            "v": 200872000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25-1-1",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "総務債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 4751000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 49000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 4800000000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "スポーツ施設整備債",
+          "name_src": "text",
+          "amount": {
+            "v": 49000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25-1-7",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 7,
+        "name": "土木債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 19500000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 11000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 19511000000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "河川水路改良債",
+          "name_src": "text",
+          "amount": {
+            "v": 11000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25-1-8",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 8,
+        "name": "都市計画債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 6606000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 407000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 7013000000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "街路橋りょう整備債",
+          "name_src": "text",
+          "amount": {
+            "v": 407000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25-1-9",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 9,
+        "name": "港湾空港債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 2962000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 121000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 3083000000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "港湾改修債",
+          "name_src": "text",
+          "amount": {
+            "v": 121000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "general/expense/2-1-15",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 2,
+        "name": "総務費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "総務管理費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 15,
+        "name": "スポーツ振興推進費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 6423223000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 66312000,
+        "src": "text"
+      },
+      "after": {
+        "v": 6489535000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 8
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 49000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 17312000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 14,
+          "name": "工事請負費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 66312000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "市民局所管"
+      ],
+      "items": [
+        {
+          "name": "スポーツ施設費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 66312000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "general/expense/2-1-16",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 2,
+        "name": "総務費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "総務管理費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 16,
+        "name": "生活安全対策費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 389504000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 20000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 409504000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 8
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 20000000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 12,
+          "name": "委託料",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 20000000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "市民局所管"
+      ],
+      "items": [
+        {
+          "name": "モラル・マナー向上市民啓発事業の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 20000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "general/expense/4-2-3",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 4,
+        "name": "保健福祉費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "保健衛生費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 3,
+        "name": "感染症対策費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 7079132000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 101467000,
+        "src": "text"
+      },
+      "after": {
+        "v": 7180599000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 8
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 101467000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 12,
+          "name": "委託料",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 101467000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "保健医療局所管"
+      ],
+      "items": [
+        {
+          "name": "感染症予防等経費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 101467000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "general/expense/8-3-3",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 8,
+        "name": "土木費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "河川水路費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 3,
+        "name": "河川水路改良費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 2265026000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 37000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 2302026000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 8
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 24000000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 11000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 2000000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 14,
+          "name": "工事請負費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 37000000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "道路下水道局所管"
+      ],
+      "items": [
+        {
+          "name": "公共事業の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 37000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "general/expense/9-3-1",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 9,
+        "name": "都市計画費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "街路橋りょう費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "街路新設改良費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 3615013000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 908185000,
+        "src": "text"
+      },
+      "after": {
+        "v": 4523198000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 10
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 456592000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 407000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 44593000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 12,
+          "name": "委託料",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 61000000,
+            "src": "text"
+          }
+        },
+        {
+          "no": 14,
+          "name": "工事請負費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 414724000,
+            "src": "text"
+          }
+        },
+        {
+          "no": 16,
+          "name": "公有財産購入費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 432461000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "道路下水道局所管"
+      ],
+      "items": [
+        {
+          "name": "公共事業の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 908185000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "general/expense/10-2-1",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 10,
+        "name": "港湾空港費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "港湾建設費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "港湾改修費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 5041873000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 211000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 5252873000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 10
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 74500000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 121000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 15500000,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 14,
+          "name": "工事請負費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 211000000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "港湾空港局所管"
+      ],
+      "items": [
+        {
+          "name": "公共事業の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 196000000,
+            "src": "text"
+          }
+        },
+        {
+          "name": "アイランドシティ関連事業の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 15000000,
+            "src": "text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "special:kokumin-kenko-hoken/revenue/4-2-1",
+      "account": "special:kokumin-kenko-hoken",
+      "side": "revenue",
+      "kan": {
+        "no": 4,
+        "name": "県支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "県補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "保険給付費等交付金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 95993033000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 100902000,
+        "src": "text"
+      },
+      "after": {
+        "v": 96093935000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "保険給付費等特別交付金",
+          "name_src": "text",
+          "amount": {
+            "v": 100902000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "special:kokumin-kenko-hoken/expense/1-1-1",
+      "account": "special:kokumin-kenko-hoken",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "総務費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "総務管理費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "一般管理費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 2010788000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 100902000,
+        "src": "text"
+      },
+      "after": {
+        "v": 2111690000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 18
+        }
+      ],
+      "setsu": [
+        {
+          "no": 12,
+          "name": "委託料",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 100902000,
+            "src": "text"
+          }
+        }
+      ],
+      "items": [
+        {
+          "name": "一般管理費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 100902000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    },
+    {
+      "id": "special:shisai-kanri/revenue/1-1-1",
+      "account": "special:shisai-kanri",
+      "side": "revenue",
+      "kan": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "一般会計債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 53251333000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 588000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 53839333000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "総務債",
+          "name_src": "text",
+          "amount": {
+            "v": 49000000,
+            "src": "text"
+          }
+        },
+        {
+          "no": 7,
+          "no_src": "text",
+          "name": "土木債",
+          "name_src": "text",
+          "amount": {
+            "v": 11000000,
+            "src": "text"
+          }
+        },
+        {
+          "no": 8,
+          "no_src": "text",
+          "name": "都市計画債",
+          "name_src": "text",
+          "amount": {
+            "v": 407000000,
+            "src": "text"
+          }
+        },
+        {
+          "no": 9,
+          "no_src": "text",
+          "name": "港湾空港債",
+          "name_src": "text",
+          "amount": {
+            "v": 121000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "special:shisai-kanri/revenue/1-1-7",
+      "account": "special:shisai-kanri",
+      "side": "revenue",
+      "kan": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 7,
+        "name": "下水道事業会計債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 15049000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 116000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 15165000000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "下水道事業債",
+          "name_src": "text",
+          "amount": {
+            "v": 116000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "special:shisai-kanri/expense/1-1-1",
+      "account": "special:shisai-kanri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "繰出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "他会計繰出金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "一般会計繰出金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 53251333000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 588000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 53839333000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 24
+        }
+      ],
+      "setsu": [
+        {
+          "no": 27,
+          "name": "繰出金",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 588000000,
+            "src": "text"
+          }
+        }
+      ],
+      "items": [
+        {
+          "name": "市債収入金繰出金の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 588000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ],
+      "transfer": {
+        "to_account": "general"
+      }
+    },
+    {
+      "id": "special:shisai-kanri/expense/1-1-7",
+      "account": "special:shisai-kanri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "繰出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "他会計繰出金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 7,
+        "name": "下水道事業会計繰出金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 18577000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 116000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 18693000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-9gatsu",
+          "page": 24
+        }
+      ],
+      "setsu": [
+        {
+          "no": 27,
+          "name": "繰出金",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 116000000,
+            "src": "text"
+          }
+        }
+      ],
+      "items": [
+        {
+          "name": "市債収入金繰出金の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 116000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    }
+  ],
+  "supplementary_flows": [
+    {
+      "kan": 18,
+      "kan_name": "国庫支出金",
+      "funding": "national",
+      "amount": 544092000
+    },
+    {
+      "kan": 19,
+      "kan_name": "県支出金",
+      "funding": "national",
+      "amount": 11000000
+    },
+    {
+      "kan": 23,
+      "kan_name": "繰越金",
+      "funding": "general",
+      "amount": 200872000
+    },
+    {
+      "kan": 25,
+      "kan_name": "市債",
+      "funding": "bond",
+      "amount": 588000000
+    }
+  ],
+  "checks": {
+    "rows": 21,
+    "all_ok": 21,
+    "rules": {
+      "funding": 6,
+      "before_plus_amount": 21,
+      "setsu": 21,
+      "items": 9
+    },
+    "external": {
+      "補正前_直前予算": "全21目 鎖検算一致",
+      "明細_総括表": "一般会計（歳入9目・歳出6目・+1,343,964,000円）・特別会計2会計 一致",
+      "歳出財源内訳_歳入振り分け": "一般会計の4財源区分すべて差 0 円で一致"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "year": 2026,
+  "year_label": "令和8年度",
+  "basis": "supplementary",
+  "supplementary": {
+    "round": "6月補正（追加）",
+    "kind": "定例"
+  },
+  "unit_source": "千円",
+  "accounts": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "一般会計"
+    }
+  ],
+  "rows": [
+    {
+      "id": "general/revenue/18-2-12",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 18,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "国庫補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 12,
+        "name": "緊急経済対策費国庫補助金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 167465000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 450000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 617465000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "物価高騰対応重点支援地方創生臨時交付金",
+          "name_src": "text",
+          "amount": {
+            "v": 450000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu-tsuika",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "general/expense/5-1-2",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 5,
+        "name": "環境費",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "生活環境費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 2,
+        "name": "環境対策費",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 1893779000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 450000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 2343779000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu-tsuika",
+          "page": 6
+        }
+      ],
+      "funding": {
+        "national": {
+          "v": 450000000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 0,
+          "src": "text"
+        }
+      },
+      "setsu": [
+        {
+          "no": 18,
+          "name": "負担金、補助及び交付金",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 450000000,
+            "src": "text"
+          },
+          "sub": [
+            {
+              "name": "福岡市地球温暖化対策負担金",
+              "name_src": "text",
+              "amount": {
+                "v": 450000000,
+                "src": "text"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "環境局所管"
+      ],
+      "items": [
+        {
+          "name": "環境にやさしい都市づくり推進経費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 450000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ]
+    }
+  ],
+  "supplementary_flows": [
+    {
+      "kan": 18,
+      "kan_name": "国庫支出金",
+      "funding": "national",
+      "amount": 450000000
+    }
+  ],
+  "checks": {
+    "rows": 2,
+    "all_ok": 2,
+    "rules": {
+      "funding": 1,
+      "before_plus_amount": 2,
+      "setsu": 2,
+      "items": 1
+    },
+    "external": {
+      "補正前_直前予算": "全2目 鎖検算一致",
+      "明細_総括表": "一般会計（歳入1目・歳出1目・+450,000,000円）・特別会計0会計 一致",
+      "歳出財源内訳_歳入振り分け": "一般会計の4財源区分すべて差 0 円で一致"
+    }
+  }
+}

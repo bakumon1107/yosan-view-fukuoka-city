@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""福岡市 令和8年度6月補正予算（段階6: 詳しく・目/節/細節/説明欄の事項）の抽出と検算。
+"""福岡市 令和8年度補正予算（6月補正・6月補正追加・9月補正、目/節/細節/事項）の抽出と鎖検算。
 
-入力 PDF（リポジトリ外 `~/data/fukuoka-city/pdf/R8nendo6gatsuhosei_setsumeisyo.pdf`）:
-- p.3: 一般会計 歳入総括表（款単位の検算用）
-- p.4: 一般会計 歳出総括表（款単位・財源内訳・注の一般財源内訳の検算用）
-- p.5-6: 一般会計 歳入明細（目・節）
-- p.8-11: 一般会計 歳出明細（見開き PL/PR ペア 2組: 目・財源内訳・節・細節・説明欄の事項）
+入力 PDF（リポジトリ外 `~/data/fukuoka-city/pdf/`）:
+- R8nendo6gatsuhosei_setsumeisyo.pdf（6月補正）
+- R8nendo6gatsuhosei_tsuika_setsumeisyo.pdf（6月補正追加）
+- R8nendo9gatsuhosei_setsumeisyo.pdf（9月補正）
 
 出力:
-- public/data/local-gov/fukuoka-city/2026-supplementary-1.json（目単位、granularity 省略='moku'）
-- public/data/local-gov/fukuoka-city/index.json の datasets・sources を更新
+- public/data/local-gov/fukuoka-city/2026-supplementary-1.json
+- public/data/local-gov/fukuoka-city/2026-supplementary-2.json
+- public/data/local-gov/fukuoka-city/2026-supplementary-3.json
+- scripts/local-gov/fukuoka-city/sources.json・public/data/local-gov/fukuoka-city/index.json を更新
 """
 import argparse
 import json
@@ -44,11 +45,63 @@ from extract_r8_detail import (  # noqa: E402
 )
 
 PDF_DIR_DEFAULT = os.path.expanduser("~/data/fukuoka-city/pdf")
-PDF_NAME = "R8nendo6gatsuhosei_setsumeisyo.pdf"
-SOURCE_ID = "r8-hosei-6gatsu"
-FILE_NAME = "2026-supplementary-1.json"
-
 AMT_RE = re.compile(r"(?:△\s*[\d,]+|[\d,]+|[－-])")
+
+ROUNDS: list[dict] = [
+    {
+        "file": "2026-supplementary-1.json",
+        "label": "令和8年度 6月補正",
+        "round": "6月補正",
+        "kind": "定例",
+        "pdf": "R8nendo6gatsuhosei_setsumeisyo.pdf",
+        "source_id": "r8-hosei-6gatsu",
+        "source_title": "令和8年度6月 一般会計及び特別会計補正予算案説明書",
+        "source_url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8nendor6gatsuhosei.html",
+        "sha256": "2d59c9fb936436b9c221c7ca51bd41114528b05de4ca4d847f12cf93041b6dc5",
+        "retrieved": "2026-12-04",
+        "gen_rev": (5, 6),
+        "gen_exp": (8, 11),
+        "general_overrides": {22: 60_664_000},
+        "specials": [
+            {"id": "special:shisai-kanri", "name": "市債管理特別会計", "rev": (14, 14), "exp": (16, 17)},
+        ],
+    },
+    {
+        "file": "2026-supplementary-2.json",
+        "label": "令和8年度 6月補正（追加）",
+        "round": "6月補正（追加）",
+        "kind": "定例",
+        "pdf": "R8nendo6gatsuhosei_tsuika_setsumeisyo.pdf",
+        "source_id": "r8-hosei-6gatsu-tsuika",
+        "source_title": "令和8年度6月 一般会計補正予算案説明書（追加提出分）",
+        "source_url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8nendor6gatsuhosei_tsuika.html",
+        "sha256": "c71356ceebdf7528ea4b4360888c988211ab6d014ec7a0e40cd2c8ca28278d16",
+        "retrieved": "2026-12-22",
+        "gen_rev": (5, 5),
+        "gen_exp": (6, 7),
+        "general_overrides": {},
+        "specials": [],
+    },
+    {
+        "file": "2026-supplementary-3.json",
+        "label": "令和8年度 9月補正",
+        "round": "9月補正",
+        "kind": "定例",
+        "pdf": "R8nendo9gatsuhosei_setsumeisyo.pdf",
+        "source_id": "r8-hosei-9gatsu",
+        "source_title": "令和8年度9月 一般会計及び特別会計補正予算案説明書",
+        "source_url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8nendor9gatsuhosei.html",
+        "sha256": "b680302042a287f33c6686176cce5bcee3f0127cda031f8461afae99325e466f",
+        "retrieved": "2026-12-22",
+        "gen_rev": (5, 7),
+        "gen_exp": (8, 13),
+        "general_overrides": {},
+        "specials": [
+            {"id": "special:kokumin-kenko-hoken", "name": "国民健康保険事業特別会計", "rev": (16, 17), "exp": (18, 19)},
+            {"id": "special:shisai-kanri", "name": "市債管理特別会計", "rev": (22, 23), "exp": (24, 25)},
+        ],
+    },
+]
 
 
 def pdftotext_page(pdf_path: str, page: int) -> str:
@@ -61,16 +114,10 @@ def pdftotext_page(pdf_path: str, page: int) -> str:
     return res.stdout
 
 
-def clean_name(s: str) -> str:
-    return re.sub(r"\s+", "", parse_util.normalize_text(s))
-
-
 def parse_hosei_revenue_summary(text: str) -> tuple[dict[int, tuple[int, int, int]], tuple[int, int, int]]:
-    """p.3 歳入総括表から {款番号: (補正前, 補正額, 計)} と合計を抽出（検算用）。"""
-    lines = text.splitlines()
     by_kan: dict[int, tuple[int, int, int]] = {}
     totals = None
-    for raw in lines:
+    for raw in text.splitlines():
         norm = parse_util.normalize_text(raw)
         if "歳" in norm and "入" in norm and "合" in norm and "計" in norm:
             amts = AMT_RE.findall(norm)
@@ -96,11 +143,9 @@ def parse_hosei_revenue_summary(text: str) -> tuple[dict[int, tuple[int, int, in
 
 
 def parse_hosei_expense_summary(text: str) -> tuple[dict[int, tuple[int, ...]], tuple[int, ...]]:
-    """p.4 歳出総括表から {款番号: (補正前, 補正額, 計, 国県, 地方債, その他, 一般)} と合計を抽出（検算用）。"""
-    lines = text.splitlines()
     by_kan: dict[int, tuple[int, ...]] = {}
     totals = None
-    for raw in lines:
+    for raw in text.splitlines():
         norm = parse_util.normalize_text(raw)
         if "（注）" in raw or "(注)" in norm:
             break
@@ -132,11 +177,11 @@ def parse_hosei_expense_summary(text: str) -> tuple[dict[int, tuple[int, ...]], 
 
 def parse_hosei_revenue_detail(
     pdf_path: str,
-    p_start: int = 5,
-    p_end: int = 6,
+    p_start: int,
+    p_end: int,
+    source_id: str,
     account_id: str = "general",
 ) -> list[dict]:
-    """歳入明細から目・節を抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end)
 
@@ -209,16 +254,19 @@ def parse_hosei_revenue_detail(
                     "amount": {"v": amount, "src": "text"},
                     "after": {"v": after, "src": "text"},
                     "setsu": [],
-                    "pages": [{"source": SOURCE_ID, "page": p}],
+                    "pages": [{"source": source_id, "page": p}],
                 }
                 rows.append(cur_row)
             if cur_row is not None and setsu_ws:
                 _append_revenue_setsu(cur_row["setsu"], setsu_ws)
 
     for r in rows:
-        s_sum = sum(s["amount"]["v"] for s in r["setsu"])
-        if s_sum != r["amount"]["v"]:
-            raise ValueError(f"{r['id']}: 歳入節の合計 {s_sum:,} != 補正額 {r['amount']['v']:,}")
+        if r["setsu"]:
+            s_sum = sum(s["amount"]["v"] for s in r["setsu"])
+            if s_sum != r["amount"]["v"]:
+                raise ValueError(f"{r['id']}: 歳入節の合計 {s_sum:,} != 補正額 {r['amount']['v']:,}")
+        else:
+            del r["setsu"]
     return rows
 
 
@@ -227,7 +275,6 @@ def _parse_hosei_expense_items(
     moku_amount: int,
     pr_dx: float = 0.0,
 ) -> tuple[list[dict], list[str]]:
-    """補正歳出の説明欄から所管局（notes）と事項（items）を抽出・検算する。"""
     items: list[dict] = []
     notes: list[str] = []
     in_related_rev = False
@@ -239,7 +286,7 @@ def _parse_hosei_expense_items(
             x0 = lws[0][0]
             txt = parse_util.normalize_text(" ".join(w[4] for w in lws))
             compact = re.sub(r"\s+", "", txt)
-            m_bur = BUREAU_LINE_RE.match(txt) if x0 < 312 + pr_dx else None
+            m_bur = BUREAU_LINE_RE.match(txt) if x0 < 318 + pr_dx else None
             if m_bur:
                 bname = re.sub(r"\s+", "", m_bur.group(1))
                 if bname not in notes:
@@ -249,7 +296,7 @@ def _parse_hosei_expense_items(
             if compact == "関連歳入":
                 in_related_rev = True
                 continue
-            if x0 < 312 + pr_dx:
+            if x0 < 318 + pr_dx:
                 m_top = re.match(r"^(\d+)\.\s*(.+)$", txt)
                 if m_top:
                     in_related_rev = False
@@ -265,6 +312,12 @@ def _parse_hosei_expense_items(
                     continue
                 if not in_related_rev and not items and first_unnumbered is None and not re.match(r"^\(\d+\)", compact):
                     first_unnumbered = compact
+            if not in_related_rev and items and items[-1]["amount"]["v"] is None:
+                m_amt = re.search(r"(△?\s*[\d,]+)\s*千円\s*$", txt)
+                if m_amt and x0 < 340 + pr_dx:
+                    extra = re.sub(r"\s+", "", txt[:m_amt.start()])
+                    items[-1]["name"] += extra
+                    items[-1]["amount"]["v"] = parse_util.parse_amount_sen(m_amt.group(1))
 
     if not items and first_unnumbered:
         items.append({
@@ -275,7 +328,6 @@ def _parse_hosei_expense_items(
         })
         return items, notes
 
-    # 補正では財源組替のみ（金額印字なし = 補正額 0 円）の事項が混ざることがある（例: 4-3-1 の 1. 一般職職員給与費等）
     known_sum = sum(it["amount"]["v"] for it in items if it["amount"]["v"] is not None)
     if known_sum == moku_amount:
         for it in items:
@@ -294,12 +346,12 @@ def _parse_hosei_expense_items(
 
 def parse_hosei_expense_detail(
     pdf_path: str,
-    p_start: int = 8,
-    p_end: int = 11,
+    p_start: int,
+    p_end: int,
+    source_id: str,
     account_id: str = "general",
     is_special: bool = False,
 ) -> list[dict]:
-    """歳出明細（見開き PL/PR ペア）から目・財源・節・細節・事項を抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end, step=2)
     dx = 34.0 if is_special else 0.0
@@ -380,7 +432,7 @@ def parse_hosei_expense_detail(
                     "before": {"v": before, "src": "text"},
                     "amount": {"v": amount, "src": "text"},
                     "after": {"v": after, "src": "text"},
-                    "pages": [{"source": SOURCE_ID, "page": p_left}],
+                    "pages": [{"source": source_id, "page": p_left}],
                 }
                 if not is_special:
                     nat = _parse_cell_amount([w for w in l_band if 292 <= w[0] < 364]) or 0
@@ -417,138 +469,144 @@ def parse_hosei_expense_detail(
     return rows
 
 
-def export_r8_hosei(pdf_dir: str, out_dir: str) -> None:
-    pdf_path = os.path.join(pdf_dir, PDF_NAME)
-    rev_sum_by_kan, rev_totals = parse_hosei_revenue_summary(pdftotext_page(pdf_path, 3))
-    exp_sum_by_kan, exp_totals = parse_hosei_expense_summary(pdftotext_page(pdf_path, 4))
-
-    rev_rows = parse_hosei_revenue_detail(pdf_path, 5, 6)
-    exp_rows = parse_hosei_expense_detail(pdf_path, 8, 11)
-
-    # 市債管理特別会計（p.14 歳入、p.16-17 歳出）
-    sp_rev_rows = parse_hosei_revenue_detail(pdf_path, 14, 14, account_id="special:shisai-kanri")
-    sp_exp_rows = parse_hosei_expense_detail(pdf_path, 16, 17, account_id="special:shisai-kanri", is_special=True)
-    for r in sp_exp_rows:
-        if r["moku"]["name"] == "一般会計繰出金":
-            r["transfer"] = {"to_account": "general"}
-    if sum(r["amount"]["v"] for r in sp_rev_rows) != sum(r["amount"]["v"] for r in sp_exp_rows):
-        raise ValueError("市債管理特別会計の歳入・歳出補正額が一致しない")
-
-    # 1. 当初予算（目単位）との鎖の検算（補正前の額 == 当初予算の目の額）
+def export_all_hosei(pdf_dir: str, out_dir: str) -> None:
     with open(os.path.join(out_dir, "2026-initial.json"), encoding="utf-8") as f:
         initial = json.load(f)
-    init_by_id = {r["id"]: r["amount"]["v"] for r in initial["rows"]}
-    for r in rev_rows + exp_rows + sp_rev_rows + sp_exp_rows:
-        want_before = init_by_id.get(r["id"])
-        if want_before != r["before"]["v"]:
-            raise ValueError(f"{r['id']}: 補正前({r['before']['v']}) != 当初({want_before})")
+    running: dict[str, int] = {r["id"]: r["amount"]["v"] for r in initial["rows"]}
 
-    # 2. 総括表（p.3・p.4）の款別補正額・財源内訳との突合せ検算
-    rev_delta_by_kan: dict[int, int] = defaultdict(int)
-    for r in rev_rows:
-        rev_delta_by_kan[r["kan"]["no"]] += r["amount"]["v"]
-    for kno, (_, want_amt, _) in rev_sum_by_kan.items():
-        if rev_delta_by_kan.get(kno, 0) != want_amt:
-            raise ValueError(f"歳入 {kno}款: 明細補正額計 != 総括表({want_amt})")
-
-    exp_delta_by_kan: dict[int, list[int]] = defaultdict(lambda: [0, 0, 0, 0, 0])
-    for r in exp_rows:
-        acc = exp_delta_by_kan[r["kan"]["no"]]
-        acc[0] += r["amount"]["v"]
-        acc[1] += r["funding"]["national"]["v"]
-        acc[2] += r["funding"]["bond"]["v"]
-        acc[3] += r["funding"]["other"]["v"]
-        acc[4] += r["funding"]["general"]["v"]
-    for kno, (_, want_amt, _, wn, wb, wo, wg) in exp_sum_by_kan.items():
-        got = tuple(exp_delta_by_kan.get(kno, [0, 0, 0, 0, 0]))
-        if got != (want_amt, wn, wb, wo, wg):
-            raise ValueError(f"歳出 {kno}款: 明細計 {got} != 総括表 {(want_amt, wn, wb, wo, wg)}")
-
-    if rev_totals != exp_totals[:3]:
-        raise ValueError("歳入・歳出の補正合計が一致しない")
-
-    gen_rows = rev_rows + exp_rows
-    rows = gen_rows + sp_rev_rows + sp_exp_rows
-
-    # 3. 歳入の款 → 財源 の帯を生成（p.4 の注に明記: 22款 繰入金 60,664千円 = 財政調整基金繰入金 → 一般財源）
     with open(general_fund.table_path(HERE, 2026, "initial"), encoding="utf-8") as f:
         table = json.load(f)
-    flows, fails = general_fund.build_supplementary_flows(gen_rows, table, general_overrides={22: 60_664_000})
-    if fails or flows is None:
-        raise ValueError("supplementary_flows 検算失敗:\n" + "\n".join(fails))
 
-    sup_file = {
-        "schema_version": 1,
-        "gov_id": "fukuoka-city",
-        "year": 2026,
-        "year_label": "令和8年度",
-        "basis": "supplementary",
-        "supplementary": {"round": "6月補正", "kind": "定例"},
-        "unit_source": "千円",
-        "accounts": [
-            {"id": "general", "kind": "general", "name": "一般会計"},
-            {"id": "special:shisai-kanri", "kind": "special", "name": "市債管理特別会計"},
-        ],
-        "rows": rows,
-        "supplementary_flows": flows,
-        "checks": {
-            "rows": len(rows),
-            "all_ok": len(rows),
-            "rules": {
-                "funding": len(exp_rows),
-                "before_plus_amount": len(rows),
-                "setsu": sum(1 for r in rows if r.get("setsu")),
-                "items": sum(1 for r in exp_rows + sp_exp_rows if r.get("items")),
-            },
-            "external": {
-                "補正前_当初予算": f"全{len(rows)}目 一致",
-                "明細_総括表": f"一般会計（歳入{len(rev_rows)}目・歳出{len(exp_rows)}目・+{rev_totals[1]:,}円）・市債管理特別会計（+{sum(r['amount']['v'] for r in sp_rev_rows):,}円）一致",
-                "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
-            },
-        },
-    }
-
-    with open(os.path.join(out_dir, FILE_NAME), "w", encoding="utf-8") as f:
-        json.dump(sup_file, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-
-    # sources.json と index.json を更新
     sources_path = os.path.join(HERE, "sources.json")
     with open(sources_path, encoding="utf-8") as f:
         sources = json.load(f)
-    sup_source = {
-        "id": SOURCE_ID,
-        "title": "令和8年度6月 一般会計及び特別会計補正予算案説明書",
-        "url": "https://www.city.fukuoka.lg.jp/shisei/zaisei-kifu/zaisei-yosan/yosan-r08.html",
-        "sha256": "2d59c9fb936436b9c221c7ca51bd41114528b05de4ca4d847f12cf93041b6dc5",
-        "retrieved": "2026-12-04",
-        "use": ["supplementary"],
-    }
-    sources = [s for s in sources if s["id"] != SOURCE_ID] + [sup_source]
-    with open(sources_path, "w", encoding="utf-8") as f:
-        json.dump(sources, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-
     index_path = os.path.join(out_dir, "index.json")
     with open(index_path, encoding="utf-8") as f:
         index = json.load(f)
-    ds_entry = {
-        "year": 2026,
-        "label": "令和8年度 6月補正",
-        "basis": "supplementary",
-        "file": FILE_NAME,
-        "status": "verified",
-    }
-    index["datasets"] = [d for d in index["datasets"] if d["file"] != FILE_NAME] + [ds_entry]
+
+    for rd in ROUNDS:
+        pdf_path = os.path.join(pdf_dir, rd["pdf"])
+        sid = rd["source_id"]
+        rev_sum_by_kan, rev_totals = parse_hosei_revenue_summary(pdftotext_page(pdf_path, 3))
+        exp_sum_by_kan, exp_totals = parse_hosei_expense_summary(pdftotext_page(pdf_path, 4))
+
+        rev_rows = parse_hosei_revenue_detail(pdf_path, rd["gen_rev"][0], rd["gen_rev"][1], sid)
+        exp_rows = parse_hosei_expense_detail(pdf_path, rd["gen_exp"][0], rd["gen_exp"][1], sid)
+
+        accounts = [{"id": "general", "kind": "general", "name": "一般会計"}]
+        sp_all_rows: list[dict] = []
+        sp_exp_rows_all: list[dict] = []
+        for sp in rd["specials"]:
+            accounts.append({"id": sp["id"], "kind": "special", "name": sp["name"]})
+            sr = parse_hosei_revenue_detail(pdf_path, sp["rev"][0], sp["rev"][1], sid, account_id=sp["id"])
+            se = parse_hosei_expense_detail(pdf_path, sp["exp"][0], sp["exp"][1], sid, account_id=sp["id"], is_special=True)
+            for r in se:
+                if r["moku"]["name"] == "一般会計繰出金":
+                    r["transfer"] = {"to_account": "general"}
+            for r in sr:
+                if r["moku"]["name"] == "一般会計繰入金":
+                    r["transfer"] = {"from_account": "general"}
+            if sum(r["amount"]["v"] for r in sr) != sum(r["amount"]["v"] for r in se):
+                raise ValueError(f"{rd['round']} {sp['id']}: 歳入・歳出補正額が一致しない")
+            sp_all_rows.extend(sr + se)
+            sp_exp_rows_all.extend(se)
+
+        # 鎖検算（補正前の額 == 直前までの累計額。新設目は before == 0）
+        for r in rev_rows + exp_rows + sp_all_rows:
+            want_before = running.get(r["id"], 0)
+            if want_before != r["before"]["v"]:
+                raise ValueError(f"{rd['round']} {r['id']}: 補正前({r['before']['v']:,}) != 直前累計({want_before:,})")
+            running[r["id"]] = r["after"]["v"]
+
+        # 総括表との突合せ
+        rev_delta_by_kan: dict[int, int] = defaultdict(int)
+        for r in rev_rows:
+            rev_delta_by_kan[r["kan"]["no"]] += r["amount"]["v"]
+        for kno, (_, want_amt, _) in rev_sum_by_kan.items():
+            if rev_delta_by_kan.get(kno, 0) != want_amt:
+                raise ValueError(f"{rd['round']} 歳入 {kno}款: 明細計 != 総括表({want_amt})")
+
+        exp_delta_by_kan: dict[int, list[int]] = defaultdict(lambda: [0, 0, 0, 0, 0])
+        for r in exp_rows:
+            acc = exp_delta_by_kan[r["kan"]["no"]]
+            acc[0] += r["amount"]["v"]
+            acc[1] += r["funding"]["national"]["v"]
+            acc[2] += r["funding"]["bond"]["v"]
+            acc[3] += r["funding"]["other"]["v"]
+            acc[4] += r["funding"]["general"]["v"]
+        for kno, (_, want_amt, _, wn, wb, wo, wg) in exp_sum_by_kan.items():
+            got = tuple(exp_delta_by_kan.get(kno, [0, 0, 0, 0, 0]))
+            if got != (want_amt, wn, wb, wo, wg):
+                raise ValueError(f"{rd['round']} 歳出 {kno}款: 明細計 {got} != 総括表 {(want_amt, wn, wb, wo, wg)}")
+        if rev_totals != exp_totals[:3]:
+            raise ValueError(f"{rd['round']}: 歳入・歳出の補正合計が一致しない")
+
+        gen_rows = rev_rows + exp_rows
+        rows = gen_rows + sp_all_rows
+        flows, fails = general_fund.build_supplementary_flows(gen_rows, table, general_overrides=rd["general_overrides"])
+        if fails or flows is None:
+            raise ValueError(f"{rd['round']} supplementary_flows 検算失敗:\n" + "\n".join(fails))
+
+        sup_file = {
+            "schema_version": 1,
+            "gov_id": "fukuoka-city",
+            "year": 2026,
+            "year_label": "令和8年度",
+            "basis": "supplementary",
+            "supplementary": {"round": rd["round"], "kind": rd["kind"]},
+            "unit_source": "千円",
+            "accounts": accounts,
+            "rows": rows,
+            "supplementary_flows": flows,
+            "checks": {
+                "rows": len(rows),
+                "all_ok": len(rows),
+                "rules": {
+                    "funding": len(exp_rows),
+                    "before_plus_amount": len(rows),
+                    "setsu": sum(1 for r in rows if r.get("setsu")),
+                    "items": sum(1 for r in exp_rows + sp_exp_rows_all if r.get("items")),
+                },
+                "external": {
+                    "補正前_直前予算": f"全{len(rows)}目 鎖検算一致",
+                    "明細_総括表": f"一般会計（歳入{len(rev_rows)}目・歳出{len(exp_rows)}目・{rev_totals[1]:+,}円）・特別会計{len(rd['specials'])}会計 一致",
+                    "歳出財源内訳_歳入振り分け": "一般会計の4財源区分すべて差 0 円で一致",
+                },
+            },
+        }
+        with open(os.path.join(out_dir, rd["file"]), "w", encoding="utf-8") as f:
+            json.dump(sup_file, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
+        sup_source = {
+            "id": sid,
+            "title": rd["source_title"],
+            "url": rd["source_url"],
+            "sha256": rd["sha256"],
+            "retrieved": rd["retrieved"],
+            "use": ["supplementary"],
+        }
+        sources = [s for s in sources if s["id"] != sid] + [sup_source]
+        ds_entry = {
+            "year": 2026,
+            "label": rd["label"],
+            "basis": "supplementary",
+            "file": rd["file"],
+            "status": "verified",
+        }
+        index["datasets"] = [d for d in index["datasets"] if d["file"] != rd["file"]] + [ds_entry]
+        print(f"OK: {rd['round']} {len(accounts)} accts, {len(rows)} rows, gen_delta={rev_totals[1]:+,} yen, flows={len(flows)}")
+
+    # datasets を年度・種別順に整列（initial → supplementary 1..3 → settlement）
+    order = {"2026-initial.json": 0, "2026-supplementary-1.json": 1, "2026-supplementary-2.json": 2, "2026-supplementary-3.json": 3, "2025-settlement.json": 4}
+    index["datasets"].sort(key=lambda d: order.get(d["file"], 99))
     index["sources"] = sources
+    with open(sources_path, "w", encoding="utf-8") as f:
+        json.dump(sources, f, ensure_ascii=False, indent=2)
+        f.write("\n")
     with open(index_path, "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=2)
         f.write("\n")
-
-    print(
-        f"OK: 6月補正（目単位） {len(rev_rows)} rev + {len(exp_rows)} exp mokus, "
-        f"delta=+{rev_totals[1]:,} yen, flows={len(flows)}"
-    )
 
 
 def main() -> None:
@@ -556,7 +614,7 @@ def main() -> None:
     p.add_argument("--pdf-dir", default=PDF_DIR_DEFAULT)
     p.add_argument("--out-dir", default=os.path.join(REPO_ROOT, "public", "data", "local-gov", "fukuoka-city"))
     args = p.parse_args()
-    export_r8_hosei(args.pdf_dir, args.out_dir)
+    export_all_hosei(args.pdf_dir, args.out_dir)
 
 
 if __name__ == "__main__":

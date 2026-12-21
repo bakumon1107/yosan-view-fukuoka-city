@@ -314,7 +314,7 @@ def export_r7_settlement(pdf_dir: str, out_dir: str) -> None:
         "url": "https://www.city.fukuoka.lg.jp/kansajimu/kansa1/shisei/kansa/documents/R7kessann_i.pdf",
         "sha256": SOURCE_SHA256,
         "retrieved": "2026-12-21",
-        "use": ["settlement"],
+        "use": ["settlement", "audit"],
     }
     sources = [s for s in sources if s["id"] != SOURCE_ID] + [src_entry]
     with open(sources_path, "w", encoding="utf-8") as f:

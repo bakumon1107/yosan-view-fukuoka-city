@@ -4,7 +4,6 @@
   "year": 2026,
   "year_label": "令和8年度",
   "basis": "supplementary",
-  "granularity": "kan",
   "supplementary": {
     "round": "6月補正",
     "kind": "定例"
@@ -19,7 +18,7 @@
   ],
   "rows": [
     {
-      "id": "general/revenue/19",
+      "id": "general/revenue/19-2-5",
       "account": "general",
       "side": "revenue",
       "kan": {
@@ -27,8 +26,18 @@
         "name": "県支出金",
         "name_src": "text"
       },
+      "kou": {
+        "no": 2,
+        "name": "県補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 5,
+        "name": "農林水産業費県補助金",
+        "name_src": "text"
+      },
       "before": {
-        "v": 62697122000,
+        "v": 815765000,
         "src": "text"
       },
       "amount": {
@@ -36,18 +45,30 @@
         "src": "text"
       },
       "after": {
-        "v": 62750474000,
+        "v": 869117000,
         "src": "text"
       },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "農林業振興費補助金",
+          "name_src": "text",
+          "amount": {
+            "v": 53352000,
+            "src": "text"
+          }
+        }
+      ],
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 3
+          "page": 5
         }
       ]
     },
     {
-      "id": "general/revenue/21",
+      "id": "general/revenue/21-1-3",
       "account": "general",
       "side": "revenue",
       "kan": {
@@ -55,8 +76,18 @@
         "name": "寄附金",
         "name_src": "text"
       },
+      "kou": {
+        "no": 1,
+        "name": "寄附金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 3,
+        "name": "保健福祉費寄附金",
+        "name_src": "text"
+      },
       "before": {
-        "v": 4307015000,
+        "v": 143977000,
         "src": "text"
       },
       "amount": {
@@ -64,18 +95,30 @@
         "src": "text"
       },
       "after": {
-        "v": 4403015000,
+        "v": 239977000,
         "src": "text"
       },
+      "setsu": [
+        {
+          "no": 3,
+          "no_src": "text",
+          "name": "高齢福祉費寄附金",
+          "name_src": "text",
+          "amount": {
+            "v": 96000000,
+            "src": "text"
+          }
+        }
+      ],
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 3
+          "page": 5
         }
       ]
     },
     {
-      "id": "general/revenue/22",
+      "id": "general/revenue/22-1-1",
       "account": "general",
       "side": "revenue",
       "kan": {
@@ -83,8 +126,18 @@
         "name": "繰入金",
         "name_src": "text"
       },
+      "kou": {
+        "no": 1,
+        "name": "財政調整基金繰入金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "財政調整基金繰入金",
+        "name_src": "text"
+      },
       "before": {
-        "v": 20902814000,
+        "v": 5000000000,
         "src": "text"
       },
       "amount": {
@@ -92,18 +145,30 @@
         "src": "text"
       },
       "after": {
-        "v": 20963478000,
+        "v": 5060664000,
         "src": "text"
       },
+      "setsu": [
+        {
+          "no": 1,
+          "no_src": "text",
+          "name": "財政調整基金受入金",
+          "name_src": "text",
+          "amount": {
+            "v": 60664000,
+            "src": "text"
+          }
+        }
+      ],
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 3
+          "page": 5
         }
       ]
     },
     {
-      "id": "general/revenue/25",
+      "id": "general/revenue/25-1-6",
       "account": "general",
       "side": "revenue",
       "kan": {
@@ -111,8 +176,18 @@
         "name": "市債",
         "name_src": "text"
       },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 6,
+        "name": "経済観光文化債",
+        "name_src": "text"
+      },
       "before": {
-        "v": 53102333000,
+        "v": 2501000000,
         "src": "text"
       },
       "amount": {
@@ -120,18 +195,30 @@
         "src": "text"
       },
       "after": {
-        "v": 53251333000,
+        "v": 2650000000,
         "src": "text"
       },
+      "setsu": [
+        {
+          "no": 2,
+          "no_src": "text",
+          "name": "文化施設整備事業債",
+          "name_src": "text",
+          "amount": {
+            "v": 149000000,
+            "src": "text"
+          }
+        }
+      ],
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 3
+          "page": 5
         }
       ]
     },
     {
-      "id": "general/expense/4",
+      "id": "general/expense/4-3-1",
       "account": "general",
       "side": "expense",
       "kan": {
@@ -139,8 +226,18 @@
         "name": "保健福祉費",
         "name_src": "text"
       },
+      "kou": {
+        "no": 3,
+        "name": "高齢福祉費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "高齢福祉総務費",
+        "name_src": "text"
+      },
       "before": {
-        "v": 263476880000,
+        "v": 26370408000,
         "src": "text"
       },
       "amount": {
@@ -148,7 +245,7 @@
         "src": "text"
       },
       "after": {
-        "v": 263556880000,
+        "v": 26450408000,
         "src": "text"
       },
       "funding": {
@@ -172,12 +269,46 @@
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 4
+          "page": 8
+        }
+      ],
+      "setsu": [
+        {
+          "no": 12,
+          "name": "委託料",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 80000000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "福祉局所管"
+      ],
+      "items": [
+        {
+          "name": "一般職職員給与費等",
+          "name_src": "text",
+          "amount": {
+            "v": 0,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        },
+        {
+          "name": "その他の経費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 80000000,
+            "src": "text"
+          }
         }
       ]
     },
     {
-      "id": "general/expense/6",
+      "id": "general/expense/6-1-3",
       "account": "general",
       "side": "expense",
       "kan": {
@@ -185,8 +316,18 @@
         "name": "農林水産業費",
         "name_src": "text"
       },
+      "kou": {
+        "no": 1,
+        "name": "農林業費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 3,
+        "name": "農林業振興費",
+        "name_src": "text"
+      },
       "before": {
-        "v": 9581807000,
+        "v": 1786542000,
         "src": "text"
       },
       "amount": {
@@ -194,7 +335,7 @@
         "src": "text"
       },
       "after": {
-        "v": 9661832000,
+        "v": 1866567000,
         "src": "text"
       },
       "funding": {
@@ -218,12 +359,48 @@
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 4
+          "page": 8
+        }
+      ],
+      "setsu": [
+        {
+          "no": 18,
+          "name": "負担金、補助及び交付金",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 80025000,
+            "src": "text"
+          },
+          "sub": [
+            {
+              "name": "農林業振興事業費補助金",
+              "name_src": "text",
+              "amount": {
+                "v": 80025000,
+                "src": "text"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "農林水産局所管"
+      ],
+      "items": [
+        {
+          "name": "農地保全・生産基盤整備費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 80025000,
+            "src": "text"
+          },
+          "no_amount_printed": true
         }
       ]
     },
     {
-      "id": "general/expense/7",
+      "id": "general/expense/7-3-2",
       "account": "general",
       "side": "expense",
       "kan": {
@@ -231,8 +408,18 @@
         "name": "経済観光文化費",
         "name_src": "text"
       },
+      "kou": {
+        "no": 3,
+        "name": "文化費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 2,
+        "name": "ミュージアム費",
+        "name_src": "text"
+      },
       "before": {
-        "v": 175146143000,
+        "v": 3640508000,
         "src": "text"
       },
       "amount": {
@@ -240,7 +427,7 @@
         "src": "text"
       },
       "after": {
-        "v": 175345134000,
+        "v": 3839499000,
         "src": "text"
       },
       "funding": {
@@ -264,7 +451,33 @@
       "pages": [
         {
           "source": "r8-hosei-6gatsu",
-          "page": 4
+          "page": 10
+        }
+      ],
+      "setsu": [
+        {
+          "no": 14,
+          "name": "工事請負費",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 198991000,
+            "src": "text"
+          }
+        }
+      ],
+      "notes": [
+        "経済観光文化局所管"
+      ],
+      "items": [
+        {
+          "name": "博物館費の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 198991000,
+            "src": "text"
+          },
+          "no_amount_printed": true
         }
       ]
     }
@@ -300,10 +513,13 @@
     "all_ok": 7,
     "rules": {
       "funding": 3,
-      "before_plus_amount": 7
+      "before_plus_amount": 7,
+      "setsu": 7,
+      "items": 3
     },
     "external": {
-      "補正前_当初予算": "全41款 一致",
+      "補正前_当初予算": "全7目 一致",
+      "明細_総括表": "歳入4目・歳出3目・合計 +359,016,000 円 一致",
       "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
     }
   }

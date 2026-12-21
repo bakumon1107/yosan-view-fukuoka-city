@@ -9,7 +9,7 @@ import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 import { formatSignedYen } from '@/client/lib/local-gov-yen';
 import { NAME_SRC_LABEL } from '@/client/lib/local-gov-labels';
 import { ValueSourceMark } from './ValueSourceMark';
-import { FUNDING_KINDS, isOcrName } from '@/app/lib/local-gov/graph';
+import { FUNDING_KINDS, fundingLabel, isOcrName } from '@/app/lib/local-gov/graph';
 
 
 function yen(v: Value | undefined) {
@@ -240,9 +240,11 @@ export function LocalDetailPanel({
           <h3 className="mb-1 text-xs font-bold text-mirai-text-muted">財源内訳</h3>
           <table className="w-full">
             <tbody>
-              {FUNDING_KINDS.map(({ key, label }) => (
+              {FUNDING_KINDS.map(({ key }) => (
                 <tr key={key}>
-                  <th className="py-0.5 text-left font-normal">{label}</th>
+                  <th className="py-0.5 text-left font-normal">
+                    {fundingLabel(key, index.gov.kind === 'municipality' ? '国県支出金' : '国庫支出金')}
+                  </th>
                   <td className="text-right">{yen(row.funding![key])}<Mark v={row.funding![key]} /></td>
                 </tr>
               ))}

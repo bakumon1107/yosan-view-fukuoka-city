@@ -9,7 +9,7 @@ import { enterpriseExpense, netTotal } from '@/app/lib/local-gov/totals';
 import { previousBoxValues, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
 import { composeLatest } from '@/app/lib/local-gov/supplement';
 import { supplementDiffTree, withoutZero } from '@/app/lib/local-gov/supplement-diff';
-import { fundProfiles, fundRows } from '@/app/lib/local-gov/funds';
+import { fundFlows, fundProfiles, fundRows, fundRulesFor } from '@/app/lib/local-gov/funds';
 import type { LocalBudgetFile, LocalFiscalFile, LocalFundsFile, LocalGovIndex } from '@/types/local-gov';
 
 const DATA_DIR = path.join(__dirname, '..', 'public', 'data', 'local-gov', 'fukuoka-city');
@@ -100,6 +100,22 @@ test('福岡市の基金データ（R7 決算・38調書）が検証を通り、
   const rows = fundRows(fundsFile.funds, null);
   assert.equal(rows.length, 38);
   assert.equal(rows[0].name, '市債管理基金');
+
+  // 福岡市固有の FUND_RULES が名前に「基金」を含まない積立・繰入や会計別基金を漏れなく結ぶこと
+  const initial = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-initial.json'), 'utf-8')) as LocalBudgetFile;
+  const flows = fundFlows(initial, fundRulesFor('fukuoka-city'));
+  const fundNames = new Set(fundsFile.funds.items.map(it => it.name));
+  const unmatched = [...flows.byFund.keys()].filter(name => !fundNames.has(name));
+  assert.deepEqual(unmatched, [], `基金調書に一致しない出入りがある: ${unmatched.join(', ')}`);
+  assert.ok((flows.byFund.get('庁舎建設等資金積立金')?.deposit.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('庁舎建設等資金積立金')?.withdraw.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('環境市民ファンド')?.withdraw.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('事業系ごみ資源化推進ファンド')?.withdraw.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('土地開発基金')?.deposit.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('港湾整備事業基金（一般会計）')?.deposit.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('港湾整備事業基金（特別会計）')?.deposit.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('貝塚駅周辺土地区画整理事業等基金（特別会計）')?.withdraw.length ?? 0) > 0);
+  assert.ok((flows.byFund.get('貝塚駅周辺土地区画整理事業等基金（特別会計）')?.deposit.length ?? 0) > 0);
 });
 
 test('福岡市の財政の指標データ（H28〜R7・20政令市比較）が検証を通る', () => {
@@ -116,35 +132,63 @@ test('福岡市の財政の指標データ（H28〜R7・20政令市比較）が�
     assert.equal(ind.values[ind.values.length - 1].year, 2025);
   }
   assert.equal(fiscal.indicators.find(i => i.key === 'future_burden')?.threshold, 350);
+
+  // 財政調整基金の推移（R4〜R7）と監査委員の基金運用状況審査意見
+  assert.ok(fiscal.reserve);
+  assert.equal(fiscal.reserve.label, '財政調整基金');
+  assert.equal(fiscal.reserve.history.length, 4);
+  assert.equal(fiscal.reserve.history[0].year, 2022);
+  assert.equal(fiscal.reserve.history[3].year, 2025);
+  assert.equal(fiscal.reserve.history[3].total, 36_853_419_000);
+  assert.equal(fiscal.reserve.outlook, null);
+  assert.equal(fiscal.reserve.target, null);
+
+  assert.ok(fiscal.audits && fiscal.audits.length === 1);
+  assert.equal(fiscal.audits[0].body, '監査委員');
+  assert.equal(fiscal.audits[0].date, '2026-08-25');
+  assert.equal(fiscal.audits[0].finding, false);
+  assert.deepEqual(fiscal.audits[0].funds, [
+    '土地開発基金',
+    '国民健康保険高額療養費貸付基金',
+    '介護保険資金貸付基金',
+  ]);
 });
 
-test('福岡市の R8 6月補正データが検証を通り、補正後3列のかんたん図と増減の表が作れる', () => {
+test('福岡市の R8 補正データ（6月・6月追加・9月）が検証を通り、補正後3列のかんたん図と増減の表が作れる', () => {
   const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
   const initial = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-initial.json'), 'utf-8')) as LocalBudgetFile;
-  const sup = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-supplementary-1.json'), 'utf-8')) as LocalBudgetFile;
+  const sup1 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-supplementary-1.json'), 'utf-8')) as LocalBudgetFile;
+  const sup2 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-supplementary-2.json'), 'utf-8')) as LocalBudgetFile;
+  const sup3 = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2026-supplementary-3.json'), 'utf-8')) as LocalBudgetFile;
 
-  assert.deepEqual(validateBudgetFile(sup).errors, []);
-  assert.deepEqual(validateAgainstIndex(sup, index, '2026-supplementary-1.json'), []);
+  for (const [fn, sup] of [
+    ['2026-supplementary-1.json', sup1],
+    ['2026-supplementary-2.json', sup2],
+    ['2026-supplementary-3.json', sup3],
+  ] as const) {
+    assert.deepEqual(validateBudgetFile(sup).errors, [], `${fn} errors`);
+    assert.deepEqual(validateAgainstIndex(sup, index, fn), [], `${fn} index errors`);
+    assert.equal(sup.granularity, undefined);
+  }
 
-  const composed = composeLatest(initial, [sup]);
+  const composed = composeLatest(initial, [sup1, sup2, sup3]);
   assert.ok(composed.composed?.flows);
   const disp = simpleDisplay(composed, 'general', 0, '国県支出金');
   assert.ok(disp.fundingColors);
-  assert.equal(disp.graph.totals.gross, 1_132_170_016_000);
+  // 1,131,811,000,000 + 359,016,000 + 450,000,000 + 1,343,964,000
+  assert.equal(disp.graph.totals.gross, 1_133_963_980_000);
 
   const tree = withoutZero(supplementDiffTree(composed, { side: 'expense', byAccount: false }));
-  assert.equal(tree.length, 3);
   assert.equal(
     tree.reduce((s, n) => s + (n.after - n.before), 0),
-    359_016_000
+    2_152_980_000
   );
-  // 段階6・7（詳しく・目単位＋市債管理特別会計）: 補正後の目が当初+補正で合算される
-  assert.equal(sup.granularity, undefined);
-  assert.equal(sup.accounts.length, 2);
-  const r431 = composed.rows.find(r => r.id === 'general/expense/4-3-1');
-  assert.equal(r431?.amount.v, 26_450_408_000);
+  // 段階6・7（詳しく・目単位＋特別会計）: 補正後の目が当初+補正で合算される
+  assert.equal(sup1.accounts.length, 2);
+  assert.equal(sup2.accounts.length, 1);
+  assert.equal(sup3.accounts.length, 3);
   const rShisai = composed.rows.find(r => r.id === 'special:shisai-kanri/expense/1-1-1');
-  assert.equal(rShisai?.amount.v, 53_251_333_000);
+  assert.equal(rShisai?.amount.v, 53_839_333_000);
 });
 
 test('福岡市の R7 決算データ（14会計・1円単位）が検証を通り、一般会計・全会計の図と歳入決算が読める', () => {

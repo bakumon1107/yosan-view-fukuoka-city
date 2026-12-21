@@ -61,8 +61,8 @@ function matchesFilter(r: MokuRow, f: LocalGraphFilter): boolean {
   return (f.account === undefined || r.account === f.account)
     && (f.side === undefined || r.side === f.side)
     && (f.kan === undefined || r.kan.no === f.kan)
-    && (f.kou === undefined || r.kou.no === f.kou)
-    && (f.moku === undefined || r.moku.no === f.moku)
+    && (f.kou === undefined || r.kou?.no === f.kou)
+    && (f.moku === undefined || r.moku?.no === f.moku)
     && (f.section === undefined || r.enterprise_section === f.section);
 }
 
@@ -75,7 +75,7 @@ export function personnelShare(file: LocalBudgetFile, filter: LocalGraphFilter):
   if (filter.funding !== undefined || filter.department !== undefined) return null;
   const rows = file.rows.filter(r => r.side === 'expense' && matchesFilter(r, filter) && (r.amount.v ?? 0) !== 0);
   // 予備費の目は節を持たない（使い道が決まっていない）ので、人件費 0 として数える。ほかの節のない目があれば出さない
-  const noSetsu = (r: MokuRow) => (!r.setsu || r.setsu.length === 0) && r.moku.name !== '予備費';
+  const noSetsu = (r: MokuRow) => (!r.setsu || r.setsu.length === 0) && r.moku?.name !== '予備費';
   if (rows.length === 0 || rows.some(noSetsu)) return null;
   const names = new Set<string>(PERSONNEL_SETSU);
   const total = rows.reduce((s, r) => s + (r.amount.v ?? 0), 0);

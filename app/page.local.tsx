@@ -26,7 +26,7 @@ export default function Home() {
       <main className="px-4 py-8 text-center">
         <p className="text-sm">
           <Link href={target} className="font-bold text-primary-accent underline underline-offset-4">
-            {localSiteConfig.prefName}の予算のサンキー図へ移動します
+            {localSiteConfig.govName}の予算のサンキー図へ移動します
           </Link>
         </p>
       </main>

@@ -237,9 +237,11 @@ export function LocalSankeyChart({ display, onSelect, size: sizeKey = 'wide', si
     const f = fc.funding.get(id);
     return f ? FUNDING_COLORS[f] : NEUTRAL_NODE;
   };
+  const nationalLabel = display.graph.nodes.find(n => n.id === 'funding:national')?.name;
+  const fundingLabelOf = (f: FundingKey) => (f === 'national' && nationalLabel ? nationalLabel : FUNDING_KINDS.find(x => x.key === f)!.label);
   const fundingLabel = (k: string) => {
     const f = fc?.funding.get(k);
-    return f ? FUNDING_KINDS.find(x => x.key === f)!.label : '';
+    return f ? fundingLabelOf(f) : '';
   };
   const height = Math.max(layout.height, layout.contentHeight);
   // ホバー中の箱が選択の解除などで図から消えると onMouseLeave が来ないので、図にない箱を指すホバーは無視する
@@ -464,7 +466,7 @@ export function LocalSankeyChart({ display, onSelect, size: sizeKey = 'wide', si
             .map(f => (
               <span key={f.key} className="inline-flex items-center gap-1.5">
                 <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: FUNDING_COLORS[f.key] }} />
-                {f.label}
+                {fundingLabelOf(f.key)}
                 {f.key === 'general' && '（使い道が自由）'}
               </span>
             ))}

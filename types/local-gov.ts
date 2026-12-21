@@ -115,18 +115,19 @@ export interface Funding {
   general: Value; // 一般財源
 }
 
-/** 目の行（正規化データの1行）。階層は入れ子でなく項目として持つ */
+/** 行（正規化データの1行）。通常は目単位、granularity: 'kan' のときは款単位（kou・moku を持たない）。階層は入れ子でなく項目として持つ */
 export interface MokuRow {
-  /** `<会計ID>/<歳入歳出>/<款>-<項>-<目>`。その年度の番号（年度をまたぐ対応は crosswalk で持つ） */
+  /** `<会計ID>/<歳入歳出>/<款>-<項>-<目>`（granularity: 'kan' のときは `<会計ID>/<歳入歳出>/<款>`）。その年度の番号 */
   id: string;
   account: string;
   side: Side;
   /** 公営企業会計だけ */
   enterprise_section?: '収益的' | '資本的';
   kan: NumberedName;
-  kou: NumberedName;
-  /** 目。前年度にだけあった目（previous_only）は番号が印字されないので no は null（ID は `…-p<項の中の順>`） */
-  moku: Omit<NumberedName, 'no'> & { no: number | null };
+  /** 項（granularity: 'kan' のときは持たない） */
+  kou?: NumberedName;
+  /** 目。前年度にだけあった目（previous_only）は番号が印字されないので no は null（ID は `…-p<項の中の順>`）。granularity: 'kan' のときは持たない */
+  moku?: Omit<NumberedName, 'no'> & { no: number | null };
   /**
    * 前年度にだけあった目（当初予算。本年度が空欄で番号の印字がない。R8 の知事選挙費など）。
    * 番号をこしらえると、補正で新しく設けた目と同じ番号になる（R8 8月専決「3 県議会議員補欠選挙費」）ので、ID を p<n> にする
@@ -335,6 +336,8 @@ export interface LocalBudgetFile {
   year: number;
   year_label: string;
   basis: Basis;
+  /** 行の単位。省略時は 'moku'（目単位）。総括表など款までしかないデータは 'kan'（項・目を持たない） */
+  granularity?: 'moku' | 'kan';
   supplementary?: { round: string; kind: '定例' | '追加提案' | '専決'; bill_no?: string; date?: string };
   unit_source: '千円' | '円';
   accounts: Account[];

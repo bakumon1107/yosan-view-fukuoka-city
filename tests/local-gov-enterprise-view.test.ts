@@ -152,16 +152,16 @@ test('公営企業会計: 支出の項の名前が複数の会計・条にあれ
   assert.equal(gs.nodes.find(n => n.id === 'ekou:enterprise:byoin:3:1-3')?.name, '医業費用（病院・収益・1-3）');
   // その2つの項の目に同じ名前があれば、目のラベルは項の名前と番号で見分ける
   const sameSecMoku: LocalBudgetFile = { ...sameSec, rows: sameSec.rows.map(r => r.id === 'enterprise:byoin/expense/3-1-3-1'
-    ? { ...r, moku: { ...r.moku, name: '目3-1-1-1' } } : r) };
+    ? { ...r, moku: { ...r.moku!, name: '目3-1-1-1' } } : r) };
   const ds = composeDisplay(sameSecMoku, 'enterprise', 'esection:enterprise:byoin:3');
   const mokuNames = ds.graph.nodes.filter(n => n.col === 'moku').map(n => n.name);
   assert.ok(mokuNames.includes('目3-1-1-1（医業費用・1-1）') && mokuNames.includes('目3-1-1-1（医業費用・1-3）'), JSON.stringify(mokuNames));
   // 目のラベルに添える上の項の名前は、添えた（会計・条）を外す（入れ子の括弧にしない）
   const sameMoku: LocalBudgetFile = { ...dup, rows: dup.rows.map(r => r.id === 'enterprise:byoin/expense/3-1-1-2'
-    ? { ...r, moku: { ...r.moku, name: '目3-1-1-1' } } : r).concat(ent('enterprise:byoin', 'expense', '収益的', '1-2-1', 4, '医業外費用'),
+    ? { ...r, moku: { ...r.moku!, name: '目3-1-1-1' } } : r).concat(ent('enterprise:byoin', 'expense', '収益的', '1-2-1', 4, '医業外費用'),
     ent('enterprise:byoin', 'revenue', '収益的', '1-2-3', 4, '医業外収益')) };
   const sm = sameMoku.rows.find(r => r.id === 'enterprise:byoin/expense/3-1-2-1')!;
-  sm.moku = { ...sm.moku, name: '目3-1-1-1' };
+  sm.moku = { ...sm.moku!, name: '目3-1-1-1' };
   const dm = composeDisplay(sameMoku, 'enterprise', 'esection:enterprise:byoin:3');
   assert.ok(dm.graph.nodes.some(n => n.name === '目3-1-1-1（医業費用）'), JSON.stringify(dm.graph.nodes.filter(n => n.col === 'moku').map(n => n.name)));
   // 内訳の合計 25 ≠ 不足 20: 補填財源の箱を作らず、「補填財源の記載なし」の不足 20 にする（ありもしない「収入の残り」を作らない）

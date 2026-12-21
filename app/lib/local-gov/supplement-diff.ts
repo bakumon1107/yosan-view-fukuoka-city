@@ -156,12 +156,18 @@ export function supplementDiffTree(file: LocalBudgetFile, opts: DiffTreeOptions)
     }
     const kan = child(siblings, `kan:${r.account}:${r.side}:${r.kan.no}`, r.kan.name, 'kan');
     path.push(kan);
-    const kou = child(kan.children, `kou:${r.account}:${r.side}:${r.kan.no}-${r.kou.no}`, r.kou.name, 'kou');
-    path.push(kou);
-    const moku = child(kou.children, `moku:${r.id}`, r.moku.name, 'moku');
-    moku.rowId = r.id;
-    if (r.added_in) moku.addedIn = r.added_in;
-    path.push(moku);
+    if (r.kou) {
+      const kou = child(kan.children, `kou:${r.account}:${r.side}:${r.kan.no}-${r.kou.no}`, r.kou.name, 'kou');
+      path.push(kou);
+      if (r.moku) {
+        const moku = child(kou.children, `moku:${r.id}`, r.moku.name, 'moku');
+        moku.rowId = r.id;
+        if (r.added_in) moku.addedIn = r.added_in;
+        path.push(moku);
+      }
+    } else if (r.added_in) {
+      kan.addedIn = r.added_in;
+    }
     const before = r.before?.v ?? 0;
     const after = r.amount.v ?? 0;
     const perRound = rounds.map(name => (r.supplements ?? []).filter(s => s.round === name).reduce((t, s) => t + (s.amount.v ?? 0), 0));

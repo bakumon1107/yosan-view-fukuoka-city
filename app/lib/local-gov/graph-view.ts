@@ -277,14 +277,19 @@ export const SIMPLE_DEPTH = 2;
  * かんたんの図（設計: スマートフォンのサンキー図と簡易表示 2.3 案A）。見方の左の2列だけの、絞り込まない全体のグラフ。
  * 箱・帯の額はくわしくの図と同じ（推計しない）。選択はなく、箱を押すとくわしくの図でその箱を選ぶ（page.tsx）
  */
-export function simpleDisplay(file: LocalBudgetFile, view: LocalGraphView, groupBelow = 0): LocalGraphDisplay {
+export function simpleDisplay(
+  file: LocalBudgetFile,
+  view: LocalGraphView,
+  groupBelow = 0,
+  nationalFundingLabel?: string
+): LocalGraphDisplay {
   const empty = { selected: null, highlight: new Map(), highlightNodes: new Set<string>(), row: null, note: null };
   // 一般会計の予算で歳入の款 → 財源の帯（当初は general_fund.flows、補正後は composed.flows）があれば、歳入の款 → 財源 → 歳出の款の
   // 3列にし、財源の色で塗る（設計: かんたんの図に歳入から財源への振り分けを足す設計・かんたんの図を補正後に広げる設計）。ほかは今の2列
   if (view === 'general') {
     // 歳入の款の箱の ※ は、押すと開く全会計の見方の歳入の款の箱と同じにする
-    const revenueFlags = new Map(fullGraph(file, 'all', 1).nodes.map(n => [n.id, n.flags]));
-    const flow = simpleFundingFlow(file, fullGraph(file, view, SIMPLE_DEPTH), groupBelow, revenueFlags);
+    const revenueFlags = new Map(fullGraph(file, 'all', 1, nationalFundingLabel).nodes.map(n => [n.id, n.flags]));
+    const flow = simpleFundingFlow(file, fullGraph(file, view, SIMPLE_DEPTH, nationalFundingLabel), groupBelow, revenueFlags);
     if (flow) {
       return {
         graph: flow.graph,
@@ -299,22 +304,22 @@ export function simpleDisplay(file: LocalBudgetFile, view: LocalGraphView, group
       };
     }
   }
-  return { graph: fullGraph(file, view, SIMPLE_DEPTH), ...empty };
+  return { graph: fullGraph(file, view, SIMPLE_DEPTH, nationalFundingLabel), ...empty };
 }
 
-/** fullGraph の覚え書き（データごとに、`見方:深さ` → グラフ） */
+/** fullGraph の覚え書き（データごとに、`見方:深さ:財源名` → グラフ） */
 const fullCache = new WeakMap<LocalBudgetFile, Map<string, LocalGraph>>();
 /**
  * 絞り込まない全体のグラフ（見方・深さごと）。最初の画面（depth = BASE_DEPTH）と、深い列の箱と帯の全体の額に使う。
  * データと見方と深さが同じなら選択によらず同じなので覚えておく（選ぶたびに全目を組み立て直さない）。
  * 正規化データは読み込んだ後に変えない前提（同じオブジェクトなら同じ結果）
  */
-export function fullGraph(file: LocalBudgetFile, view: LocalGraphView, depth: number): LocalGraph {
+export function fullGraph(file: LocalBudgetFile, view: LocalGraphView, depth: number, nationalFundingLabel?: string): LocalGraph {
   let byKey = fullCache.get(file);
   if (!byKey) fullCache.set(file, (byKey = new Map()));
-  const key = `${view}:${depth}`;
+  const key = `${view}:${depth}:${nationalFundingLabel ?? ''}`;
   let g = byKey.get(key);
-  if (!g) byKey.set(key, (g = buildLocalGraph(file, { view, depth })));
+  if (!g) byKey.set(key, (g = buildLocalGraph(file, { view, depth, nationalFundingLabel })));
   return g;
 }
 
@@ -335,8 +340,13 @@ function wholeNodesOnly(graph: LocalGraph, highlight: Map<string, number>, candi
   );
 }
 
-export function composeDisplay(file: LocalBudgetFile, view: LocalGraphView, selectedId: string | null): LocalGraphDisplay {
-  const base = fullGraph(file, view, BASE_DEPTH);
+export function composeDisplay(
+  file: LocalBudgetFile,
+  view: LocalGraphView,
+  selectedId: string | null,
+  nationalFundingLabel?: string
+): LocalGraphDisplay {
+  const base = fullGraph(file, view, BASE_DEPTH, nationalFundingLabel);
   const highlight = new Map<string, number>();
   const highlightNodes = new Set<string>();
   if (!selectedId) return { graph: base, selected: null, highlight, highlightNodes, row: null, note: null };
@@ -363,7 +373,7 @@ export function composeDisplay(file: LocalBudgetFile, view: LocalGraphView, sele
     return { graph: base, selected: { id: n.id, name: n.name, col: n.col }, highlight, highlightNodes: lit, row: null, note };
   }
 
-  const focused = buildLocalGraph(file, { view, filter: sel.filter, depth: sel.depth });
+  const focused = buildLocalGraph(file, { view, filter: sel.filter, depth: sel.depth, nationalFundingLabel });
   // 図にない箱を指す選択（書き出し直しで事項の番号が変わった URL・別の見方の ID など）は、選択なしに戻す（設計書 3.2）
   if (!focused.nodes.some(n => n.id === selectedId)) {
     return { graph: base, selected: null, highlight, highlightNodes, row: null, note: null };
@@ -372,7 +382,7 @@ export function composeDisplay(file: LocalBudgetFile, view: LocalGraphView, sele
   // 深い列（左の列にない列）は、選んだものに含まれる箱だけを足す。箱と帯は全体の額（絞り込まない同じ深さのグラフの値）で出し
   // （灰色の下地）、選んだものの分は重ねる帯で示す（設計書 3.3）。組み立て直したグラフの値をそのまま使うと、目を選んだときの項の箱が
   // その目の額になり、財源を選んだときの目の箱がその財源の額になって、箱の額に見えてしまう
-  const full = fullGraph(file, view, sel.depth);
+  const full = fullGraph(file, view, sel.depth, nationalFundingLabel);
   const deepIds = new Set(focused.nodes.filter(n => !baseCols.has(n.col)).map(n => n.id));
   const deepNodes = full.nodes.filter(n => deepIds.has(n.id));
   const shown = new Set([...base.nodes.map(n => n.id), ...deepIds]);

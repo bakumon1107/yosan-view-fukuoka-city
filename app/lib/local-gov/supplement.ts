@@ -162,7 +162,7 @@ export function composeLatest(initial: LocalBudgetFile, supplements: LocalBudget
         // 図は行の順（款・項・目の順）に箱を並べるので、末尾ではなく同じ会計・款・項の最後の目の後ろに入れる。
         // findLastIndex（ES2023）は使わない: Next.js は .at() には polyfill を入れるが findLastIndex には入れないので、
         // 対象のブラウザ（Safari 15.4 より前など）で補正後の画面が落ちる
-        const kou = `${sr.account}/${sr.side}/${sr.kan.no}-${sr.kou.no}-`;
+        const kou = sr.kou ? `${sr.account}/${sr.side}/${sr.kan.no}-${sr.kou.no}-` : `${sr.account}/${sr.side}/${sr.kan.no}`;
         let at = -1;
         for (let i = order.length - 1; i >= 0; i--) {
           if (order[i].startsWith(kou)) {

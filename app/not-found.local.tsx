@@ -19,7 +19,7 @@ export default function NotFound() {
       <main className="mx-auto max-w-3xl px-4 py-8">
         <h1 className="text-xl font-bold">ページが見つかりません</h1>
         <p className="mt-3 text-sm leading-relaxed">
-          お探しのページはありません。このサイトは{localSiteConfig.prefName}の予算・決算のビューアです（国の予算のページはありません）。
+          お探しのページはありません。このサイトは{localSiteConfig.govName}の予算・決算のビューアです（国の予算のページはありません）。
         </p>
         <ul className="mt-4 space-y-2 text-sm">
           {localNavItems().map(item => (

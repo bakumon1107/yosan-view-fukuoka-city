@@ -43,13 +43,19 @@ function sumKnown(values: (Value | undefined)[]): number | null {
   return s;
 }
 
-export function expectedRowId(row: Pick<MokuRow, 'account' | 'side' | 'kan' | 'kou' | 'moku' | 'enterprise_section'>): string {
+export function expectedRowId(
+  row: Pick<MokuRow, 'account' | 'side' | 'kan' | 'kou' | 'moku' | 'enterprise_section'>,
+  granularity: LocalBudgetFile['granularity'] = 'moku'
+): string {
+  if (granularity === 'kan') {
+    return `${row.account}/${row.side}/${row.kan.no}`;
+  }
   // 公営企業会計は款の番号が条（第3条 収益的・第4条 資本的）ごとに振り直されるので、条を ID に入れる
   if (row.enterprise_section) {
     const art = row.enterprise_section === '収益的' ? 3 : 4;
-    return `${row.account}/${row.side}/${art}-${row.kan.no}-${row.kou.no}-${row.moku.no}`;
+    return `${row.account}/${row.side}/${art}-${row.kan.no}-${row.kou?.no}-${row.moku?.no}`;
   }
-  return `${row.account}/${row.side}/${row.kan.no}-${row.kou.no}-${row.moku.no}`;
+  return `${row.account}/${row.side}/${row.kan.no}-${row.kou?.no}-${row.moku?.no}`;
 }
 
 export function validateBudgetFile(file: LocalBudgetFile): ValidationResult {
@@ -63,6 +69,9 @@ export function validateBudgetFile(file: LocalBudgetFile): ValidationResult {
   }
   if (!Number.isInteger(file.year)) err(`year が整数でない（${file.year}）`);
   if (!BASES.includes(file.basis)) err(`basis が不正（${file.basis}）`);
+  const granularity = file.granularity ?? 'moku';
+  if (granularity !== 'moku' && granularity !== 'kan') err(`granularity が不正（${String(file.granularity)}）`);
+  const isKanOnly = granularity === 'kan';
   if (file.basis === 'supplementary' && !file.supplementary) err('補正のファイルに supplementary（回・種別）がない');
 
   const accountIds = new Set<string>();
@@ -103,16 +112,27 @@ export function validateBudgetFile(file: LocalBudgetFile): ValidationResult {
     const where = row.id;
     if (rowIds.has(row.id)) err(`目の ID が重複: ${row.id}`);
     rowIds.add(row.id);
-    if (row.previous_only) {
+    if (isKanOnly) {
+      if (row.previous_only) err(`${where}: 款単位（granularity: 'kan'）の行に previous_only は付けない（previous_only_kan を使う）`);
+      if (row.kou !== undefined || row.moku !== undefined) err(`${where}: 款単位の行に項・目がある`);
+      if (row.items !== undefined || row.setsu !== undefined) err(`${where}: 款単位の行に事項・節がある`);
+      if (row.id !== expectedRowId(row, 'kan')) err(`${where}: ID が款の番号と合わない（期待 ${expectedRowId(row, 'kan')}）`);
+    } else if (row.previous_only) {
       // 前年度にだけあった目は番号がない（ID は …-<款>-<項>-p<n>）
-      const prefix = `${row.account}/${row.side}/${row.kan.no}-${row.kou.no}-p`;
-      if (row.moku.no !== null || !row.id.startsWith(prefix) || !/^\d+$/.test(row.id.slice(prefix.length)))
+      const prefix = `${row.account}/${row.side}/${row.kan.no}-${row.kou?.no}-p`;
+      if (row.moku?.no !== null || !row.id.startsWith(prefix) || !/^\d+$/.test(row.id.slice(prefix.length)))
         err(`${where}: 前年度のみの目の ID・番号が合わない（期待 ${prefix}<n>・番号 null）`);
       if (row.amount.v !== 0) err(`${where}: 前年度のみの目の本年度が 0 でない`);
-    } else if (row.id !== expectedRowId(row)) err(`${where}: ID が款・項・目の番号と合わない（期待 ${expectedRowId(row)}）`);
+    } else if (row.id !== expectedRowId(row, 'moku')) err(`${where}: ID が款・項・目の番号と合わない（期待 ${expectedRowId(row, 'moku')}）`);
     if (!accountIds.has(row.account)) err(`${where}: 会計 ${row.account} が accounts にない`);
     if (!SIDES.includes(row.side)) err(`${where}: side が不正（${row.side}）`);
-    for (const level of ['kan', 'kou', 'moku'] as const) checkName(`${where} ${level}`, row[level], true);
+    checkName(`${where} kan`, row.kan, true);
+    if (!isKanOnly) {
+      if (!row.kou) err(`${where}: 項（kou）がない`);
+      else checkName(`${where} kou`, row.kou, true);
+      if (!row.moku) err(`${where}: 目（moku）がない`);
+      else checkName(`${where} moku`, row.moku, true);
+    }
     if (row.pages.length === 0) err(`${where}: 出典のページがない`);
 
     checkValue(`${where} amount`, row.amount, true);
@@ -467,7 +487,7 @@ export function validateAgainstIndex(file: LocalBudgetFile, index: LocalGovIndex
   }
   for (const row of file.rows) {
     for (const p of row.pages) if (!ids.has(p.source)) errors.push(`${row.id}: 出典 ${p.source} が index の sources にない`);
-    for (const level of ['kan', 'kou', 'moku'] as const) checkEvidence(`${row.id} ${level}`, row[level].name_evidence);
+    for (const level of ['kan', 'kou', 'moku'] as const) checkEvidence(`${row.id} ${level}`, row[level]?.name_evidence);
     row.items?.forEach((it, i) => checkEvidence(`${row.id} items[${i}]`, it.name_evidence));
     row.setsu?.forEach((s, i) => {
       checkEvidence(`${row.id} setsu[${i}]`, s.name_evidence);

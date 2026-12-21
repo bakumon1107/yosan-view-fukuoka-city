@@ -132,6 +132,7 @@ export function fundFlows(file: LocalBudgetFile, rules: FundRules = NO_RULES): F
   const unknown: FundFlows['unknown'] = new Map();
   const markUnknown = (fund: string, name: string) => unknown.set(fund, [...(unknown.get(fund) ?? []), name]);
   for (const r of file.rows) {
+    if (!r.moku) continue;
     if (ignored(r.account, r.moku.name)) continue;
     // 0 円の目・事項は入れない（表の額は「—」なのに、内訳に「0円」と仮の目の番号が並ぶ。負の額＝補正の減額は入れる）
     const push = (fund: string, kind: 'deposit' | 'withdraw', label: string, amount: Yen) => {

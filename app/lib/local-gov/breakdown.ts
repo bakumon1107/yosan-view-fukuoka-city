@@ -2,7 +2,7 @@
  * 選んだ箱の内訳の表（その箱から右へ出る帯の行き先ごとの額）と、箱ごとの前年度の額。純粋関数（HTTP・React なし）。
  * 設計: docs/local-gov/tasks/20261128_1130_選んだ箱の内訳の表と前年度比の設計.md
  */
-import type { LocalBudgetFile, Yen } from '@/types/local-gov';
+import type { LocalBudgetFile, LocalGraph, Yen } from '@/types/local-gov';
 import { columnsOf, rowBoxIds, type LocalGraphView } from './graph';
 import { fullGraph } from './graph-view';
 import { DELTA_COLUMNS, type BoxDelta } from './supplement-diff';
@@ -34,11 +34,17 @@ export interface Breakdown {
  * 選んだ箱の内訳。絞り込まない全体のグラフ（選んだ箱の右の列まで）から、その箱から出る帯を集める。
  * 図を3列に絞ったとき・右端の列を「その他」にまとめたときも、全部の行を出す。右へ帯の出ない箱は null
  */
-export function boxBreakdown(file: LocalBudgetFile, view: LocalGraphView, id: string, col: string): Breakdown | null {
+export function boxBreakdown(
+  file: LocalBudgetFile,
+  view: LocalGraphView,
+  id: string,
+  col: string,
+  nationalFundingLabel?: string
+): Breakdown | null {
   const cols = columnsOf(view, file.basis);
   const idx = cols.findIndex(c => c.key === col);
   if (idx < 0 || idx + 1 >= cols.length) return null;
-  const g = fullGraph(file, view, idx + 2);
+  const g = fullGraph(file, view, idx + 2, nationalFundingLabel);
   const parent = g.nodes.find(n => n.id === id);
   if (!parent) return null;
   const nodeOf = new Map(g.nodes.map(n => [n.id, n]));
@@ -56,6 +62,39 @@ export function boxBreakdown(file: LocalBudgetFile, view: LocalGraphView, id: st
     parent: { id: parent.id, name: parent.name, value: parent.value },
     childCol,
     childLabel: cols.find(c => c.key === childCol)?.label ?? '',
+    items,
+  };
+}
+
+/**
+ * かんたんの図（3列: 歳入の款 → 財源 → 歳出の款）で選んだ箱の内訳（款だけのデータ用。設計: 段階1 5.2 案B）。
+ * - 歳入の款・財源: その箱から右へ出る帯（歳入の款 → 財源、財源 → 歳出の款）
+ * - 歳出の款: その箱へ左から入る帯（財源 → 歳出の款。款ごとの財源内訳）
+ * - まとめた箱（「その他の収入」など aggregate）は選ばない（null）
+ */
+export function simpleBoxBreakdown(graph: LocalGraph, id: string): Breakdown | null {
+  const nodeOf = new Map(graph.nodes.map(n => [n.id, n]));
+  const parent = nodeOf.get(id);
+  if (!parent || parent.flags?.includes('aggregate')) return null;
+  const colIdx = graph.columns.findIndex(c => c.key === parent.col);
+  if (colIdx < 0) return null;
+  const isRightmost = colIdx === graph.columns.length - 1;
+  const items: BreakdownItem[] = [];
+  for (const e of graph.edges) {
+    if (e.value === 0) continue;
+    const otherId = isRightmost ? (e.target === id ? e.source : null) : e.source === id ? e.target : null;
+    if (!otherId) continue;
+    const n = nodeOf.get(otherId);
+    if (!n) continue;
+    items.push({ id: n.id, name: n.name, value: e.value, ocr: !!n.flags?.includes('name-ocr'), whole: e.value === n.value });
+  }
+  if (items.length === 0) return null;
+  items.sort((a, b) => b.value - a.value);
+  const childCol = nodeOf.get(items[0].id)!.col;
+  return {
+    parent: { id: parent.id, name: parent.name, value: parent.value },
+    childCol,
+    childLabel: graph.columns.find(c => c.key === childCol)?.label ?? '',
     items,
   };
 }

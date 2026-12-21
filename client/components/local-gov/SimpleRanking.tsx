@@ -17,10 +17,12 @@ interface Props {
   previous?: Map<string, Yen>;
   /** 箱の前年度に入っている、前年度にだけあった款（previousOnlyKanIn。行の前年度に入る分の断り書き） */
   previousOnlyIn?: (boxId: string) => { account: string; kan: string; previous: Yen }[];
+  /** 一覧の案内の1文目（省略時は「名前を押すと、くわしい図でその流れを見られます。」） */
+  note?: string;
   onSelect: (id: string) => void;
 }
 
-export function SimpleRanking({ graph, deltas, previous, previousOnlyIn, onSelect }: Props) {
+export function SimpleRanking({ graph, deltas, previous, previousOnlyIn, note = '名前を押すと、くわしい図でその流れを見られます。', onSelect }: Props) {
   const col = graph.columns.filter(c => graph.nodes.some(n => n.col === c.key)).at(-1);
   if (!col) return null;
   const items = graph.nodes
@@ -42,7 +44,7 @@ export function SimpleRanking({ graph, deltas, previous, previousOnlyIn, onSelec
     <section aria-label={`${col.label}の金額の大きい順`} className="rounded-2xl bg-card p-3 shadow-soft">
       <h2 className="mb-1 text-sm font-bold">{col.label}の金額の大きい順</h2>
       <p className="mb-2 text-[11px] text-mirai-text-muted">
-        名前を押すと、くわしい図でその流れを見られます。{previous && PREVIOUS_NOTE}
+        {note}{previous && PREVIOUS_NOTE}
         {onlyNote}
       </p>
       <RankedList items={items} onSelect={onSelect} />

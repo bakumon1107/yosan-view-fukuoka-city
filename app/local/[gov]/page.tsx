@@ -20,7 +20,7 @@ import { useIsLandscapePhone, useIsNarrow, useMediaQuery } from '@/client/hooks/
 import { LocalSankeyChart } from '@/client/components/local-gov/LocalSankeyChart';
 import { SimpleRanking } from '@/client/components/local-gov/SimpleRanking';
 import { BoxBreakdown } from '@/client/components/local-gov/BoxBreakdown';
-import { boxBreakdown, breakdownDeltas, previousBoxValues, previousOnlyKanIn } from '@/app/lib/local-gov/breakdown';
+import { boxBreakdown, breakdownDeltas, previousBoxValues, previousOnlyKanIn, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
 import { LocalDetailPanel } from '@/client/components/local-gov/LocalDetailPanel';
 import { GeneralFundPanel } from '@/client/components/local-gov/GeneralFundPanel';
 import { PartialNotice } from '@/client/components/local-gov/PartialNotice';
@@ -94,11 +94,15 @@ function LocalGovContent() {
   const basis: BasisChoice = qb === 'settlement' || qb === 'latest' ? qb : 'initial';
   const year = yearFromQuery(searchParams.get('year'));
   const state = useLocalBudget(gov, year, basis);
+  // 款までしかないデータ（段階1〜4の総括表ベース）は「かんたん」固定で、箱・一覧を押すと下に内訳の表を開く（設計: 段階1 5章）
+  const kanOnly = state.status === 'ready' && state.file.granularity === 'kan';
+  const nationalFundingLabel = state.status === 'ready' && state.index.gov.kind === 'municipality' ? '国県支出金' : '国庫支出金';
   // 公営企業会計の見方は、当初予算（補正を足していない）で公営企業会計のあるデータだけ（予算実施計画は当初予算だけ。設計 4.4）。
   // ない年度・補正後・決算で URL に view=enterprise があれば一般会計の見方にする
   const enterpriseOk =
     state.status === 'ready' && state.file.basis === 'initial' && !state.file.composed && state.file.accounts.some(a => a.kind === 'enterprise');
-  const view: LocalGraphView = qv === 'all' ? 'all' : qv === 'enterprise' && enterpriseOk ? 'enterprise' : 'general';
+  const hasMultipleAccounts = state.status === 'ready' && state.file.accounts.length > 1;
+  const view: LocalGraphView = qv === 'all' && (!kanOnly || hasMultipleAccounts) ? 'all' : qv === 'enterprise' && enterpriseOk ? 'enterprise' : 'general';
   const panel = useSidePanel({ side: 'right' });
   const isNarrow = useIsNarrow();
   // スマートフォンの横向き（設計: スマートフォンのサンキー図と簡易表示 2.1）。縦と同じく3列だけを描く
@@ -120,7 +124,15 @@ function LocalGovContent() {
   // 公営企業会計の見方にはかんたんを出さない（右の列の会計・条は金額を出さない列で、かんたんの図にならない）
   const simpleOk = view !== 'enterprise';
   const qm = searchParams.get('mode');
-  const mode: ChartMode = !simpleOk ? 'detail' : qm === 'simple' || qm === 'detail' ? qm : simpleFirst && !selectedId ? 'simple' : 'detail';
+  const mode: ChartMode = kanOnly
+    ? 'simple'
+    : !simpleOk
+      ? 'detail'
+      : qm === 'simple' || qm === 'detail'
+        ? qm
+        : simpleFirst && !selectedId
+          ? 'simple'
+          : 'detail';
   const simple = mode === 'simple';
 
   // 年度・見方・選択・かんたん／くわしくは URL のクエリに持つ（共有できる）
@@ -190,21 +202,23 @@ function LocalGovContent() {
 
   // かんたんの図では選択を使わない（URL に sel が残っていても、くわしくへ戻るまで効かせない）
   const display = useMemo(
-    () => (state.status === 'ready' ? composeDisplay(state.file, view, simple ? null : selectedId) : null),
-    [state, view, selectedId, simple]
+    () => (state.status === 'ready' ? composeDisplay(state.file, view, simple ? null : selectedId, nationalFundingLabel) : null),
+    [state, view, selectedId, simple, nationalFundingLabel]
   );
   // かんたんの図は見方の左2列だけ。スマートフォン（縦・横）のくわしくの図は、選んだ箱の列を真ん中にした3列だけを描く（設計書 4.3）
   const shown = useMemo(() => {
     // かんたんの3列（一般会計の当初予算・補正後）: スマートフォン（縦・指で操作する横）では、歳入の 1% 未満の款を「その他の収入」にまとめる
     // （名前が詰まるので）。パソコンの高さの低いウィンドウ（landscapePhone に当たる）は幅があるのでまとめない
-    if (state.status === 'ready' && simple) return simpleDisplay(state.file, view, simpleFirstNow ? SIMPLE_GROUP_BELOW : 0);
+    if (state.status === 'ready' && simple) return simpleDisplay(state.file, view, simpleFirstNow ? SIMPLE_GROUP_BELOW : 0, nationalFundingLabel);
     return display && compact ? windowColumns(display) : display;
-  }, [state, simple, view, display, compact, simpleFirstNow]);
-  // かんたんの図・一覧で押した箱を、くわしくの図で選ぶ。歳入の款（3列の左）は一般会計の見方にないので、全会計の見方の歳入の款を開く
+  }, [state, simple, view, display, compact, simpleFirstNow, nationalFundingLabel]);
+  // かんたんの図・一覧で押した箱の扱い: 款のみのデータは下に内訳を開く（sel のみ切替）。通常はくわしくの図でその箱を選ぶ
   const openDetail = (id: string) =>
-    id.startsWith('revenue:') && view === 'general'
-      ? setQuery({ mode: 'detail', view: 'all', sel: id })
-      : setQuery({ mode: 'detail', sel: id });
+    kanOnly
+      ? setQuery({ sel: id === selectedId ? null : id })
+      : id.startsWith('revenue:') && view === 'general'
+        ? setQuery({ mode: 'detail', view: 'all', sel: id })
+        : setQuery({ mode: 'detail', sel: id });
   const row = useMemo(
     () => (state.status === 'ready' && display?.row ? state.file.rows.find(r => r.id === display.row) ?? null : null),
     [state, display]
@@ -212,16 +226,18 @@ function LocalGovContent() {
   // 一般会計の見方で「一般財源」の箱を選んだときは、目の詳細の代わりに一般財源の中身の表を出す（当初予算で中身を調べた年度だけ。
   // 補正後は一般財源の額が変わるので composeLatest が general_fund を外し、表は出ない）
   const fund =
-    state.status === 'ready' && !simple && view === 'general' && selectedId === 'funding:general' ? state.file.general_fund ?? null : null;
+    state.status === 'ready' && (!simple || kanOnly) && view === 'general' && selectedId === 'funding:general'
+      ? state.file.general_fund ?? null
+      : null;
   // 目以外の箱（財源・款・項・歳入の款・会計など）を選んだときは、その箱から右へ出る内訳の表を出す
-  // （設計: 選んだ箱の内訳の表と前年度比 2.1。一般財源は中身の表の下に足す）
-  const breakdown = useMemo(
-    () =>
-      state.status === 'ready' && display?.selected && !display.row
-        ? boxBreakdown(state.file, view, display.selected.id, display.selected.col)
-        : null,
-    [state, view, display]
-  );
+  // （設計: 選んだ箱の内訳の表と前年度比 2.1。一般財源は中身の表の下に足す）。款のみのデータではかんたんの図の箱からも開く
+  const breakdown = useMemo(() => {
+    if (state.status !== 'ready') return null;
+    if (kanOnly) return shown && selectedId ? simpleBoxBreakdown(shown.graph, selectedId) : null;
+    return display?.selected && !display.row
+      ? boxBreakdown(state.file, view, display.selected.id, display.selected.col, nationalFundingLabel)
+      : null;
+  }, [state, kanOnly, shown, selectedId, view, display, nationalFundingLabel]);
   // 箱ごとの前年度の額（同 2.2）。当初予算（補正を足していない）だけ。補正後・決算は前年度の額がない
   const previous = useMemo(() => {
     if (state.status !== 'ready' || state.file.basis !== 'initial' || state.file.composed) return undefined;
@@ -336,7 +352,9 @@ function LocalGovContent() {
   }
   // 見出しの基準の名前（補正後はどの回までを足したか）
   const basisTitle = file.composed ? `補正後予算（${file.composed.through}まで）` : BASIS_LABEL[file.basis];
-  const views = VIEWS[file.basis].filter(v => v.key !== 'enterprise' || enterpriseOk);
+  const views = VIEWS[file.basis].filter(
+    v => (v.key !== 'enterprise' || enterpriseOk) && (v.key !== 'all' || !kanOnly || hasMultipleAccounts)
+  );
   // 見方のボタンの横の説明の書き出し（くわしく: 列の並び＋断り、かんたん: 断りだけ。空のときは後ろの文の「。」を付けない）
   const viewInfo = views.find(v => v.key === view);
   const lead = simple ? viewInfo?.caveat ?? '' : `${viewInfo?.note ?? ''}${viewInfo?.caveat ?? ''}`;
@@ -438,7 +456,7 @@ function LocalGovContent() {
               ))}
             </select>
           )}
-          {simpleOk && (
+          {simpleOk && !kanOnly && (
           <div role="group" aria-label="図の細かさ" className="flex overflow-hidden rounded-full border border-mirai-border">
             {(['simple', 'detail'] as const).map(m => (
               <button
@@ -453,7 +471,7 @@ function LocalGovContent() {
             ))}
           </div>
           )}
-          {views.map(v => (
+          {views.length > 1 && views.map(v => (
             <button
               key={v.key}
               type="button"
@@ -523,12 +541,38 @@ function LocalGovContent() {
 
         <div className="mb-2 flex min-h-8 flex-wrap items-center gap-2 text-sm">
           {simple ? (
-            <span className="text-mirai-text-muted">
-              {shown?.graph.columns.map(c => c.label).join(' → ')}の大まかな流れ。
-              {shown?.fundingColors &&
-                '左が収入、まん中が使い道の自由度（一般財源は使い道が自由、ほかは使い道が決まったお金や借金）、右が使い道です。'}
-              四角（「その他」を除く）や一覧の名前を押すと、くわしい図でその流れを見られます
-            </span>
+            kanOnly && breakdown ? (
+              <>
+                <span>
+                  選択中: <b>{breakdown.parent.name}</b>
+                </span>
+                <button
+                  type="button"
+                  className="rounded-full border border-mirai-border bg-card px-3 py-0.5 text-sm"
+                  onClick={() => setQuery({ sel: null })}
+                >
+                  選択を外す
+                </button>
+                {hasDetail && !isNarrow && (
+                  <button
+                    type="button"
+                    className="rounded-full border border-primary-accent bg-mirai-surface-teal px-3 py-0.5 text-sm font-bold"
+                    onClick={scrollToDetail}
+                  >
+                    内訳を見る（図の下）↓
+                  </button>
+                )}
+              </>
+            ) : (
+              <span className="text-mirai-text-muted">
+                {shown?.graph.columns.map(c => c.label).join(' → ')}の大まかな流れ。
+                {shown?.fundingColors &&
+                  '左が収入、まん中が使い道の自由度（一般財源は使い道が自由、ほかは使い道が決まったお金や借金）、右が使い道です。'}
+                {kanOnly
+                  ? '四角（「その他」を除く）や一覧の名前を押すと、内訳を表で見られます'
+                  : '四角（「その他」を除く）や一覧の名前を押すと、くわしい図でその流れを見られます'}
+              </span>
+            )
           ) : display?.selected ? (
             <>
               <span>
@@ -606,6 +650,7 @@ function LocalGovContent() {
               deltas={deltas}
               previous={previous}
               previousOnlyIn={previous ? id => previousOnlyKanIn(file, id) : undefined}
+              note={kanOnly ? '名前を押すと、財源の内訳を表で見られます。' : undefined}
               onSelect={openDetail}
             />
           </div>

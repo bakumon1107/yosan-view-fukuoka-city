@@ -71,7 +71,7 @@ test('実データ R8: 箱の前年度の額 = その箱に入る目の前年度
   assert.equal(prev.get('kan:general:expense:2'), sumOf(r => r.account === 'general' && r.side === 'expense' && r.kan.no === 2));
   assert.equal(
     prev.get('kou:general:expense:2-1'),
-    sumOf(r => r.account === 'general' && r.side === 'expense' && r.kan.no === 2 && r.kou.no === 1)
+    sumOf(r => r.account === 'general' && r.side === 'expense' && r.kan.no === 2 && r.kou?.no === 1)
   );
   assert.equal(prev.get('revenue:県税'), sumOf(r => r.side === 'revenue' && r.kan.name === '県税'));
   // 前年度にだけあった款の前年度が読めない（null）なら、その歳入の款の箱は外す
@@ -112,7 +112,7 @@ test('実データ R8: 箱の前年度の額 = その箱に入る目の前年度
   // 前年度の額のないデータ（決算）は空
   assert.equal(previousBoxValues(read('settlement-2024.json')).size, 0);
   // 前年度の読めない目（null）を含む箱は外す（足りない額で前年度比を出さない）。ほかの箱は残る
-  const kou21 = initial.rows.find(r => r.account === 'general' && r.side === 'expense' && r.kan.no === 2 && r.kou.no === 1)!;
+  const kou21 = initial.rows.find(r => r.account === 'general' && r.side === 'expense' && r.kan.no === 2 && r.kou?.no === 1)!;
   const broken: LocalBudgetFile = { ...initial, rows: initial.rows.map(r => (r === kou21 ? { ...r, previous: { ...r.previous!, v: null } } : r)) };
   const pb = previousBoxValues(broken);
   for (const id of ['kan:general:expense:2', 'kou:general:expense:2-1', 'account:general', `moku:${kou21.id}`]) assert.equal(pb.has(id), false, id);

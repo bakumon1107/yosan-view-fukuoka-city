@@ -63,6 +63,8 @@ export interface LocalGraphOptions {
   filter?: LocalGraphFilter;
   /** 左から何列まで作るか（深い列は選んだときだけ開く）。省略時は全部 */
   depth?: number;
+  /** 財源区分 `national` の表示名（都道府県は「国庫支出金」、市町村は「国県支出金」）。省略時は「国庫支出金」 */
+  nationalFundingLabel?: string;
 }
 
 /** 財源の区分（歳出の目の財源内訳。説明書の列の順） */
@@ -74,6 +76,12 @@ export const FUNDING_KINDS = [
 ] as const;
 
 export type FundingKey = (typeof FUNDING_KINDS)[number]['key'];
+
+/** 財源区分の表示名（市町村では national を「国県支出金」に差し替える） */
+export function fundingLabel(key: FundingKey, nationalLabel = '国庫支出金'): string {
+  if (key === 'national') return nationalLabel;
+  return FUNDING_KINDS.find(f => f.key === key)!.label;
+}
 
 /** 公営企業会計の見方の列（予算実施計画は当初予算だけなので、決算にも同じ列を置くが見方は出さない） */
 const ENTERPRISE_COLUMNS: LocalGraph['columns'] = [
@@ -179,8 +187,8 @@ function matches(row: MokuRow, f: LocalGraphFilter | undefined): boolean {
   if (f.account !== undefined && row.account !== f.account) return false;
   if (f.side !== undefined && row.side !== f.side) return false;
   if (f.kan !== undefined && row.kan.no !== f.kan) return false;
-  if (f.kou !== undefined && row.kou.no !== f.kou) return false;
-  if (f.moku !== undefined && row.moku.no !== f.moku) return false;
+  if (f.kou !== undefined && row.kou?.no !== f.kou) return false;
+  if (f.moku !== undefined && row.moku?.no !== f.moku) return false;
   if (f.section !== undefined && row.enterprise_section !== f.section) return false;
   return true;
 }
@@ -202,7 +210,7 @@ const amountOf = (row: MokuRow): Yen => row.amount.v ?? 0;
 
 /** 款・項・目のノード ID（会計ごとに別。全会計の見方で同じ名前の款が会計をまたいで混ざらないように） */
 const kanId = (r: MokuRow) => `kan:${r.account}:${r.side}:${r.kan.no}`;
-const kouId = (r: MokuRow) => `kou:${r.account}:${r.side}:${r.kan.no}-${r.kou.no}`;
+const kouId = (r: MokuRow) => `kou:${r.account}:${r.side}:${r.kan.no}-${r.kou?.no}`;
 const mokuId = (r: MokuRow) => `moku:${r.id}`;
 
 /**
@@ -210,7 +218,9 @@ const mokuId = (r: MokuRow) => `moku:${r.id}`;
  * 補正後の増減で「当初予算にあった箱か」を決めるのに使う（app/lib/local-gov/supplement-diff.ts）
  */
 export function rowBoxIds(r: MokuRow): string[] {
-  const ids = [`account:${r.account}`, kanId(r), kouId(r), mokuId(r)];
+  const ids = [`account:${r.account}`, kanId(r)];
+  if (r.kou) ids.push(kouId(r));
+  if (r.moku) ids.push(mokuId(r));
   if (r.side === 'revenue') ids.push(`revenue:${r.kan.name}`);
   return ids;
 }
@@ -225,10 +235,10 @@ function addHierarchy(b: GraphBuilder, r: MokuRow, cols: Set<string>, from: stri
   if (!cols.has('kan')) return;
   const kan = b.node(kanId(r), 'kan', r.kan.name, { flags: nameFlags(r.kan.name_src) });
   if (from) b.edge(from, kan, v);
-  if (!cols.has('kou')) return;
+  if (!cols.has('kou') || !r.kou) return;
   const kou = b.node(kouId(r), 'kou', r.kou.name, { flags: nameFlags(r.kou.name_src) });
   b.edge(kan, kou, v);
-  if (!cols.has('moku')) return;
+  if (!cols.has('moku') || !r.moku) return;
   const moku = b.node(mokuId(r), 'moku', r.moku.name, { row: r.id, flags: nameFlags(r.moku.name_src) });
   b.edge(kou, moku, v);
   // 節（決算）。名前は節番号で決まる節名。同じ目の節は配列の位置で区別する
@@ -283,7 +293,7 @@ const sectionAbbr = (s: EnterpriseSection) => s.replace(/的$/, '');
 /** 公営企業会計の見方の箱の ID（graph-view.ts の選択の読み取りと同じ形） */
 export const enterpriseIds = {
   section: (account: string, s: EnterpriseSection) => `esection:${account}:${SECTION_ART[s]}`,
-  kou: (r: MokuRow) => `ekou:${r.account}:${SECTION_ART[r.enterprise_section!]}:${r.kan.no}-${r.kou.no}`,
+  kou: (r: MokuRow) => `ekou:${r.account}:${SECTION_ART[r.enterprise_section!]}:${r.kan.no}-${r.kou?.no}`,
   revenue: (name: string) => `erevenue:${name}`,
   fill: (name: string) => `efill:${name}`,
   shortfall: (account: string, s: EnterpriseSection) => `eshort:${account}:${SECTION_ART[s]}`,
@@ -304,22 +314,23 @@ function addEnterprise(b: GraphBuilder, file: LocalBudgetFile, rows: MokuRow[], 
   const idsOfKou = new Map<string, Set<string>>();
   const add = (k: string, id: string) => idsOfKou.set(k, (idsOfKou.get(k) ?? new Set<string>()).add(id));
   for (const r of file.rows) {
-    if (accountOf.get(r.account)?.kind !== 'enterprise' || r.side !== 'expense' || !r.enterprise_section || amountOf(r) === 0) continue;
+    if (accountOf.get(r.account)?.kind !== 'enterprise' || r.side !== 'expense' || !r.enterprise_section || !r.kou || amountOf(r) === 0) continue;
     add(r.kou.name, enterpriseIds.kou(r));
     add(`${r.kou.name}\u0000${r.account}:${r.enterprise_section}`, enterpriseIds.kou(r));
   }
   // 同じ会計・条の中にも同じ名前があれば、款・項の番号（「1-3」。番号は会計・条の中で一意）も添える
   const kouLabel = (r: MokuRow, accName: string) => {
-    if ((idsOfKou.get(r.kou.name)?.size ?? 0) < 2) return r.kou.name;
-    const inSection = idsOfKou.get(`${r.kou.name}\u0000${r.account}:${r.enterprise_section}`)?.size ?? 0;
-    return `${r.kou.name}（${enterpriseAbbr(accName)}・${sectionAbbr(r.enterprise_section!)}${inSection > 1 ? `・${r.kan.no}-${r.kou.no}` : ''}）`;
+    const name = r.kou?.name ?? '';
+    if ((idsOfKou.get(name)?.size ?? 0) < 2) return name;
+    const inSection = idsOfKou.get(`${name}\u0000${r.account}:${r.enterprise_section}`)?.size ?? 0;
+    return `${name}（${enterpriseAbbr(accName)}・${sectionAbbr(r.enterprise_section!)}${inSection > 1 ? `・${r.kan.no}-${r.kou?.no}` : ''}）`;
   };
   // 会計・条ごとの収入・支出の合計（差の箱を決める）
   const sums = new Map<string, { account: string; section: EnterpriseSection; revenue: Yen; expense: Yen }>();
   let gross = 0;
   for (const r of rows) {
     const acc = accountOf.get(r.account);
-    if (acc?.kind !== 'enterprise' || !r.enterprise_section) continue;
+    if (acc?.kind !== 'enterprise' || !r.enterprise_section || !r.kou) continue;
     const v = amountOf(r);
     const secId = enterpriseIds.section(r.account, r.enterprise_section);
     const s = sums.get(secId) ?? { account: r.account, section: r.enterprise_section, revenue: 0, expense: 0 };
@@ -336,7 +347,7 @@ function addEnterprise(b: GraphBuilder, file: LocalBudgetFile, rows: MokuRow[], 
     if (!cols.has('ekou')) continue;
     const kou = b.node(enterpriseIds.kou(r), 'ekou', kouLabel(r, acc.name), { flags: nameFlags(r.kou.name_src) });
     b.edge(sec, kou, v);
-    if (cols.has('moku')) b.edge(kou, b.node(mokuId(r), 'moku', r.moku.name, { row: r.id, flags: nameFlags(r.moku.name_src) }), v);
+    if (cols.has('moku') && r.moku) b.edge(kou, b.node(mokuId(r), 'moku', r.moku.name, { row: r.id, flags: nameFlags(r.moku.name_src) }), v);
   }
   if (!whole) return gross;
   for (const [secId, s] of sums) {
@@ -447,7 +458,7 @@ export function buildLocalGraph(file: LocalBudgetFile, opts: LocalGraphOptions):
       if (cols.has('kan')) {
         const kan = b.node(kanId(r), 'kan', r.kan.name, { flags: nameFlags(r.kan.name_src) });
         for (const [k, x] of picked) {
-          const label = k === 'none' ? '財源の記載なし' : FUNDING_KINDS.find(f => f.key === k)!.label;
+          const label = k === 'none' ? '財源の記載なし' : fundingLabel(k, opts.nationalFundingLabel);
           b.edge(b.node(`funding:${k}`, 'funding', label), kan, x);
         }
       }

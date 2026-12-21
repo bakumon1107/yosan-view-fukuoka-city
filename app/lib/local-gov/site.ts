@@ -7,30 +7,69 @@ import { isLocalEdition, localGovId, withBasePath } from './site-edition';
  * ヘッダー・フッター・利用規約・プライバシーポリシー・メタデータは、名前や運営者をここから読む。
  * 本家の app/lib/product.ts（政府予算ビュー）は変えない。
  */
-export const localSiteConfig = {
-  siteName: '予算ビュー＠福岡県',
+export interface LocalSiteConfig {
+  readonly siteName: string;
   /** テキストロゴの上段・下段 */
-  logo: { main: '予算ビュー', sub: '＠福岡県' },
-  siteDescription: '福岡県の予算・決算を、会計・款・項・目のサンキー図と基金の推移でたどる非公式のビューアです。',
-  prefName: '福岡県',
-  /**
-   * ソースコード（AGPL-3.0）。改変版の利用者にソースを示すため、本家ではなくこのフォークを指す。
-   * リポジトリを yosan-view-fukuoka-pref に改名したら https://github.com/bakumon1107/yosan-view-fukuoka-pref に直す
-   * （GitHub は旧 URL を転送するが、リンクは直す）
-   */
-  repositoryUrl: 'https://github.com/bakumon1107/yosan-view-fukuoka-pref',
+  readonly logo: { readonly main: string; readonly sub: string };
+  readonly siteDescription: string;
+  readonly govName: string;
+  readonly govKind: 'prefecture' | 'municipality';
+  /** 財源区分 `national` の表示名（都道府県は「国庫支出金」、市町村は「国県支出金」） */
+  readonly nationalFundingLabel: string;
+  /** ソースコード（AGPL-3.0）。改変版の利用者にソースを示すため、本家ではなくこのフォークを指す */
+  readonly repositoryUrl: string;
   /** 本家（もとにしたソフトウェア） */
-  upstream: { name: '政府予算ビュー', repositoryUrl: 'https://github.com/team-mirai-volunteer/rs-vis' },
+  readonly upstream: { readonly name: string; readonly repositoryUrl: string };
   /** フッターに常に出す免責 */
-  disclaimer: 'このサービスは政党チームみらいが運営しているものではありません',
+  readonly disclaimer: string;
   /** サービス運営者情報（利用規約・問い合わせ先） */
+  readonly operator: {
+    readonly name: string;
+    readonly contactUrl: string;
+    /** 利用規約の準拠法・管轄裁判所（第一審の専属的合意管轄） */
+    readonly jurisdiction: string;
+  };
+}
+
+const SHARED_SITE_META = {
+  upstream: { name: '政府予算ビュー', repositoryUrl: 'https://github.com/team-mirai-volunteer/rs-vis' },
+  disclaimer: 'このサービスは政党チームみらいが運営しているものではありません',
   operator: {
     name: 'バクモン',
     contactUrl: 'https://x.com/bakumon0907',
-    /** 利用規約の準拠法・管轄裁判所（第一審の専属的合意管轄） */
     jurisdiction: '福岡地方裁判所',
   },
 } as const;
+
+export const LOCAL_SITE_CONFIGS: Record<string, LocalSiteConfig> = {
+  'fukuoka-pref': {
+    siteName: '予算ビュー＠福岡県',
+    logo: { main: '予算ビュー', sub: '＠福岡県' },
+    siteDescription: '福岡県の予算・決算を、会計・款・項・目のサンキー図と基金の推移でたどる非公式のビューアです。',
+    govName: '福岡県',
+    govKind: 'prefecture',
+    nationalFundingLabel: '国庫支出金',
+    repositoryUrl: 'https://github.com/bakumon1107/yosan-view-fukuoka-pref',
+    ...SHARED_SITE_META,
+  },
+  'fukuoka-city': {
+    siteName: '予算ビュー＠福岡市',
+    logo: { main: '予算ビュー', sub: '＠福岡市' },
+    siteDescription: '福岡市の予算を、歳入・財源・歳出のサンキー図でたどる非公式のビューアです。',
+    govName: '福岡市',
+    govKind: 'municipality',
+    nationalFundingLabel: '国県支出金',
+    repositoryUrl: 'https://github.com/bakumon1107/yosan-view-fukuoka-city',
+    ...SHARED_SITE_META,
+  },
+};
+
+/** 自治体 ID に対応するサイト設定を返す（未登録の ID は既定の福岡県版にフォールバック） */
+export function localSiteConfigFor(gov: string = localGovId()): LocalSiteConfig {
+  return LOCAL_SITE_CONFIGS[gov] ?? LOCAL_SITE_CONFIGS['fukuoka-pref'];
+}
+
+export const localSiteConfig: LocalSiteConfig = localSiteConfigFor();
 
 /** 地方版の配色（ソフトラベンダー。福岡市版・安芸高田市版と同じ値）。本家の globals.css は変えず、CSS 変数を上書きする */
 export const LOCAL_THEME_VARS: Record<string, string> = {

@@ -28,7 +28,10 @@ export function isNotableValueSource(src: ValueSource): boolean {
 
 function whereOf(accountName: Map<string, string>, r: MokuRow) {
   const acc = accountName.get(r.account) ?? r.account;
-  return `${acc} ／ ${r.side === 'revenue' ? '歳入' : '歳出'} ／ ${r.kan.name} ／ ${r.kou.name} ／ ${r.moku.name}`;
+  const parts = [acc, r.side === 'revenue' ? '歳入' : '歳出', r.kan.name];
+  if (r.kou) parts.push(r.kou.name);
+  if (r.moku) parts.push(r.moku.name);
+  return parts.join(' ／ ');
 }
 
 /**
@@ -86,8 +89,8 @@ export function nameSourceCounts(file: LocalBudgetFile): NameSourceCounts {
   };
   for (const r of file.rows) {
     add('kan', r.kan.name_src);
-    add('kou', r.kou.name_src);
-    add('moku', r.moku.name_src);
+    if (r.kou) add('kou', r.kou.name_src);
+    if (r.moku) add('moku', r.moku.name_src);
     r.items?.forEach(it => add('item', it.name_src));
     r.setsu?.forEach(s => {
       add('setsu', s.name_src);

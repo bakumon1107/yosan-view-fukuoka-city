@@ -34,7 +34,7 @@ export function LocalSiteFooter() {
           ))}
         </ul>
         <p className="mb-2 text-[11px] leading-relaxed text-slate-600">
-          数字は{localSiteConfig.prefName}が公開している予算書・決算書等をもとにこのサイトで加工したものです。正確な数字は原資料をご確認ください。
+          数字は{localSiteConfig.govName}が公開している予算書・決算書等をもとにこのサイトで加工したものです。正確な数字は原資料をご確認ください。
           プログラムは「{upstream.name}」（<a href={upstream.repositoryUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">AGPL-3.0</a>）をもとにしています。
         </p>
         <p className="mb-3 mt-1 text-center text-[11px] text-slate-500">{localSiteConfig.disclaimer}</p>

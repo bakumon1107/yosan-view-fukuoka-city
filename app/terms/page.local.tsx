@@ -12,7 +12,7 @@ export const metadata: Metadata = localPageMetadata('利用規約', LOCAL_PAGE_P
 });
 
 export default function TermsPage() {
-  const { siteName, operator, repositoryUrl, prefName } = localSiteConfig;
+  const { siteName, operator, repositoryUrl, govName } = localSiteConfig;
   return (
     <LocalLegalPage title="利用規約" description={`${siteName}をご利用いただくにあたっての基本的なルールを定めています。`}>
       <LegalParagraph>
@@ -46,7 +46,7 @@ export default function TermsPage() {
         <LegalParagraph>
           ただし、本サービスのプログラムは GNU Affero General Public License v3.0（AGPL-3.0）で
           <a href={repositoryUrl} target="_blank" rel="noreferrer" className="text-primary-accent underline underline-offset-2">公開しています</a>
-          。プログラムの利用・改変・再配布については同ライセンスの定めが本条に優先します。また、本サービスの予算等の数字は{prefName}が公開している資料をもとにしたものであり、前段の定めは、同ライセンスに基づく権利や、{prefName}の公開資料そのものの利用を制限するものではありません。
+          。プログラムの利用・改変・再配布については同ライセンスの定めが本条に優先します。また、本サービスの予算等の数字は{govName}が公開している資料をもとにしたものであり、前段の定めは、同ライセンスに基づく権利や、{govName}の公開資料そのものの利用を制限するものではありません。
         </LegalParagraph>
       </section>
 
@@ -56,7 +56,7 @@ export default function TermsPage() {
           当団体は、本サービスによって提供される情報について、正確性、最新性、完全性、有用性、目的適合性、安全性、合法性、真実性等いかなる事項についても保証しません。
         </LegalParagraph>
         <LegalParagraph>
-          本サービスの数字は{prefName}が公開している予算書・決算書等の資料を当団体が加工したものです。正確な内容は原資料をご確認ください。
+          本サービスの数字は{govName}が公開している予算書・決算書等の資料を当団体が加工したものです。正確な内容は原資料をご確認ください。
         </LegalParagraph>
       </section>
 

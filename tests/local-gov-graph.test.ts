@@ -538,7 +538,7 @@ test('実データ（福岡県 R8）: 全会計は入りと出の両方がある
     assert.equal(n.value, r?.amount.v, n.id);
     // 目の帯は、同じ会計・同じ款・同じ項の箱から入る
     const e = g.edges.find(x => x.target === n.id);
-    assert.equal(e?.source, `kou:${r?.account}:expense:${r?.kan.no}-${r?.kou.no}`, n.id);
+    assert.equal(e?.source, `kou:${r?.account}:expense:${r?.kan.no}-${r?.kou?.no}`, n.id);
   }
   // 同じ名前の歳出の款（公債費 4 など）は会計の名前を添えて、ラベルが重ならない
   const kanNames = g.nodes.filter(n => n.col === 'kan').map(n => n.name);

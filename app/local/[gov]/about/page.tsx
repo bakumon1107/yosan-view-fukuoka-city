@@ -139,16 +139,18 @@ function LocalGovAboutContent() {
   const notes = fundingNotes(file);
   const showFunding = notes.length > 0 || !!file.general_fund;
   const isSettlement = file.basis === 'settlement';
+  const isKanOnly = file.granularity === 'kan';
   const basisQuery = isSettlement ? '&basis=settlement' : '';
-  // 図に箱を出さない目（0 円の目・額の読めない目）の一覧の1行。会計 ／ 歳入出 ／ 款 ／ 項 ／ 目と、額・予算現額・不用額・説明
+  // 図に箱を出さない行（0 円・額の読めない行）の一覧の1行。会計 ／ 歳入出 ／ 款（／ 項 ／ 目）と、額・予算現額・不用額・説明
   const rowLine = (r: MokuRow) => (
     <li key={r.id}>
       <span className="text-mirai-text-muted">
-        {accountName.get(r.account) ?? r.account} ／ {r.side === 'revenue' ? '歳入' : '歳出'} ／ {r.kan.name} ／ {r.kou.name} ／
+        {accountName.get(r.account) ?? r.account} ／ {r.side === 'revenue' ? '歳入' : '歳出'} ／ {r.kan.name}
+        {r.kou ? ` ／ ${r.kou.name} ／` : ' ／'}
       </span>{' '}
       {isSettlement ? (
         <>
-          {r.moku.name}（支出済額 {amountOrDash(r.amount.v, '読めない')}・予算現額 {amountOrDash(r.budget_current?.v)}・不用額{' '}
+          {r.moku?.name ?? r.kan.name}（支出済額 {amountOrDash(r.amount.v, '読めない')}・予算現額 {amountOrDash(r.budget_current?.v)}・不用額{' '}
           {amountOrDash(r.unused?.v)}）
           {/* 図に箱がないので、決算の内容・不用額の内容はここで読めるようにする（部局ごとの説明も） */}
           {[r.explanation, ...(r.by_department ?? []).map(d => d.explanation)]
@@ -163,7 +165,7 @@ function LocalGovAboutContent() {
         </>
       ) : (
         <>
-          {r.moku.name}（本年度 {amountOrDash(r.amount.v, '読めない')}
+          {r.moku?.name ?? r.kan.name}（本年度 {amountOrDash(r.amount.v, '読めない')}
           {srcNote(r.amount.src)}・前年度 {amountOrDash(r.previous?.v)}
           {r.previous && srcNote(r.previous.src)}）
         </>
@@ -210,6 +212,20 @@ function LocalGovAboutContent() {
               <li>特別会計は会計ごとの合計を「特別会計歳入歳出決算一覧表」と突き合わせる</li>
             </ul>
           </section>
+        ) : isKanOnly ? (
+        <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
+          <h2 className="font-bold">数字の作り方</h2>
+          <p>
+            {index.gov.name}が公開している予算案説明書の総括表および予算書の本体（文字の入った PDF）から、一般会計の款ごとの本年度・前年度・財源内訳を取り出しています。
+            金額は資料に印字された{file.unit_source}単位の数字を円に直したもので、推計や按分はしていません。
+          </p>
+          <p>取り出した数字は、次の検算で確かめています（1円でも違えば止める）。</p>
+          <ul className="list-disc space-y-0.5 pl-5">
+            <li>歳出の款ごとに: 財源内訳の合計 = 本年度予算額、本年度 − 前年度 = 比較</li>
+            <li>歳入・歳出の款ごとの額を予算書の本体（総括表）と突き合わせ、歳入合計 = 歳出合計を確かめる</li>
+            <li>歳入の款 → 財源の振り分けの合計が、歳出の財源内訳の合計と一致することを確かめる</li>
+          </ul>
+        </section>
         ) : (
         <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
           <h2 className="font-bold">数字の作り方</h2>
@@ -327,7 +343,7 @@ function LocalGovAboutContent() {
           <ul className="list-disc space-y-0.5 pl-5">
             <li>
               {/* 公営企業会計の目は説明欄・財源・比較・節の検算がない（項ごとの合計だけ。下の「公営企業会計 と 予算書」の行）ので「行った検算」と書く */}
-              目 {c.rows} 件のうち、行った検算がすべて一致したもの <b>{c.all_ok} 件</b>
+              {isKanOnly ? '款' : '目'} {c.rows} 件のうち、行った検算がすべて一致したもの <b>{c.all_ok} 件</b>
             </li>
             {c.external &&
               Object.entries(c.external).map(([k, v]) => (
@@ -344,7 +360,11 @@ function LocalGovAboutContent() {
             {summary && (
               <li>
                 {/* 数えている値は種類で違う（決算は支出済額と節。予算現額・繰越額・不用額・歳入の款は数えていない） */}
-                {file.basis === 'settlement' ? '値の出典（目の支出済額・節）' : '値の出典（目の本年度・前年度・財源内訳・事項・節・細節）'}:{' '}
+                {file.basis === 'settlement'
+                  ? '値の出典（目の支出済額・節）'
+                  : isKanOnly
+                    ? '値の出典（款の本年度・前年度・財源内訳）'
+                    : '値の出典（目の本年度・前年度・財源内訳・事項・節・細節）'}:{' '}
                 {VALUE_SOURCE_ORDER.filter(k => summary.values[k]).map(k => `${VALUE_SRC_LABEL[k]} ${summary.values[k]}`).join('、')}
               </li>
             )}
@@ -373,7 +393,7 @@ function LocalGovAboutContent() {
                   </tr>
                 </thead>
                 <tbody>
-                  {NAME_LEVELS.map(([level, label]) => (
+                  {NAME_LEVELS.filter(([level]) => !isKanOnly || level === 'kan').map(([level, label]) => (
                     <tr key={level} className="border-t border-mirai-border">
                       <th className="py-1 text-left font-normal">{label}</th>
                       {NAME_SOURCE_ORDER.map(k => (
@@ -386,7 +406,7 @@ function LocalGovAboutContent() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-mirai-text-muted">款・項・目は目の行ごとの件数。</p>
+            {!isKanOnly && <p className="text-xs text-mirai-text-muted">款・項・目は目の行ごとの件数。</p>}
             {/* NDLOCR-Lite（CC BY 4.0）の帰属の表示。名前の読み取りに使ったデータ（checks.readings.name_engines）のときだけ */}
             {c.readings?.name_engines?.includes('NDLOCR-Lite') && (
               <p className="text-xs text-mirai-text-muted">
@@ -410,8 +430,8 @@ function LocalGovAboutContent() {
           </section>
         )}
 
-        {/* 決算はテキスト PDF から取るので、読み取りの食い違いを直した値はない（0 件のときは節ごと出さない） */}
-        {summary && !(file.basis === 'settlement' && summary.notes.length === 0) && (
+        {/* 決算や款のみのテキスト PDF から取るときは、読み取りの食い違いを直した値がない（0 件のときは節ごと出さない） */}
+        {summary && !((file.basis === 'settlement' || isKanOnly) && summary.notes.length === 0) && (
           <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
             <h2 className="font-bold">読み取り以外の方法で決めた値（{summary.notes.length} 件）</h2>
             <p>

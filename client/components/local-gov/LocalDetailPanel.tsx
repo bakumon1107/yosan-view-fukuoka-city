@@ -63,14 +63,14 @@ export function LocalDetailPanel({
           {accountName}
           {/* 公営企業会計の目は条（収益的収支・資本的収支）で款の番号が振り直されるので、条も出す */}
           {row.enterprise_section && ` ／ ${row.enterprise_section === '収益的' ? '収益的収支（第3条）' : '資本的収支（第4条）'}`} ／{' '}
-          {row.kan.name} ／ {row.kou.name}
+          {row.kan.name}{row.kou ? ` ／ ${row.kou.name}` : ''}
         </p>
         <h2 className="text-base font-bold">
-          {row.moku.name}
-          <NameMark src={row.moku.name_src} />
+          {row.moku?.name ?? row.kan.name}
+          <NameMark src={(row.moku ?? row.kan).name_src} />
           {row.added_in && <span className="ml-1 text-[11px] font-normal text-primary-accent">{row.added_in}で新設</span>}
         </h2>
-        <p className="text-[11px] text-mirai-text-muted">名前の出典: {NAME_SRC_LABEL[isOcrName(row.moku.name_src) ? 'ocr' : row.moku.name_src!]}</p>
+        <p className="text-[11px] text-mirai-text-muted">名前の出典: {NAME_SRC_LABEL[isOcrName((row.moku ?? row.kan).name_src) ? 'ocr' : (row.moku ?? row.kan).name_src!]}</p>
       </div>
   );
 

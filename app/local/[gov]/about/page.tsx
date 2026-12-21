@@ -192,7 +192,49 @@ function LocalGovAboutContent() {
 
         {dataset.status === 'partial' && <PartialNotice govId={gov} year={file.year} basis={file.basis} linkToAbout={false} />}
 
-        {isSettlement && isKanOnly ? (
+        {isSettlement && index.about?.settlement ? (
+          <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
+            <h2 className="font-bold">数字の作り方</h2>
+            <p>{index.about.settlement.summary}</p>
+            {index.about.settlement.checks && index.about.settlement.checks.length > 0 && (
+              <>
+                <p>{index.about.settlement.checks_intro ?? '取り出した数字は、次の検算で確かめています（1円でも違えば止める）。'}</p>
+                <ul className="list-disc space-y-0.5 pl-5">
+                  {index.about.settlement.checks.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        ) : !isSettlement && index.about?.initial ? (
+          <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
+            <h2 className="font-bold">数字の作り方</h2>
+            <p>{index.about.initial.summary}</p>
+            {index.about.initial.checks && index.about.initial.checks.length > 0 && (
+              <>
+                <p>{index.about.initial.checks_intro ?? '取り出した数字は、次の検算で確かめています（1円でも違えば止める）。'}</p>
+                <ul className="list-disc space-y-0.5 pl-5">
+                  {index.about.initial.checks.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {file.accounts.some(a => a.kind === 'enterprise') && index.about.enterprise && (
+              <>
+                <p>{index.about.enterprise.summary}</p>
+                {index.about.enterprise.checks && index.about.enterprise.checks.length > 0 && (
+                  <ul className="list-disc space-y-0.5 pl-5">
+                    {index.about.enterprise.checks.map(item => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </section>
+        ) : isSettlement && isKanOnly ? (
           <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
             <h2 className="font-bold">数字の作り方</h2>
             <p>
@@ -360,9 +402,11 @@ function LocalGovAboutContent() {
           >
             <h2 className="font-bold">財源内訳と歳入の款の違い</h2>
             <p>
-              {index.gov.kind === 'municipality'
-                ? '一般会計の見方の左端は歳出の財源内訳（国県支出金・地方債・その他・一般財源）、全会計の見方の左端は歳入の款（市税・国庫支出金・県支出金・市債・繰入金など）です。国県支出金や市債の額が2つの見方で違うのは、主に全会計の見方が特別会計の分も含むためです。一般会計だけで比べても、歳入では国庫支出金・県支出金・市債・繰入金などに入っているお金の一部を、歳出の財源内訳では一般財源として数えているため、額が合いません。'
-                : '一般会計の見方の左端は歳出の財源内訳（国庫支出金・地方債・その他・一般財源）、全会計の見方の左端は歳入の款（県税・国庫支出金・県債・繰入金など）です。国庫支出金や県債の額が2つの見方で違うのは、主に全会計の見方が特別会計の分も含むためです。一般会計だけで比べても、歳入では国庫支出金・県債・繰入金などに入っているお金の一部を、歳出の財源内訳では一般財源として数えているため、額が合いません。'}
+              {index.about?.funding_intro
+                ? index.about.funding_intro
+                : index.gov.kind === 'municipality'
+                  ? '一般会計の見方の左端は歳出の財源内訳（国県支出金・地方債・その他・一般財源）、全会計の見方の左端は歳入の款（市税・国庫支出金・県支出金・市債・繰入金など）です。国県支出金や市債の額が2つの見方で違うのは、主に全会計の見方が特別会計の分も含むためです。一般会計だけで比べても、歳入では国庫支出金・県支出金・市債・繰入金などに入っているお金の一部を、歳出の財源内訳では一般財源として数えているため、額が合いません。'
+                  : '一般会計の見方の左端は歳出の財源内訳（国庫支出金・地方債・その他・一般財源）、全会計の見方の左端は歳入の款（県税・国庫支出金・県債・繰入金など）です。国庫支出金や県債の額が2つの見方で違うのは、主に全会計の見方が特別会計の分も含むためです。一般会計だけで比べても、歳入では国庫支出金・県債・繰入金などに入っているお金の一部を、歳出の財源内訳では一般財源として数えているため、額が合いません。'}
               一般会計について説明書を読んで調べた結果は次のとおりです。どこまで確かめられたかは、それぞれの括弧の中に書いています（{index.gov.name}の資料。なぜ一般財源に数えるのかは説明書に書かれていません）。
             </p>
             {notes.length > 0 && (

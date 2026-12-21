@@ -404,6 +404,23 @@ export interface SourceDocument {
   use?: SourceUse[];
 }
 
+export interface AboutMethodDoc {
+  /** 「数字の作り方」の説明本文 */
+  summary: string;
+  /** 検算項目の箇条書き（省略可） */
+  checks?: string[];
+  /** 検算の箇条書きの前の導入文（省略時は既定文言） */
+  checks_intro?: string;
+}
+
+/** 自治体ごとの「データについて」画面の資料・検算説明（index.json の about で外出しする。省略時は既定文言） */
+export interface LocalGovAboutConfig {
+  initial?: AboutMethodDoc;
+  settlement?: AboutMethodDoc;
+  enterprise?: AboutMethodDoc;
+  funding_intro?: string;
+}
+
 export interface LocalGovIndex {
   schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
   gov: {
@@ -414,10 +431,12 @@ export interface LocalGovIndex {
   };
   /** ファイルがあるデータだけ（latest = 当初 + Σ補正 は画面で組み立てるので書かない。共通 JSON 形式の設計 3.1・5章） */
   datasets: { year: number; label: string; basis: Basis; file: string; status: 'verified' | 'partial' }[];
-  /** 独立した基金ファイル（LocalFundsFile。決算ファイルに funds がない自治体・段階で使う） */
+  /** 基金一覧・推移の独立ファイル（LocalFundsFile。決算ファイルに funds がない自治体で使う） */
   funds?: string;
   /** 三基金の推移と見込み・財政の指標のファイル（LocalFiscalFile。ないときは画面の区画を出さない） */
   fiscal?: string;
+  /** 「データについて」画面の自治体固有の資料・検算説明（省略時は既定文言） */
+  about?: LocalGovAboutConfig;
   sources: SourceDocument[];
 }
 

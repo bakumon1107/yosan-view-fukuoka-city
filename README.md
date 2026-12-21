@@ -58,6 +58,9 @@ python3 scripts/local-gov/fukuoka-city/extract_r7_settlement.py
 - 2026-12-21: `yosan-view-fukuoka-pref` の段階7汎用化（PR #44）を反映し、福岡市の特別会計13会計（当初・6月補正の市債管理特別会計・純計）を追加（段階7）
 - 2026-12-21: `yosan-view-fukuoka-pref` の段階8汎用化（PR #45）を反映し、福岡市の公営企業会計6会計（第3条・第4条および補填財源）を追加（段階8）
 - 2026-12-21: `yosan-view-fukuoka-pref` の段階9汎用化（PR #46）を反映し、福岡市の令和7年度決算（14会計・1円単位）を追加（段階9）
+- 2026-12-22: `yosan-view-fukuoka-pref`（PR #47・#48）を `scripts/local-gov/sync-upstream.sh` で取り込み、別自治体向け fork ガイドと `index.json` の `about` 外出しを反映
+
+別自治体向けに fork して使いたい場合は [docs/local-gov/knowhow/別自治体向けforkガイド.md](docs/local-gov/knowhow/別自治体向けforkガイド.md) を参照してください。
 
 ---
 

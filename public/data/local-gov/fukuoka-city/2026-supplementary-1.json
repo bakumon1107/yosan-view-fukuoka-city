@@ -14,6 +14,11 @@
       "id": "general",
       "kind": "general",
       "name": "一般会計"
+    },
+    {
+      "id": "special:shisai-kanri",
+      "kind": "special",
+      "name": "市債管理特別会計"
     }
   ],
   "rows": [
@@ -248,6 +253,12 @@
         "v": 26450408000,
         "src": "text"
       },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 8
+        }
+      ],
       "funding": {
         "national": {
           "v": 0,
@@ -266,12 +277,6 @@
           "src": "text"
         }
       },
-      "pages": [
-        {
-          "source": "r8-hosei-6gatsu",
-          "page": 8
-        }
-      ],
       "setsu": [
         {
           "no": 12,
@@ -338,6 +343,12 @@
         "v": 1866567000,
         "src": "text"
       },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 8
+        }
+      ],
       "funding": {
         "national": {
           "v": 53352000,
@@ -356,12 +367,6 @@
           "src": "text"
         }
       },
-      "pages": [
-        {
-          "source": "r8-hosei-6gatsu",
-          "page": 8
-        }
-      ],
       "setsu": [
         {
           "no": 18,
@@ -430,6 +435,12 @@
         "v": 3839499000,
         "src": "text"
       },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 10
+        }
+      ],
       "funding": {
         "national": {
           "v": 0,
@@ -448,12 +459,6 @@
           "src": "text"
         }
       },
-      "pages": [
-        {
-          "source": "r8-hosei-6gatsu",
-          "page": 10
-        }
-      ],
       "setsu": [
         {
           "no": 14,
@@ -480,6 +485,120 @@
           "no_amount_printed": true
         }
       ]
+    },
+    {
+      "id": "special:shisai-kanri/revenue/1-1-1",
+      "account": "special:shisai-kanri",
+      "side": "revenue",
+      "kan": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "一般会計債",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 53102333000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 149000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 53251333000,
+        "src": "text"
+      },
+      "setsu": [
+        {
+          "no": 6,
+          "no_src": "text",
+          "name": "経済観光文化債",
+          "name_src": "text",
+          "amount": {
+            "v": 149000000,
+            "src": "text"
+          }
+        }
+      ],
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "id": "special:shisai-kanri/expense/1-1-1",
+      "account": "special:shisai-kanri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "繰出金",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "他会計繰出金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "一般会計繰出金",
+        "name_src": "text"
+      },
+      "before": {
+        "v": 53102333000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 149000000,
+        "src": "text"
+      },
+      "after": {
+        "v": 53251333000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-hosei-6gatsu",
+          "page": 16
+        }
+      ],
+      "setsu": [
+        {
+          "no": 27,
+          "name": "繰出金",
+          "name_src": "text",
+          "no_src": "text",
+          "amount": {
+            "v": 149000000,
+            "src": "text"
+          }
+        }
+      ],
+      "items": [
+        {
+          "name": "市債収入金繰出金の追加",
+          "name_src": "text",
+          "amount": {
+            "v": 149000000,
+            "src": "text"
+          },
+          "no_amount_printed": true
+        }
+      ],
+      "transfer": {
+        "to_account": "general"
+      }
     }
   ],
   "supplementary_flows": [
@@ -509,18 +628,18 @@
     }
   ],
   "checks": {
-    "rows": 7,
-    "all_ok": 7,
+    "rows": 9,
+    "all_ok": 9,
     "rules": {
       "funding": 3,
-      "before_plus_amount": 7,
-      "setsu": 7,
-      "items": 3
+      "before_plus_amount": 9,
+      "setsu": 9,
+      "items": 4
     },
     "external": {
-      "補正前_当初予算": "全7目 一致",
-      "明細_総括表": "歳入4目・歳出3目・合計 +359,016,000 円 一致",
-      "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
+      "補正前_当初予算": "全9目 一致",
+      "明細_総括表": "一般会計（歳入4目・歳出3目・+359,016,000円）・市債管理特別会計（+149,000,000円）一致",
+      "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
     }
   }
 }

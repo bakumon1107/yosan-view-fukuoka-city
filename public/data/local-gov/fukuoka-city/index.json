@@ -33,6 +33,16 @@
       ]
     },
     {
+      "id": "r8-setsumeisho2",
+      "title": "令和8年度 一般会計及び特別会計予算案説明書（その二）",
+      "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8Ntoushoyosanan_2.html",
+      "sha256": "0db44fbfa595ff7d94dd7aa470263f6239fe94e6018c1e8bbb2fff9097b823ef",
+      "retrieved": "2026-12-04",
+      "use": [
+        "initial"
+      ]
+    },
+    {
       "id": "r8-yosanan",
       "title": "令和8年度 一般会計及び特別会計予算案",
       "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8Ntoushoyosanan_2.html",

@@ -130,8 +130,13 @@ def parse_hosei_expense_summary(text: str) -> tuple[dict[int, tuple[int, ...]], 
     return by_kan, totals
 
 
-def parse_hosei_revenue_detail(pdf_path: str, p_start: int = 5, p_end: int = 6) -> list[dict]:
-    """p.5-6 歳入明細から目・節を抽出する。"""
+def parse_hosei_revenue_detail(
+    pdf_path: str,
+    p_start: int = 5,
+    p_end: int = 6,
+    account_id: str = "general",
+) -> list[dict]:
+    """歳入明細から目・節を抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end)
 
@@ -194,8 +199,8 @@ def parse_hosei_revenue_detail(pdf_path: str, p_start: int = 5, p_end: int = 6) 
                 if before + amount != after:
                     raise ValueError(f"p.{p} {moku_name}: 補正前({before}) + 補正額({amount}) != 計({after})")
                 cur_row = {
-                    "id": f"general/revenue/{cur_kan[0]}-{cur_kou[0]}-{moku_no}",
-                    "account": "general",
+                    "id": f"{account_id}/revenue/{cur_kan[0]}-{cur_kou[0]}-{moku_no}",
+                    "account": account_id,
                     "side": "revenue",
                     "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                     "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
@@ -220,6 +225,7 @@ def parse_hosei_revenue_detail(pdf_path: str, p_start: int = 5, p_end: int = 6) 
 def _parse_hosei_expense_items(
     bands: list[tuple[int, list[tuple[float, float, float, float, str]]]],
     moku_amount: int,
+    pr_dx: float = 0.0,
 ) -> tuple[list[dict], list[str]]:
     """補正歳出の説明欄から所管局（notes）と事項（items）を抽出・検算する。"""
     items: list[dict] = []
@@ -228,12 +234,12 @@ def _parse_hosei_expense_items(
     first_unnumbered: str | None = None
 
     for _, ws in bands:
-        exp_ws = [w for w in ws if w[0] >= 300]
+        exp_ws = [w for w in ws if w[0] >= 300 + pr_dx]
         for _, lws in group_lines(exp_ws):
             x0 = lws[0][0]
             txt = parse_util.normalize_text(" ".join(w[4] for w in lws))
             compact = re.sub(r"\s+", "", txt)
-            m_bur = BUREAU_LINE_RE.match(txt) if x0 < 312 else None
+            m_bur = BUREAU_LINE_RE.match(txt) if x0 < 312 + pr_dx else None
             if m_bur:
                 bname = re.sub(r"\s+", "", m_bur.group(1))
                 if bname not in notes:
@@ -243,7 +249,7 @@ def _parse_hosei_expense_items(
             if compact == "関連歳入":
                 in_related_rev = True
                 continue
-            if x0 < 312:
+            if x0 < 312 + pr_dx:
                 m_top = re.match(r"^(\d+)\.\s*(.+)$", txt)
                 if m_top:
                     in_related_rev = False
@@ -286,10 +292,18 @@ def _parse_hosei_expense_items(
     raise ValueError(f"補正歳出の事項検算不一致: items={items}, moku_amount={moku_amount}")
 
 
-def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11) -> list[dict]:
-    """p.8-11 歳出明細（見開き PL/PR ペア）から目・財源・節・細節・事項を抽出する。"""
+def parse_hosei_expense_detail(
+    pdf_path: str,
+    p_start: int = 8,
+    p_end: int = 11,
+    account_id: str = "general",
+    is_special: bool = False,
+) -> list[dict]:
+    """歳出明細（見開き PL/PR ペア）から目・財源・節・細節・事項を抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end, step=2)
+    dx = 34.0 if is_special else 0.0
+    pr_dx = 7.0 if is_special else 0.0
 
     rows: list[dict] = []
     cur_kan: tuple[int, str] | None = None
@@ -319,13 +333,13 @@ def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11)
                     is_header = True
                     continue
                 m_kan = KAN_HDR_RE.match(txt)
-                if m_kan and lws[0][0] < 90:
+                if m_kan and lws[0][0] < 90 + dx:
                     cur_kan = (int(m_kan.group(1)), m_kan.group(2).strip())
                     cur_row = None
                     is_header = True
                     continue
                 m_kou = KOU_HDR_RE.match(txt)
-                if m_kou and lws[0][0] < 100:
+                if m_kou and lws[0][0] < 100 + dx:
                     cur_kou = (int(m_kou.group(1)), m_kou.group(2).strip())
                     cur_row = None
                     is_header = True
@@ -333,8 +347,8 @@ def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11)
             if is_header or cur_kan is None or cur_kou is None:
                 continue
 
-            left_ws = [w for w in l_band if w[0] < 96 and w[4] != "千円"]
-            left_txt = parse_util.normalize_text(join_multiline_cell(left_ws, num_x_max=40.0))
+            left_ws = [w for w in l_band if w[0] < 96 + dx and w[4] != "千円"]
+            left_txt = parse_util.normalize_text(join_multiline_cell(left_ws, num_x_max=40.0 + dx))
             if left_txt == "計":
                 if cur_row is not None and r_band:
                     body_r = [w for w in r_band if not _is_pr_header_word(w)]
@@ -349,22 +363,16 @@ def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11)
                     raise ValueError(f"p.{p_left}: 歳出補正目の番号が取れない: {left_txt!r}")
                 moku_no = int(m_num.group(1))
                 moku_name = m_num.group(2).strip()
-                before = _parse_cell_amount([w for w in l_band if 96 <= w[0] < 163])
-                amount = _parse_cell_amount([w for w in l_band if 163 <= w[0] < 226])
-                after = _parse_cell_amount([w for w in l_band if 226 <= w[0] < 292])
-                nat = _parse_cell_amount([w for w in l_band if 292 <= w[0] < 364]) or 0
-                bond = _parse_cell_amount([w for w in l_band if 364 <= w[0] < 430]) or 0
-                other = _parse_cell_amount([w for w in l_band if 430 <= w[0] < 499]) or 0
-                gen = _parse_cell_amount([w for w in l_band if 499 <= w[0]]) or 0
+                before = _parse_cell_amount([w for w in l_band if 96 + dx <= w[0] < 163 + dx])
+                amount = _parse_cell_amount([w for w in l_band if 163 + dx <= w[0] < 226 + dx])
+                after = _parse_cell_amount([w for w in l_band if 226 + dx <= w[0] < 292 + dx])
                 if before is None or amount is None or after is None:
                     raise ValueError(f"p.{p_left} {moku_name}: 補正前/補正額/計が欠落")
                 if before + amount != after:
                     raise ValueError(f"p.{p_left} {moku_name}: 補正前({before}) + 補正額({amount}) != 計({after})")
-                if nat + bond + other + gen != amount:
-                    raise ValueError(f"p.{p_left} {moku_name}: 財源合計 != 補正額({amount})")
                 cur_row = {
-                    "id": f"general/expense/{cur_kan[0]}-{cur_kou[0]}-{moku_no}",
-                    "account": "general",
+                    "id": f"{account_id}/expense/{cur_kan[0]}-{cur_kou[0]}-{moku_no}",
+                    "account": account_id,
                     "side": "expense",
                     "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                     "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
@@ -372,14 +380,21 @@ def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11)
                     "before": {"v": before, "src": "text"},
                     "amount": {"v": amount, "src": "text"},
                     "after": {"v": after, "src": "text"},
-                    "funding": {
+                    "pages": [{"source": SOURCE_ID, "page": p_left}],
+                }
+                if not is_special:
+                    nat = _parse_cell_amount([w for w in l_band if 292 <= w[0] < 364]) or 0
+                    bond = _parse_cell_amount([w for w in l_band if 364 <= w[0] < 430]) or 0
+                    other = _parse_cell_amount([w for w in l_band if 430 <= w[0] < 499]) or 0
+                    gen = _parse_cell_amount([w for w in l_band if 499 <= w[0]]) or 0
+                    if nat + bond + other + gen != amount:
+                        raise ValueError(f"p.{p_left} {moku_name}: 財源合計 != 補正額({amount})")
+                    cur_row["funding"] = {
                         "national": {"v": nat, "src": "text"},
                         "bond": {"v": bond, "src": "text"},
                         "other": {"v": other, "src": "text"},
                         "general": {"v": gen, "src": "text"},
-                    },
-                    "pages": [{"source": SOURCE_ID, "page": p_left}],
-                }
+                    }
                 rows.append(cur_row)
 
             if cur_row is not None and r_band:
@@ -389,12 +404,12 @@ def parse_hosei_expense_detail(pdf_path: str, p_start: int = 8, p_end: int = 11)
 
     for r in rows:
         bands = pr_bands_by_row.get(r["id"], [])
-        setsu, s_err = _parse_expense_setsu(bands, r["amount"]["v"])
+        setsu, s_err = _parse_expense_setsu(bands, r["amount"]["v"], pr_dx=pr_dx)
         if s_err:
             raise ValueError(f"{r['id']}: {s_err}")
         if setsu:
             r["setsu"] = setsu
-        items, notes = _parse_hosei_expense_items(bands, r["amount"]["v"])
+        items, notes = _parse_hosei_expense_items(bands, r["amount"]["v"], pr_dx=pr_dx)
         if notes:
             r["notes"] = notes
         if items:
@@ -410,11 +425,20 @@ def export_r8_hosei(pdf_dir: str, out_dir: str) -> None:
     rev_rows = parse_hosei_revenue_detail(pdf_path, 5, 6)
     exp_rows = parse_hosei_expense_detail(pdf_path, 8, 11)
 
+    # 市債管理特別会計（p.14 歳入、p.16-17 歳出）
+    sp_rev_rows = parse_hosei_revenue_detail(pdf_path, 14, 14, account_id="special:shisai-kanri")
+    sp_exp_rows = parse_hosei_expense_detail(pdf_path, 16, 17, account_id="special:shisai-kanri", is_special=True)
+    for r in sp_exp_rows:
+        if r["moku"]["name"] == "一般会計繰出金":
+            r["transfer"] = {"to_account": "general"}
+    if sum(r["amount"]["v"] for r in sp_rev_rows) != sum(r["amount"]["v"] for r in sp_exp_rows):
+        raise ValueError("市債管理特別会計の歳入・歳出補正額が一致しない")
+
     # 1. 当初予算（目単位）との鎖の検算（補正前の額 == 当初予算の目の額）
     with open(os.path.join(out_dir, "2026-initial.json"), encoding="utf-8") as f:
         initial = json.load(f)
     init_by_id = {r["id"]: r["amount"]["v"] for r in initial["rows"]}
-    for r in rev_rows + exp_rows:
+    for r in rev_rows + exp_rows + sp_rev_rows + sp_exp_rows:
         want_before = init_by_id.get(r["id"])
         if want_before != r["before"]["v"]:
             raise ValueError(f"{r['id']}: 補正前({r['before']['v']}) != 当初({want_before})")
@@ -443,12 +467,13 @@ def export_r8_hosei(pdf_dir: str, out_dir: str) -> None:
     if rev_totals != exp_totals[:3]:
         raise ValueError("歳入・歳出の補正合計が一致しない")
 
-    rows = rev_rows + exp_rows
+    gen_rows = rev_rows + exp_rows
+    rows = gen_rows + sp_rev_rows + sp_exp_rows
 
     # 3. 歳入の款 → 財源 の帯を生成（p.4 の注に明記: 22款 繰入金 60,664千円 = 財政調整基金繰入金 → 一般財源）
     with open(general_fund.table_path(HERE, 2026, "initial"), encoding="utf-8") as f:
         table = json.load(f)
-    flows, fails = general_fund.build_supplementary_flows(rows, table, general_overrides={22: 60_664_000})
+    flows, fails = general_fund.build_supplementary_flows(gen_rows, table, general_overrides={22: 60_664_000})
     if fails or flows is None:
         raise ValueError("supplementary_flows 検算失敗:\n" + "\n".join(fails))
 
@@ -460,7 +485,10 @@ def export_r8_hosei(pdf_dir: str, out_dir: str) -> None:
         "basis": "supplementary",
         "supplementary": {"round": "6月補正", "kind": "定例"},
         "unit_source": "千円",
-        "accounts": [{"id": "general", "kind": "general", "name": "一般会計"}],
+        "accounts": [
+            {"id": "general", "kind": "general", "name": "一般会計"},
+            {"id": "special:shisai-kanri", "kind": "special", "name": "市債管理特別会計"},
+        ],
         "rows": rows,
         "supplementary_flows": flows,
         "checks": {
@@ -470,12 +498,12 @@ def export_r8_hosei(pdf_dir: str, out_dir: str) -> None:
                 "funding": len(exp_rows),
                 "before_plus_amount": len(rows),
                 "setsu": sum(1 for r in rows if r.get("setsu")),
-                "items": sum(1 for r in exp_rows if r.get("items")),
+                "items": sum(1 for r in exp_rows + sp_exp_rows if r.get("items")),
             },
             "external": {
                 "補正前_当初予算": f"全{len(rows)}目 一致",
-                "明細_総括表": f"歳入{len(rev_rows)}目・歳出{len(exp_rows)}目・合計 +{rev_totals[1]:,} 円 一致",
-                "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
+                "明細_総括表": f"一般会計（歳入{len(rev_rows)}目・歳出{len(exp_rows)}目・+{rev_totals[1]:,}円）・市債管理特別会計（+{sum(r['amount']['v'] for r in sp_rev_rows):,}円）一致",
+                "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
             },
         },
     }

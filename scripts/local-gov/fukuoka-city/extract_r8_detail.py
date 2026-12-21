@@ -44,6 +44,69 @@ KAN_HDR_RE = re.compile(r"^(\d+)款\s*(.+)$")
 KOU_HDR_RE = re.compile(r"^(\d+)項\s*(.+)$")
 NUM_PREFIX_RE = re.compile(r"^(\d+)\.\s*(.*)$")
 
+# 福岡市 令和8年度 特別会計13会計（setsumeisho2.pdf の歳入・歳出ページ範囲と yosanan.pdf のページ範囲）
+SPECIAL_ACCOUNTS: list[dict] = [
+    {"id": "special:kouki-koureisha-iryo", "name": "後期高齢者医療特別会計", "rev": (8, 10), "exp": (12, 15), "yosanan": (29, 32)},
+    {"id": "special:kokumin-kenko-hoken", "name": "国民健康保険事業特別会計", "rev": (18, 21), "exp": (22, 37), "yosanan": (33, 36)},
+    {"id": "special:kaigo-hoken", "name": "介護保険事業特別会計", "rev": (40, 44), "exp": (46, 61), "yosanan": (37, 40)},
+    {"id": "special:boshi-fushi-kafu-fukushi-shikin", "name": "母子父子寡婦福祉資金貸付事業特別会計", "rev": (64, 65), "exp": (66, 69), "yosanan": (41, 42)},
+    {"id": "special:kigyo-seicho-shien", "name": "企業等成長支援事業特別会計", "rev": (72, 72), "exp": (74, 75), "yosanan": (43, 44)},
+    {"id": "special:chuo-oroshiuri-shijo", "name": "中央卸売市場特別会計", "rev": (78, 81), "exp": (82, 89), "yosanan": (45, 50)},
+    {"id": "special:kowan-seibi", "name": "港湾整備事業特別会計", "rev": (92, 95), "exp": (96, 107), "yosanan": (51, 56)},
+    {"id": "special:shiei-tosen", "name": "市営渡船事業特別会計", "rev": (110, 112), "exp": (114, 119), "yosanan": (57, 60)},
+    {"id": "special:kashii-kukaku-seiri", "name": "香椎駅周辺土地区画整理事業特別会計", "rev": (122, 122), "exp": (124, 125), "yosanan": (61, 62)},
+    {"id": "special:kaizuka-kukaku-seiri", "name": "貝塚駅周辺土地区画整理事業特別会計", "rev": (128, 129), "exp": (130, 133), "yosanan": (63, 66)},
+    {"id": "special:zaisanku", "name": "財産区特別会計", "rev": (136, 137), "exp": (138, 139), "yosanan": (67, 68)},
+    {"id": "special:byoin-kiko-shisai-kanri", "name": "市立病院機構病院事業債管理特別会計", "rev": (142, 142), "exp": (144, 145), "yosanan": (69, 70)},
+    {"id": "special:shisai-kanri", "name": "市債管理特別会計", "rev": (148, 155), "exp": (156, 165), "yosanan": (71, 72)},
+]
+
+
+def parse_yosanan_special_table1(pdf_path: str, p_start: int, p_end: int) -> dict[tuple[str, int, int], tuple[str, str, int]]:
+    """特別会計の予算書本体 第1表から {(side, kan_no, kou_no): (kan_name, kou_name, yen)} を抽出。"""
+    out: dict[tuple[str, int, int], tuple[str, str, int]] = {}
+    side: str | None = None
+    cur_kan_no: int | None = None
+    cur_kan_name = ""
+    for p in range(p_start, p_end + 1):
+        lines = pdftotext_page(pdf_path, p).splitlines()
+        i = 0
+        while i < len(lines):
+            raw = lines[i]
+            norm = parse_util.normalize_text(raw)
+            compact = re.sub(r"\s+", "", norm)
+            if compact == "歳入":
+                side = "revenue"
+                cur_kan_no = None
+                i += 1
+                continue
+            if compact == "歳出":
+                side = "expense"
+                cur_kan_no = None
+                i += 1
+                continue
+            if compact.startswith("第2表") or compact.startswith("第２表"):
+                return out
+            if side is not None:
+                m_kan = re.match(r"^\s*\((\d+)\)\s*(.+?)\s+([\d,]+)\s*$", norm)
+                if m_kan:
+                    cur_kan_no = int(m_kan.group(1))
+                    cur_kan_name = re.sub(r"\s+", "", m_kan.group(2))
+                    i += 1
+                    continue
+                m_kou = re.match(r"^\s*(\d+)\.\s*(.+?)\s+([\d,]+)\s*$", norm)
+                if m_kou and cur_kan_no is not None:
+                    kou_no = int(m_kou.group(1))
+                    kou_name = re.sub(r"\s+", "", m_kou.group(2))
+                    if i > 0:
+                        prev_norm = parse_util.normalize_text(lines[i - 1]).strip()
+                        if prev_norm and not re.search(r"[\d,]+$", prev_norm) and not prev_norm.startswith(("(", "第", "歳", "款", "千円", "1K-", "4K-", "5K-", "7K-", "8K-", "9K-", "10K-", "20K-", "25K-", "48K-", "49K-", "70K-", "83K-", "84K-")):
+                            kou_name = re.sub(r"\s+", "", prev_norm) + kou_name
+                    amt = parse_util.parse_amount_sen(m_kou.group(3))
+                    out[(side, cur_kan_no, kou_no)] = (cur_kan_name, kou_name, amt)
+            i += 1
+    return out
+
 
 def parse_yosanan_table1(pdf_path: str) -> dict[tuple[str, int, int], tuple[str, str, int]]:
     """予算書本体 第1表（歳入 p.8-12・歳出 p.13-15）から {(side, kan_no, kou_no): (kan_name, kou_name, yen)} を抽出。"""
@@ -155,8 +218,14 @@ def _parse_cell_amount(ws: list[tuple[float, float, float, float, str]]) -> int 
     return parse_util.parse_amount_sen(m.group(0))
 
 
-def parse_revenue_detail(pdf_path: str, p_start: int = 41, p_end: int = 139) -> list[dict]:
-    """歳入の部（p.41-139）を横罫線ベースで目・節まで抽出する。"""
+def parse_revenue_detail(
+    pdf_path: str,
+    p_start: int = 41,
+    p_end: int = 139,
+    account_id: str = "general",
+    source_id: str = "r8-setsumeisho1",
+) -> list[dict]:
+    """歳入の部を横罫線ベースで目・節まで抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end)
 
@@ -236,10 +305,10 @@ def parse_revenue_detail(pdf_path: str, p_start: int = 41, p_end: int = 139) -> 
                 if m_num:
                     moku_no = int(m_num.group(1))
                     moku_name = m_num.group(2).strip()
-                    row_id = f"general/revenue/{cur_kan[0]}-{cur_kou[0]}-{moku_no}"
+                    row_id = f"{account_id}/revenue/{cur_kan[0]}-{cur_kou[0]}-{moku_no}"
                     cur_row = {
                         "id": row_id,
-                        "account": "general",
+                        "account": account_id,
                         "side": "revenue",
                         "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                         "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
@@ -247,16 +316,16 @@ def parse_revenue_detail(pdf_path: str, p_start: int = 41, p_end: int = 139) -> 
                         "amount": {"v": cur_amt if cur_amt is not None else 0, "src": "text"},
                         "previous": {"v": prev_amt if prev_amt is not None else 0, "src": "text"},
                         "setsu": [],
-                        "pages": [{"source": "r8-setsumeisho1", "page": p}],
+                        "pages": [{"source": source_id, "page": p}],
                     }
                 else:
                     # 前年度のみの目（番号なし、本年度 －）
                     prev_only_seq[(cur_kan[0], cur_kou[0])] += 1
                     pseq = prev_only_seq[(cur_kan[0], cur_kou[0])]
-                    row_id = f"general/revenue/{cur_kan[0]}-{cur_kou[0]}-p{pseq}"
+                    row_id = f"{account_id}/revenue/{cur_kan[0]}-{cur_kou[0]}-p{pseq}"
                     cur_row = {
                         "id": row_id,
-                        "account": "general",
+                        "account": account_id,
                         "side": "revenue",
                         "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                         "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
@@ -265,14 +334,14 @@ def parse_revenue_detail(pdf_path: str, p_start: int = 41, p_end: int = 139) -> 
                         "amount": {"v": 0, "src": "text"},
                         "previous": {"v": prev_amt if prev_amt is not None else 0, "src": "text"},
                         "setsu": [],
-                        "pages": [{"source": "r8-setsumeisho1", "page": p}],
+                        "pages": [{"source": source_id, "page": p}],
                     }
                 # 比較検算
                 if diff_amt is not None and (cur_row["amount"]["v"] - cur_row["previous"]["v"]) != diff_amt:
                     raise ValueError(f"p.{p} {row_id}: 本年度 - 前年度 != 比較")
                 rows.append(cur_row)
             elif cur_row is not None and p not in [pg["page"] for pg in cur_row["pages"]]:
-                cur_row["pages"].append({"source": "r8-setsumeisho1", "page": p})
+                cur_row["pages"].append({"source": source_id, "page": p})
 
             # 節の抽出（歳入の節は 292..426）
             if cur_row is not None and setsu_ws:
@@ -321,10 +390,18 @@ def _append_revenue_setsu(setsu_list: list[dict], ws: list[tuple[float, float, f
         })
 
 
-def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) -> list[dict]:
-    """歳出の部（見開きペア p.140-495）を目・財源・節・細節・説明欄の事項まで抽出する。"""
+def parse_expense_detail(
+    pdf_path: str,
+    p_start: int = 140,
+    p_end: int = 495,
+    account_id: str = "general",
+    source_id: str = "r8-setsumeisho1",
+    is_special: bool = False,
+) -> list[dict]:
+    """歳出の部（見開きペア）を目・財源・節・細節・説明欄の事項まで抽出する（一般会計・特別会計共通）。"""
     words_map = tsv_words_by_page(pdf_path, p_start, p_end)
     hlines_map = get_hlines_by_page(pdf_path, p_start, p_end, step=2)
+    dx = 34.0 if is_special else 0.0
 
     rows: list[dict] = []
     cur_kan: tuple[int, str] | None = None
@@ -357,20 +434,20 @@ def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) ->
                 if any(k in txt for k in ("本年度の財源内訳", "特定財源", "国県支出金", "本年度前年度")) or txt in ("千円", "（３）歳出", "(3)歳出"):
                     is_header = True
                     continue
-                if txt.startswith("▲款") and lws[0][0] < 90:
+                if txt.startswith("▲款") and lws[0][0] < 90 + dx:
                     cur_kan = None
                     cur_kou = None
                     cur_row = None
-                    is_header_band = True
+                    is_header = True
                     continue
                 m_kan = KAN_HDR_RE.match(txt)
-                if m_kan and lws[0][0] < 90:
+                if m_kan and lws[0][0] < 90 + dx:
                     cur_kan = (int(m_kan.group(1)), m_kan.group(2).strip())
                     cur_row = None
                     is_header = True
                     continue
                 m_kou = KOU_HDR_RE.match(txt)
-                if m_kou and lws[0][0] < 100:
+                if m_kou and lws[0][0] < 100 + dx:
                     cur_kou = (int(m_kou.group(1)), m_kou.group(2).strip())
                     cur_row = None
                     is_header = True
@@ -378,8 +455,8 @@ def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) ->
             if is_header:
                 continue
 
-            left_ws = [w for w in l_band if w[0] < 96 and w[4] != "千円"]
-            left_txt = parse_util.normalize_text(join_multiline_cell(left_ws, num_x_max=40.0))
+            left_ws = [w for w in l_band if w[0] < 96 + dx and w[4] != "千円"]
+            left_txt = parse_util.normalize_text(join_multiline_cell(left_ws, num_x_max=40.0 + dx))
             is_total_row = left_txt == "計"
             if is_total_row:
                 # 「計」の行の右ページ（PR）にも直前の目の節・説明が続いているため、PR を蓄積してから cur_row を閉じる
@@ -394,54 +471,55 @@ def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) ->
                 continue
             if left_txt:
                 assert cur_kan is not None and cur_kou is not None, f"p.{p_left}: 款・項が未設定"
-                cur_amt = _parse_cell_amount([w for w in l_band if 96 <= w[0] < 163])
-                prev_amt = _parse_cell_amount([w for w in l_band if 163 <= w[0] < 226])
-                diff_amt = _parse_cell_amount([w for w in l_band if 226 <= w[0] < 292])
-                nat_amt = _parse_cell_amount([w for w in l_band if 292 <= w[0] < 364])
-                bond_amt = _parse_cell_amount([w for w in l_band if 364 <= w[0] < 430])
-                other_amt = _parse_cell_amount([w for w in l_band if 430 <= w[0] < 499])
-                gen_amt = _parse_cell_amount([w for w in l_band if 499 <= w[0]])
+                cur_amt = _parse_cell_amount([w for w in l_band if 96 + dx <= w[0] < 163 + dx])
+                prev_amt = _parse_cell_amount([w for w in l_band if 163 + dx <= w[0] < 226 + dx])
+                diff_amt = _parse_cell_amount([w for w in l_band if 226 + dx <= w[0] < 292 + dx])
 
                 m_num = NUM_PREFIX_RE.match(left_txt)
                 if m_num:
                     moku_no = int(m_num.group(1))
                     moku_name = m_num.group(2).strip()
-                    row_id = f"general/expense/{cur_kan[0]}-{cur_kou[0]}-{moku_no}"
+                    row_id = f"{account_id}/expense/{cur_kan[0]}-{cur_kou[0]}-{moku_no}"
                     cv = cur_amt if cur_amt is not None else 0
                     pv = prev_amt if prev_amt is not None else 0
-                    nv = nat_amt if nat_amt is not None else 0
-                    bv = bond_amt if bond_amt is not None else 0
-                    ov = other_amt if other_amt is not None else 0
-                    gv = gen_amt if gen_amt is not None else 0
                     if diff_amt is not None and cv - pv != diff_amt:
                         raise ValueError(f"p.{p_left} {row_id}: 本年度({cv}) - 前年度({pv}) != 比較({diff_amt})")
-                    if nv + bv + ov + gv != cv:
-                        raise ValueError(f"p.{p_left} {row_id}: 財源合計({nv+bv+ov+gv}) != 本年度({cv})")
                     cur_row = {
                         "id": row_id,
-                        "account": "general",
+                        "account": account_id,
                         "side": "expense",
                         "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                         "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
                         "moku": {"no": moku_no, "name": moku_name, "name_src": "text"},
                         "amount": {"v": cv, "src": "text"},
                         "previous": {"v": pv, "src": "text"},
-                        "funding": {
+                        "pages": [{"source": source_id, "page": p_left}],
+                    }
+                    if not is_special:
+                        nat_amt = _parse_cell_amount([w for w in l_band if 292 <= w[0] < 364])
+                        bond_amt = _parse_cell_amount([w for w in l_band if 364 <= w[0] < 430])
+                        other_amt = _parse_cell_amount([w for w in l_band if 430 <= w[0] < 499])
+                        gen_amt = _parse_cell_amount([w for w in l_band if 499 <= w[0]])
+                        nv = nat_amt if nat_amt is not None else 0
+                        bv = bond_amt if bond_amt is not None else 0
+                        ov = other_amt if other_amt is not None else 0
+                        gv = gen_amt if gen_amt is not None else 0
+                        if nv + bv + ov + gv != cv:
+                            raise ValueError(f"p.{p_left} {row_id}: 財源合計({nv+bv+ov+gv}) != 本年度({cv})")
+                        cur_row["funding"] = {
                             "national": {"v": nv, "src": "text"},
                             "bond": {"v": bv, "src": "text"},
                             "other": {"v": ov, "src": "text"},
                             "general": {"v": gv, "src": "text"},
-                        },
-                        "pages": [{"source": "r8-setsumeisho1", "page": p_left}],
-                    }
+                        }
                 else:
                     prev_only_seq[(cur_kan[0], cur_kou[0])] += 1
                     pseq = prev_only_seq[(cur_kan[0], cur_kou[0])]
-                    row_id = f"general/expense/{cur_kan[0]}-{cur_kou[0]}-p{pseq}"
+                    row_id = f"{account_id}/expense/{cur_kan[0]}-{cur_kou[0]}-p{pseq}"
                     pv = prev_amt if prev_amt is not None else 0
                     cur_row = {
                         "id": row_id,
-                        "account": "general",
+                        "account": account_id,
                         "side": "expense",
                         "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
                         "kou": {"no": cur_kou[0], "name": cur_kou[1], "name_src": "text"},
@@ -449,14 +527,15 @@ def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) ->
                         "previous_only": True,
                         "amount": {"v": 0, "src": "text"},
                         "previous": {"v": pv, "src": "text"},
-                        "funding": {
+                        "pages": [{"source": source_id, "page": p_left}],
+                    }
+                    if not is_special:
+                        cur_row["funding"] = {
                             "national": {"v": 0, "src": "text"},
                             "bond": {"v": 0, "src": "text"},
                             "other": {"v": 0, "src": "text"},
                             "general": {"v": 0, "src": "text"},
-                        },
-                        "pages": [{"source": "r8-setsumeisho1", "page": p_left}],
-                    }
+                        }
                 rows.append(cur_row)
 
             # 右ページのバンドを現在の目に蓄積
@@ -476,14 +555,14 @@ def parse_expense_detail(pdf_path: str, p_start: int = 140, p_end: int = 495) ->
         bands = pr_bands_by_row.get(r["id"], [])
         if not bands:
             continue
-        setsu, s_err = _parse_expense_setsu(bands, r["amount"]["v"])
+        setsu, s_err = _parse_expense_setsu(bands, r["amount"]["v"], pr_dx=7.0 if is_special else 0.0)
         if s_err:
             setsu_mismatches.append((r["id"], s_err))
         elif setsu:
             r["setsu"] = setsu
             setsu_ok += 1
 
-        items, notes, i_err = _parse_expense_items(bands, r["amount"]["v"])
+        items, notes, i_err = _parse_expense_items(bands, r["amount"]["v"], pr_dx=7.0 if is_special else 0.0)
         if notes:
             r["notes"] = notes
         if i_err:
@@ -510,21 +589,22 @@ def _is_pr_header_word(w: tuple[float, float, float, float, str]) -> bool:
 def _parse_expense_setsu(
     bands: list[tuple[int, list[tuple[float, float, float, float, str]]]],
     moku_amount: int,
+    pr_dx: float = 0.0,
 ) -> tuple[list[dict], str | None]:
-    """右ページの節（x < 160）と細節（160 <= x < 298）を抽出・検算する。"""
+    """右ページの節と細節を抽出・検算する（pr_dx: 特別会計PRの横ずれ +7pt）。"""
     # 節の行と細節の行を (page_idx, y, ...) 順で集める
     setsu_entries: list[dict] = []
     sub_entries: list[tuple[int, float, int | None, str, int]] = []
 
     for bi, (_, ws) in enumerate(bands):
-        # 節側 (x < 160)
-        s_ws = [w for w in ws if w[0] < 160]
+        # 節側 (x < 160 + pr_dx)
+        s_ws = [w for w in ws if w[0] < 160 + pr_dx]
         s_lines = group_lines(s_ws)
         # 金額のある行の y をアンカーにし、前後の折り返し名を取り込む
-        amt_indices = [idx for idx, (_, lws) in enumerate(s_lines) if _parse_cell_amount([w for w in lws if w[0] >= 100]) is not None]
+        amt_indices = [idx for idx, (_, lws) in enumerate(s_lines) if _parse_cell_amount([w for w in lws if w[0] >= 100 + pr_dx]) is not None]
         for ai, idx in enumerate(amt_indices):
             y_cur, lws = s_lines[idx]
-            amt = _parse_cell_amount([w for w in lws if w[0] >= 100])
+            amt = _parse_cell_amount([w for w in lws if w[0] >= 100 + pr_dx])
             # 名前の行範囲: 前のアンカーと次のアンカーの間で、最も近いアンカーに属する
             prev_idx = amt_indices[ai - 1] if ai > 0 else -1
             next_idx = amt_indices[ai + 1] if ai + 1 < len(amt_indices) else len(s_lines)
@@ -534,16 +614,16 @@ def _parse_expense_setsu(
             if idx - 1 > prev_idx:
                 py, plws = s_lines[idx - 1]
                 if y_cur - py < 16.0:
-                    num_parts.append(parse_util.normalize_text(join_words([w for w in plws if w[0] < 43])))
-                    name_parts.append(parse_util.normalize_text(join_words([w for w in plws if 43 <= w[0] < 100])))
-            num_parts.append(parse_util.normalize_text(join_words([w for w in lws if w[0] < 43])))
-            name_parts.append(parse_util.normalize_text(join_words([w for w in lws if 43 <= w[0] < 100])))
+                    num_parts.append(parse_util.normalize_text(join_words([w for w in plws if w[0] < 43 + pr_dx])))
+                    name_parts.append(parse_util.normalize_text(join_words([w for w in plws if 43 + pr_dx <= w[0] < 100 + pr_dx])))
+            num_parts.append(parse_util.normalize_text(join_words([w for w in lws if w[0] < 43 + pr_dx])))
+            name_parts.append(parse_util.normalize_text(join_words([w for w in lws if 43 + pr_dx <= w[0] < 100 + pr_dx])))
             # 下の折り返し（直後の行が金額なし＆このアンカーに近い場合）
             if idx + 1 < next_idx:
                 ny, nlws = s_lines[idx + 1]
                 if ny - y_cur < 16.0:
-                    num_parts.append(parse_util.normalize_text(join_words([w for w in nlws if w[0] < 43])))
-                    name_parts.append(parse_util.normalize_text(join_words([w for w in nlws if 43 <= w[0] < 100])))
+                    num_parts.append(parse_util.normalize_text(join_words([w for w in nlws if w[0] < 43 + pr_dx])))
+                    name_parts.append(parse_util.normalize_text(join_words([w for w in nlws if 43 + pr_dx <= w[0] < 100 + pr_dx])))
             num_txt = "".join(num_parts).strip()
             name = "".join(name_parts).strip()
             m = NUM_PREFIX_RE.match(num_txt)
@@ -563,25 +643,25 @@ def _parse_expense_setsu(
                 "sub": [],
             })
 
-        # 細節側 (160 <= x < 298)
-        sb_ws = [w for w in ws if 160 <= w[0] < 298]
+        # 細節側 (160 + pr_dx <= x < 298 + pr_dx)
+        sb_ws = [w for w in ws if 160 + pr_dx <= w[0] < 298 + pr_dx]
         sb_lines = group_lines(sb_ws)
-        sb_amt_indices = [idx for idx, (_, lws) in enumerate(sb_lines) if _parse_cell_amount([w for w in lws if w[0] >= 235]) is not None]
+        sb_amt_indices = [idx for idx, (_, lws) in enumerate(sb_lines) if _parse_cell_amount([w for w in lws if w[0] >= 235 + pr_dx]) is not None]
         for ai, idx in enumerate(sb_amt_indices):
             y_cur, lws = sb_lines[idx]
-            amt = _parse_cell_amount([w for w in lws if w[0] >= 235])
+            amt = _parse_cell_amount([w for w in lws if w[0] >= 235 + pr_dx])
             prev_idx = sb_amt_indices[ai - 1] if ai > 0 else -1
             next_idx = sb_amt_indices[ai + 1] if ai + 1 < len(sb_amt_indices) else len(sb_lines)
             name_parts = []
             num_parts = []
             if idx - 1 > prev_idx and y_cur - sb_lines[idx - 1][0] < 16.0:
-                num_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx - 1][1] if w[0] < 178])))
-                name_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx - 1][1] if 178 <= w[0] < 235])))
-            num_parts.append(parse_util.normalize_text(join_words([w for w in lws if w[0] < 178])))
-            name_parts.append(parse_util.normalize_text(join_words([w for w in lws if 178 <= w[0] < 235])))
+                num_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx - 1][1] if w[0] < 178 + pr_dx])))
+                name_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx - 1][1] if 178 + pr_dx <= w[0] < 235 + pr_dx])))
+            num_parts.append(parse_util.normalize_text(join_words([w for w in lws if w[0] < 178 + pr_dx])))
+            name_parts.append(parse_util.normalize_text(join_words([w for w in lws if 178 + pr_dx <= w[0] < 235 + pr_dx])))
             if idx + 1 < next_idx and sb_lines[idx + 1][0] - y_cur < 16.0:
-                num_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx + 1][1] if w[0] < 178])))
-                name_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx + 1][1] if 178 <= w[0] < 235])))
+                num_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx + 1][1] if w[0] < 178 + pr_dx])))
+                name_parts.append(parse_util.normalize_text(join_words([w for w in sb_lines[idx + 1][1] if 178 + pr_dx <= w[0] < 235 + pr_dx])))
             num_txt = "".join(num_parts).strip()
             name = "".join(name_parts).strip()
             m = NUM_PREFIX_RE.match(num_txt)
@@ -629,12 +709,16 @@ BUREAU_LINE_RE = re.compile(r"^(.+?所管)(?:\s+([\d,]+)\s*千円)?\s*$")
 def _parse_expense_items(
     bands: list[tuple[int, list[tuple[float, float, float, float, str]]]],
     moku_amount: int,
+    pr_dx: float = 0.0,
 ) -> tuple[list[dict], list[str], str | None]:
-    """説明欄（x >= 300）から所管局（notes）と親事項（1. 2. ... / 複数局の単独事業 / 単一事業）を抽出・検算する。"""
+    """説明欄から所管局（notes）と親事項（1. 2. ... / 複数局の単独事業 / 単一事業）を抽出・検算する。"""
     items: list[dict] = []
     notes: list[str] = []
     in_related_rev = False
     cur_bureau: dict | None = None
+    first_unnumbered: str | None = None
+    exp_x_min = 300 + pr_dx
+    top_x_max = 312 + pr_dx
 
     def flush_bureau() -> None:
         nonlocal cur_bureau
@@ -644,12 +728,12 @@ def _parse_expense_items(
         cur_bureau = None
 
     for _, ws in bands:
-        exp_ws = [w for w in ws if w[0] >= 300]
+        exp_ws = [w for w in ws if w[0] >= exp_x_min]
         for _, lws in group_lines(exp_ws):
             x0 = lws[0][0]
             txt = parse_util.normalize_text(" ".join(w[4] for w in lws))
             compact = re.sub(r"\s+", "", txt)
-            m_bur = BUREAU_LINE_RE.match(txt) if x0 < 312 else None
+            m_bur = BUREAU_LINE_RE.match(txt) if x0 < top_x_max else None
             if m_bur:
                 flush_bureau()
                 bname = re.sub(r"\s+", "", m_bur.group(1))
@@ -662,8 +746,8 @@ def _parse_expense_items(
             if compact == "関連歳入":
                 in_related_rev = True
                 continue
-            # 親事項: 左端 x0 < 312 で「1. 〇〇 1,234千円」
-            if x0 < 312:
+            # 親事項: 左端 x0 < top_x_max で「1. 〇〇 1,234千円」
+            if x0 < top_x_max:
                 m_top = re.match(r"^(\d+)\.\s*(.+)$", txt)
                 if m_top:
                     in_related_rev = False
@@ -680,10 +764,12 @@ def _parse_expense_items(
                         name = re.sub(r"\s+", "", body)
                         items.append({"name": name, "name_src": "text", "amount": {"v": None, "src": "text"}})
                     continue
-                # 番号なし単独事業のタイトル行（所管局の直後、関連歳入の前）
-                if not in_related_rev and cur_bureau is not None and not cur_bureau["has_numbered"] and cur_bureau["first_line"] is None:
-                    if not re.match(r"^\(\d+\)", compact):
+                # 番号なし単独事業のタイトル行（所管局の直後、または特別会計の先頭行、関連歳入の前）
+                if not in_related_rev and not re.match(r"^\(\d+\)", compact):
+                    if cur_bureau is not None and not cur_bureau["has_numbered"] and cur_bureau["first_line"] is None:
                         cur_bureau["first_line"] = compact
+                    elif cur_bureau is None and not items and first_unnumbered is None:
+                        first_unnumbered = compact
             # 金額が次行に折り返した親事項の補完
             if not in_related_rev and items and items[-1]["amount"]["v"] is None:
                 m_amt = re.search(r"([\d,]+)\s*千円\s*$", txt)
@@ -691,21 +777,23 @@ def _parse_expense_items(
                     extra = re.sub(r"\s+", "", txt[:m_amt.start()])
                     items[-1]["name"] += extra
                     items[-1]["amount"]["v"] = parse_util.parse_amount_sen(m_amt.group(1))
-                elif x0 < 328:
+                elif x0 < 328 + pr_dx:
                     items[-1]["name"] += compact
 
     last_bureau = cur_bureau
     flush_bureau()
 
-    # 番号なし単独事業（1局・金額印字なし）
-    if not items and last_bureau is not None and last_bureau["first_line"]:
-        items.append({
-            "name": last_bureau["first_line"],
-            "name_src": "text",
-            "amount": {"v": moku_amount, "src": "text"},
-            "no_amount_printed": True,
-        })
-        return items, notes, None
+    # 番号なし単独事業（1局・金額印字なし、または特別会計の単一事業）
+    if not items:
+        single_title = (last_bureau["first_line"] if last_bureau is not None else None) or first_unnumbered
+        if single_title:
+            items.append({
+                "name": single_title,
+                "name_src": "text",
+                "amount": {"v": moku_amount, "src": "text"},
+                "no_amount_printed": True,
+            })
+            return items, notes, None
 
     if not items:
         return [], notes, None
@@ -725,15 +813,36 @@ def _parse_expense_items(
     return items, notes, None
 
 
+def _tag_inter_account_transfers(rows: list[dict], accounts: list[dict]) -> int:
+    """一般会計・特別会計（14会計）間の繰入金（歳入）と繰出金（歳出）に transfer を付与する。"""
+    name_to_id = {a["name"]: a["id"] for a in accounts}
+    count = 0
+    for r in rows:
+        moku_name = r["moku"]["name"]
+        if r["side"] == "revenue" and moku_name.endswith("繰入金"):
+            src_name = moku_name[: -len("繰入金")]
+            src_id = name_to_id.get(src_name)
+            if src_id and src_id != r["account"]:
+                r["transfer"] = {"from_account": src_id}
+                count += 1
+        elif r["side"] == "expense" and moku_name.endswith("繰出金"):
+            dst_name = moku_name[: -len("繰出金")]
+            dst_id = name_to_id.get(dst_name)
+            if dst_id and dst_id != r["account"]:
+                r["transfer"] = {"to_account": dst_id}
+    return count
+
+
 def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
     setsumei_pdf = os.path.join(pdf_dir, "reiwa8nentousho_setsumeisho1.pdf")
+    setsumei2_pdf = os.path.join(pdf_dir, "reiwa8nentousho_setsumeisho2.pdf")
     yosanan_pdf = os.path.join(pdf_dir, "reiwa8nentousho_yosanan.pdf")
 
     t1 = parse_yosanan_table1(yosanan_pdf)
     rev_rows = parse_revenue_detail(setsumei_pdf)
     exp_rows = parse_expense_detail(setsumei_pdf)
 
-    # 1. 歳入・歳出の項レベル検算（予算書本体 第1表と全項突合せ）
+    # 1. 一般会計 歳入・歳出の項レベル検算（予算書本体 第1表と全項突合せ）
     rev_by_kou: dict[tuple[int, int], int] = defaultdict(int)
     for r in rev_rows:
         rev_by_kou[(r["kan"]["no"], r["kou"]["no"])] += r["amount"]["v"]
@@ -758,7 +867,7 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
         if got != want:
             raise ValueError(f"歳出項不一致 {k}-{ko} {kn}/{kon}: 説明書={got:,} != 予算書本体={want:,}")
 
-    # 2. 総括表（p.39-40）との款・合計の突合せ（前年度のみ款も明細行に previous_only として含まれる）
+    # 2. 一般会計 総括表（p.39-40）との款・合計の突合せ
     rev_kan_rows, prev_only_kan, rev_totals = parse_setsumeisho_revenue(pdftotext_page(setsumei_pdf, 39))
     exp_kan_rows, exp_totals = parse_setsumeisho_expense(pdftotext_page(setsumei_pdf, 40))
 
@@ -779,15 +888,43 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
     if (exp_cur_sum, exp_prev_sum, exp_cur_sum - exp_prev_sum, exp_nat_sum, exp_bond_sum, exp_other_sum, exp_gen_sum) != exp_totals:
         raise ValueError("歳出明細合計（財源含む）と総括表不一致")
 
-    # 3. 一般財源の内訳と歳入→財源の帯を生成・検算
-    rows = rev_rows + exp_rows
-    gf, fails = general_fund.build_for(HERE, 2026, "initial", rows)
+    # 3. 一般財源の内訳と歳入→財源の帯を生成・検算（一般会計）
+    gen_rows = rev_rows + exp_rows
+    gf, fails = general_fund.build_for(HERE, 2026, "initial", gen_rows)
     if fails or gf is None:
         raise ValueError("general_fund 検算失敗:\n" + "\n".join(fails))
 
+    # 4. 特別会計13会計（setsumeisho2.pdf）の抽出と予算書本体 第1表との全項突合せ検算
+    accounts: list[dict] = [{"id": "general", "kind": "general", "name": "一般会計"}]
+    special_rows: list[dict] = []
+    special_kous_total = 0
+    special_sum_total = 0
+    for sp in SPECIAL_ACCOUNTS:
+        accounts.append({"id": sp["id"], "kind": "special", "name": sp["name"]})
+        sp_t1 = parse_yosanan_special_table1(yosanan_pdf, sp["yosanan"][0], sp["yosanan"][1])
+        sp_rev = parse_revenue_detail(setsumei2_pdf, sp["rev"][0], sp["rev"][1], account_id=sp["id"], source_id="r8-setsumeisho2")
+        sp_exp = parse_expense_detail(setsumei2_pdf, sp["exp"][0], sp["exp"][1], account_id=sp["id"], source_id="r8-setsumeisho2", is_special=True)
+        sr_sum = sum(r["amount"]["v"] for r in sp_rev)
+        se_sum = sum(r["amount"]["v"] for r in sp_exp)
+        if sr_sum != se_sum:
+            raise ValueError(f"{sp['id']}: 歳入合計({sr_sum:,}) != 歳出合計({se_sum:,})")
+        sp_by_kou: dict[tuple[str, int, int], int] = defaultdict(int)
+        for r in sp_rev + sp_exp:
+            sp_by_kou[(r["side"], r["kan"]["no"], r["kou"]["no"])] += r["amount"]["v"]
+        for (side, k, ko), (kn, kon, want) in sp_t1.items():
+            got = sp_by_kou.get((side, k, ko), -1)
+            if got != want:
+                raise ValueError(f"{sp['id']} {side} {k}-{ko} {kn}/{kon}: 説明書={got:,} != 予算書本体={want:,}")
+        special_kous_total += len(sp_t1)
+        special_sum_total += sr_sum
+        special_rows.extend(sp_rev + sp_exp)
+
+    rows = gen_rows + special_rows
+    transfer_rev_count = _tag_inter_account_transfers(rows, accounts)
+
     active_exp = [r for r in exp_rows if not r.get("previous_only")]
     setsu_rows = [r for r in rows if r.get("setsu")]
-    item_rows = [r for r in exp_rows if r.get("items")]
+    item_rows = [r for r in rows if r["side"] == "expense" and r.get("items")]
 
     budget_file = {
         "schema_version": 1,
@@ -796,7 +933,7 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
         "year_label": "令和8年度",
         "basis": "initial",
         "unit_source": "千円",
-        "accounts": [{"id": "general", "kind": "general", "name": "一般会計"}],
+        "accounts": accounts,
         "rows": rows,
         **({"previous_only_kan": extra_prev_only_kan} if extra_prev_only_kan else {}),
         "general_fund": gf,
@@ -810,16 +947,18 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
                 "items": len(item_rows),
             },
             "external": {
-                "説明書_予算書本体_歳入": f"全{rev_kous}項・{len(rev_rows)}目・合計 {rev_cur_sum:,} 円 一致",
-                "説明書_予算書本体_歳出": f"全{exp_kous}項・{len(exp_rows)}目（うち現行{len(active_exp)}目）・合計 {exp_cur_sum:,} 円 一致",
-                "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
+                "説明書_予算書本体_一般会計歳入": f"全{rev_kous}項・{len(rev_rows)}目・合計 {rev_cur_sum:,} 円 一致",
+                "説明書_予算書本体_一般会計歳出": f"全{exp_kous}項・{len(exp_rows)}目（うち現行{len(active_exp)}目）・合計 {exp_cur_sum:,} 円 一致",
+                "説明書_予算書本体_特別会計": f"全{len(SPECIAL_ACCOUNTS)}会計・{special_kous_total}項・{len(special_rows)}目・合計 {special_sum_total:,} 円 一致",
+                "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
             },
         },
     }
 
     print(
-        f"OK: {len(rev_rows)} rev + {len(exp_rows)} exp rows ({len(setsu_rows)} setsu, {len(item_rows)} items), "
-        f"kous={rev_kous}+{exp_kous}, total={rev_cur_sum:,} yen, flows={len(gf['flows'])}"
+        f"OK: {len(accounts)} accounts, {len(rows)} rows (general={len(gen_rows)}, special={len(special_rows)}), "
+        f"setsu={len(setsu_rows)}, items={len(item_rows)}, transfers={transfer_rev_count}, "
+        f"gross={rev_cur_sum + special_sum_total:,} yen"
     )
     if dry_run:
         return
@@ -828,6 +967,33 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
     with open(os.path.join(out_dir, "2026-initial.json"), "w", encoding="utf-8") as f:
         json.dump(budget_file, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+    # sources.json と index.json に r8-setsumeisho2 を反映
+    sources_path = os.path.join(HERE, "sources.json")
+    with open(sources_path, encoding="utf-8") as f:
+        sources = json.load(f)
+    src2 = {
+        "id": "r8-setsumeisho2",
+        "title": "令和8年度 一般会計及び特別会計予算案説明書（その二）",
+        "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/8Ntoushoyosanan_2.html",
+        "sha256": "0db44fbfa595ff7d94dd7aa470263f6239fe94e6018c1e8bbb2fff9097b823ef",
+        "retrieved": "2026-12-04",
+        "use": ["initial"],
+    }
+    if not any(s["id"] == "r8-setsumeisho2" for s in sources):
+        idx = next((i + 1 for i, s in enumerate(sources) if s["id"] == "r8-setsumeisho1"), len(sources))
+        sources.insert(idx, src2)
+        with open(sources_path, "w", encoding="utf-8") as f:
+            json.dump(sources, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    index_path = os.path.join(out_dir, "index.json")
+    if os.path.exists(index_path):
+        with open(index_path, encoding="utf-8") as f:
+            index = json.load(f)
+        index["sources"] = sources
+        with open(index_path, "w", encoding="utf-8") as f:
+            json.dump(index, f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
 
 def main() -> None:

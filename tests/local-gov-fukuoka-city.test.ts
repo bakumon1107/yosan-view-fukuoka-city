@@ -146,3 +146,21 @@ test('福岡市の R8 6月補正データが検証を通り、補正後3列の�
   const rShisai = composed.rows.find(r => r.id === 'special:shisai-kanri/expense/1-1-1');
   assert.equal(rShisai?.amount.v, 53_251_333_000);
 });
+
+test('福岡市の R7 決算データ（14会計・1円単位）が検証を通り、一般会計・全会計の図と歳入決算が読める', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  const file = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '2025-settlement.json'), 'utf-8')) as LocalBudgetFile;
+
+  const v = validateBudgetFile(file);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.inferredCount, 0);
+  assert.deepEqual(validateAgainstIndex(file, index, '2025-settlement.json'), []);
+  assert.equal(file.accounts.length, 14);
+  assert.equal(file.rows.length, 29);
+  assert.equal(file.revenue_by_kan?.length, 39);
+
+  const gGen = simpleDisplay(file, 'general', 0, '国県支出金');
+  assert.equal(gGen.graph.totals.gross, 1_134_940_721_760);
+  const gAll = simpleDisplay(file, 'all', 0, '国県支出金');
+  assert.equal(gAll.graph.totals.gross, 1_788_782_842_669);
+});

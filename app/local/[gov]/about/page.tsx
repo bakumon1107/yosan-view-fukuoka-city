@@ -192,7 +192,22 @@ function LocalGovAboutContent() {
 
         {dataset.status === 'partial' && <PartialNotice govId={gov} year={file.year} basis={file.basis} linkToAbout={false} />}
 
-        {isSettlement ? (
+        {isSettlement && isKanOnly ? (
+          <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
+            <h2 className="font-bold">数字の作り方</h2>
+            <p>
+              {index.gov.name}が公開している「一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書」（文字の入った PDF）の巻末一覧表から、
+              一般会計の款ごとおよび特別会計ごとの予算現額・支出済額・翌年度繰越額・不用額、ならびに歳入の予算現額・調定額・収入済額・不納欠損額・収入未済額を取り出しています。
+              金額は資料に印字された{file.unit_source}単位の数字そのままで、推計や按分はしていません。図の帯は支出済額（実際に使った額）です。
+            </p>
+            <p>取り出した数字は、次の検算で確かめています（1円でも違えば止める）。</p>
+            <ul className="list-disc space-y-0.5 pl-5">
+              <li>歳出（一般会計の各款・各特別会計）: 予算現額 = 支出済額 + 翌年度繰越額 + 不用額、各会計の縦計 = 合計行</li>
+              <li>歳入（一般会計の各款・各特別会計）: 調定額 = 収入済額 + 不納欠損額 + 収入未済額、各会計の縦計 = 合計行</li>
+              <li>一般会計・特別会計それぞれの歳入と歳出の予算現額合計が一致することを確かめる</li>
+            </ul>
+          </section>
+        ) : isSettlement ? (
           <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">
             <h2 className="font-bold">数字の作り方</h2>
             {/* 決算の資料の説明は福岡県の資料に合わせたもの。2件目の自治体を載せるときに、資料の説明を index.json に移す */}

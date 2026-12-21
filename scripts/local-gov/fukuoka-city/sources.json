@@ -148,5 +148,15 @@
     "use": [
       "supplementary"
     ]
+  },
+  {
+    "id": "r7-kessan-shinsa",
+    "title": "令和7年度 福岡市一般会計・特別会計歳入歳出決算及び基金運用状況審査意見書",
+    "url": "https://www.city.fukuoka.lg.jp/kansajimu/kansa1/shisei/kansa/documents/R7kessann_i.pdf",
+    "sha256": "c5410dd45c48b79c08124835b92153635ae115877d846090649b333d4bcb3139",
+    "retrieved": "2026-12-21",
+    "use": [
+      "settlement"
+    ]
   }
 ]

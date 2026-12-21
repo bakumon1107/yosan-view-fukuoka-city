@@ -1,0 +1,2623 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "year": 2025,
+  "year_label": "令和7年度",
+  "basis": "settlement",
+  "granularity": "kan",
+  "unit_source": "円",
+  "accounts": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "一般会計"
+    },
+    {
+      "id": "special:kouki-koureisha-iryo",
+      "kind": "special",
+      "name": "後期高齢者医療特別会計"
+    },
+    {
+      "id": "special:kokumin-kenko-hoken",
+      "kind": "special",
+      "name": "国民健康保険事業特別会計"
+    },
+    {
+      "id": "special:kaigo-hoken",
+      "kind": "special",
+      "name": "介護保険事業特別会計"
+    },
+    {
+      "id": "special:boshi-fushi-kafu-fukushi-shikin",
+      "kind": "special",
+      "name": "母子父子寡婦福祉資金貸付事業特別会計"
+    },
+    {
+      "id": "special:kigyo-seicho-shien",
+      "kind": "special",
+      "name": "企業等成長支援事業特別会計"
+    },
+    {
+      "id": "special:chuo-oroshiuri-shijo",
+      "kind": "special",
+      "name": "中央卸売市場特別会計"
+    },
+    {
+      "id": "special:kowan-seibi",
+      "kind": "special",
+      "name": "港湾整備事業特別会計"
+    },
+    {
+      "id": "special:shiei-tosen",
+      "kind": "special",
+      "name": "市営渡船事業特別会計"
+    },
+    {
+      "id": "special:kashii-kukaku-seiri",
+      "kind": "special",
+      "name": "香椎駅周辺土地区画整理事業特別会計"
+    },
+    {
+      "id": "special:kaizuka-kukaku-seiri",
+      "kind": "special",
+      "name": "貝塚駅周辺土地区画整理事業特別会計"
+    },
+    {
+      "id": "special:zaisanku",
+      "kind": "special",
+      "name": "財産区特別会計"
+    },
+    {
+      "id": "special:byoin-kiko-shisai-kanri",
+      "kind": "special",
+      "name": "市立病院機構病院事業債管理特別会計"
+    },
+    {
+      "id": "special:shisai-kanri",
+      "kind": "special",
+      "name": "市債管理特別会計"
+    }
+  ],
+  "rows": [
+    {
+      "id": "general/expense/1",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "議会費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1906167000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 1813034028,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 93132972,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/2",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 2,
+        "name": "総務費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 88335555000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 80174985966,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 3788217800,
+        "src": "text"
+      },
+      "unused": {
+        "v": 4372351234,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/3",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 3,
+        "name": "こども育成費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 182486269000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 178135649151,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 1130890000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 3219729849,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/4",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 4,
+        "name": "保健福祉費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 274957842000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 263548839757,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 5304159000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 6104843243,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/5",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 5,
+        "name": "環境費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 33704090000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 31237613401,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 1330704000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 1135772599,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/6",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 6,
+        "name": "農林水産業費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 9662237000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 6597379644,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 804307000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 2260550356,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/7",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 7,
+        "name": "経済観光文化費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 206353812000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 196663205208,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 4654519000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 5036087792,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/8",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 8,
+        "name": "土木費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 61052008000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 47615621677,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 11493397000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 1942989323,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/9",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 9,
+        "name": "都市計画費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 63702276000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 53501359521,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 8861441000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 1339475479,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/10",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 10,
+        "name": "港湾空港費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 9666868000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 8606624012,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 544335000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 515908988,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/11",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 11,
+        "name": "消防費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 19747653000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 17501553352,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 1572802000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 673297648,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/12",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 12,
+        "name": "教育費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 178924270000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 158262673628,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 14761049000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 5900547372,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/13",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 13,
+        "name": "災害復旧費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 373005000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 26380070,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 344631000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 1993930,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/14",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 14,
+        "name": "公債費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 91230886000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 91217899226,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 12986774,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/15",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 15,
+        "name": "諸支出金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 38295000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 37903119,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 391881,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "general/expense/16",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 16,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 277026000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 0,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 277026000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kouki-koureisha-iryo/expense/1",
+      "account": "special:kouki-koureisha-iryo",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "後期高齢者医療特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 27285298000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 26599956712,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 685341288,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kokumin-kenko-hoken/expense/1",
+      "account": "special:kokumin-kenko-hoken",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "国民健康保険事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 146834026000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 144453077674,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 2380948326,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kaigo-hoken/expense/1",
+      "account": "special:kaigo-hoken",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "介護保険事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 130100883000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 128644656496,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 1456226504,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:boshi-fushi-kafu-fukushi-shikin/expense/1",
+      "account": "special:boshi-fushi-kafu-fukushi-shikin",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "母子父子寡婦福祉資金貸付事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 906038000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 692112099,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 213925901,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kigyo-seicho-shien/expense/1",
+      "account": "special:kigyo-seicho-shien",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "企業等成長支援事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 807000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 435087,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 371913,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:chuo-oroshiuri-shijo/expense/1",
+      "account": "special:chuo-oroshiuri-shijo",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "中央卸売市場特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 7050540000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 6318435106,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 206561000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 525543894,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kowan-seibi/expense/1",
+      "account": "special:kowan-seibi",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "港湾整備事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 17333126000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 15411557897,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 1233438000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 688130103,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:shiei-tosen/expense/1",
+      "account": "special:shiei-tosen",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "市営渡船事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1676984000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 1627965901,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 49018099,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kashii-kukaku-seiri/expense/1",
+      "account": "special:kashii-kukaku-seiri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "香椎駅周辺土地区画整理事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 785491000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 770078044,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 15412956,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:kaizuka-kukaku-seiri/expense/1",
+      "account": "special:kaizuka-kukaku-seiri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "貝塚駅周辺土地区画整理事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 3196604000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 1712605176,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 812847000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 671151824,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:zaisanku/expense/1",
+      "account": "special:zaisanku",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "財産区特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 255121000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 249100569,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 6020431,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:byoin-kiko-shisai-kanri/expense/1",
+      "account": "special:byoin-kiko-shisai-kanri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "市立病院機構病院事業債管理特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 663578000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 663575820,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 0,
+        "src": "text"
+      },
+      "unused": {
+        "v": 2180,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "special:shisai-kanri/expense/1",
+      "account": "special:shisai-kanri",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "市債管理特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 381355924000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 326698564328,
+        "src": "text"
+      },
+      "carried_over": {
+        "v": 38587000000,
+        "src": "text"
+      },
+      "unused": {
+        "v": 16070359672,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 100
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 101
+        }
+      ]
+    }
+  ],
+  "revenue_by_kan": [
+    {
+      "account": "general",
+      "kan": {
+        "no": 1,
+        "name": "市税",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 413044873000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 422119060635,
+        "src": "text"
+      },
+      "amount": {
+        "v": 417261754427,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 352240524,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 4505065684,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 2,
+        "name": "地方譲与税",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 7036000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 6734613278,
+        "src": "text"
+      },
+      "amount": {
+        "v": 6734613278,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 3,
+        "name": "利子割交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 415915000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 466324000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 466324000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 4,
+        "name": "配当割交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1442000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 2052571000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 2052571000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 5,
+        "name": "株式等譲渡所得割交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 568000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 3474406000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 3474406000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 6,
+        "name": "分離課税所得割交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 266000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 462882000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 462882000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 7,
+        "name": "法人事業税交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 5903000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 5921044000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 5921044000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 8,
+        "name": "地方消費税交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 46095000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 47589739000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 47589739000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 9,
+        "name": "ゴルフ場利用税交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 34000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 34567792,
+        "src": "text"
+      },
+      "amount": {
+        "v": 34567792,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 10,
+        "name": "自動車取得税交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 0,
+        "src": "text"
+      },
+      "amount": {
+        "v": 0,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 11,
+        "name": "環境性能割交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 996000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 893976707,
+        "src": "text"
+      },
+      "amount": {
+        "v": 893976707,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 12,
+        "name": "軽油引取税交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 5099000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 4972403679,
+        "src": "text"
+      },
+      "amount": {
+        "v": 4972403679,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 13,
+        "name": "国有提供施設等所在市助成交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 56000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 57889000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 57889000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 14,
+        "name": "地方特例交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1810000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 1762893000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 1762893000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 15,
+        "name": "地方交付税",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 56461195000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 57040256000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 57040256000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 16,
+        "name": "交通安全対策特別交付金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 410000000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 411597000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 411597000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 17,
+        "name": "分担金及び負担金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 8059290000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 7367634775,
+        "src": "text"
+      },
+      "amount": {
+        "v": 7022727429,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 29541105,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 315366241,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 18,
+        "name": "使用料及び手数料",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 27827767000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 26520747639,
+        "src": "text"
+      },
+      "amount": {
+        "v": 26423743530,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 5099244,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 91904865,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 19,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 261936371000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 238136170918,
+        "src": "text"
+      },
+      "amount": {
+        "v": 238136170918,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 20,
+        "name": "県支出金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 58854664000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 55932755515,
+        "src": "text"
+      },
+      "amount": {
+        "v": 55932755515,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 21,
+        "name": "財産収入",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 4927252000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 5285971513,
+        "src": "text"
+      },
+      "amount": {
+        "v": 5285971216,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 297,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 22,
+        "name": "寄附金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 3958810000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 4260867087,
+        "src": "text"
+      },
+      "amount": {
+        "v": 4260867087,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 23,
+        "name": "繰入金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 15939356000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 10374327418,
+        "src": "text"
+      },
+      "amount": {
+        "v": 10374327418,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 24,
+        "name": "繰越金",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 17505737000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 17505736864,
+        "src": "text"
+      },
+      "amount": {
+        "v": 17505736864,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 25,
+        "name": "諸収入",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 198110695000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 197010986728,
+        "src": "text"
+      },
+      "amount": {
+        "v": 193044529469,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 257884651,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 3708572608,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "general",
+      "kan": {
+        "no": 26,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 85661333000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 46153000000,
+        "src": "text"
+      },
+      "amount": {
+        "v": 46153000000,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kouki-koureisha-iryo",
+      "kan": {
+        "no": 1,
+        "name": "後期高齢者医療特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 27285298000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 27151746533,
+        "src": "text"
+      },
+      "amount": {
+        "v": 26846840978,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 51284871,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 253620684,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kokumin-kenko-hoken",
+      "kan": {
+        "no": 1,
+        "name": "国民健康保険事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 146834026000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 151154272889,
+        "src": "text"
+      },
+      "amount": {
+        "v": 146393533852,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 852699602,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 3908039435,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kaigo-hoken",
+      "kan": {
+        "no": 1,
+        "name": "介護保険事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 130100883000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 130939838156,
+        "src": "text"
+      },
+      "amount": {
+        "v": 130016878641,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 161065597,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 761893918,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:boshi-fushi-kafu-fukushi-shikin",
+      "kan": {
+        "no": 1,
+        "name": "母子父子寡婦福祉資金貸付事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 906038000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 2560211769,
+        "src": "text"
+      },
+      "amount": {
+        "v": 986404087,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 124297879,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 1449509803,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kigyo-seicho-shien",
+      "kan": {
+        "no": 1,
+        "name": "企業等成長支援事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 807000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 435087,
+        "src": "text"
+      },
+      "amount": {
+        "v": 435087,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:chuo-oroshiuri-shijo",
+      "kan": {
+        "no": 1,
+        "name": "中央卸売市場特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 7050540000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 6320368969,
+        "src": "text"
+      },
+      "amount": {
+        "v": 6318996106,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 109655,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 1263208,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kowan-seibi",
+      "kan": {
+        "no": 1,
+        "name": "港湾整備事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 17333126000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 16421050070,
+        "src": "text"
+      },
+      "amount": {
+        "v": 16421050070,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:shiei-tosen",
+      "kan": {
+        "no": 1,
+        "name": "市営渡船事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 1676984000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 1627965901,
+        "src": "text"
+      },
+      "amount": {
+        "v": 1627965901,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kashii-kukaku-seiri",
+      "kan": {
+        "no": 1,
+        "name": "香椎駅周辺土地区画整理事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 785491000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 770651960,
+        "src": "text"
+      },
+      "amount": {
+        "v": 770078044,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 573916,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:kaizuka-kukaku-seiri",
+      "kan": {
+        "no": 1,
+        "name": "貝塚駅周辺土地区画整理事業特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 3196604000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 2257252176,
+        "src": "text"
+      },
+      "amount": {
+        "v": 2257252176,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:zaisanku",
+      "kan": {
+        "no": 1,
+        "name": "財産区特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 255121000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 273173569,
+        "src": "text"
+      },
+      "amount": {
+        "v": 273173569,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:byoin-kiko-shisai-kanri",
+      "kan": {
+        "no": 1,
+        "name": "市立病院機構病院事業債管理特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 663578000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 663575820,
+        "src": "text"
+      },
+      "amount": {
+        "v": 663575820,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    },
+    {
+      "account": "special:shisai-kanri",
+      "kan": {
+        "no": 1,
+        "name": "市債管理特別会計",
+        "name_src": "text"
+      },
+      "budget_current": {
+        "v": 381355924000,
+        "src": "text"
+      },
+      "assessed": {
+        "v": 326698564328,
+        "src": "text"
+      },
+      "amount": {
+        "v": 326698564328,
+        "src": "text"
+      },
+      "deficit_loss": {
+        "v": 0,
+        "src": "text"
+      },
+      "uncollected": {
+        "v": 0,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 94
+        },
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 95
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "rows": 29,
+    "all_ok": 29,
+    "rules": {
+      "budget_current_eq_sum": 29,
+      "revenue_assessed_eq_sum": 39
+    },
+    "external": {
+      "審査意見書_第5表_歳出": "一般会計16款（支出済 1,134,940,721,760 円）・特別会計13会計（支出済 653,842,120,909 円）1円単位で縦横一致",
+      "審査意見書_第2表_歳入": "一般会計26款（収入済 1,153,276,746,329 円）・特別会計13会計（収入済 659,274,748,659 円）1円単位で縦横一致"
+    }
+  }
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { validateAgainstIndex, validateBudgetFile, validateFiscalFile, validateFundsFile } from '@/app/lib/local-gov/validate';
 import { buildLocalGraph } from '@/app/lib/local-gov/graph';
 import { simpleDisplay } from '@/app/lib/local-gov/graph-view';
-import { netTotal } from '@/app/lib/local-gov/totals';
+import { enterpriseExpense, netTotal } from '@/app/lib/local-gov/totals';
 import { previousBoxValues, simpleBoxBreakdown } from '@/app/lib/local-gov/breakdown';
 import { composeLatest } from '@/app/lib/local-gov/supplement';
 import { supplementDiffTree, withoutZero } from '@/app/lib/local-gov/supplement-diff';
@@ -54,10 +54,10 @@ test('福岡市の公開データ（R8 当初・一般会計）が検証を通�
   assert.equal(prev.get('kan:general:expense:3'), 168_112_263_000);
   assert.equal(prev.get('revenue:自動車取得税交付金'), 1_000);
 
-  // 段階5・7（詳しく・全会計・特別会計13会計）: 目・節・細節・事項・純計まで展開できる
+  // 段階5・7・8（詳しく・全会計・特別会計13会計・公営企業会計6会計）: 目・節・細節・事項・純計・公営企業会計まで展開できる
   assert.equal(file.granularity, undefined);
-  assert.equal(file.accounts.length, 14);
-  assert.equal(file.rows.length, 580);
+  assert.equal(file.accounts.length, 20);
+  assert.equal(file.rows.length, 666);
   const gDetail = buildLocalGraph(file, { view: 'general', depth: 4, nationalFundingLabel: '国県支出金' });
   assert.equal(gDetail.totals.gross, 1_131_811_000_000);
   assert.ok(gDetail.nodes.some(n => n.col === 'moku' && n.row === 'general/expense/4-3-1'));
@@ -71,6 +71,12 @@ test('福岡市の公開データ（R8 当初・一般会計）が検証を通�
   assert.equal(nt.gross, 1_823_711_951_000);
   assert.equal(nt.count, 20);
   assert.ok(nt.transfers > 0 && nt.net === nt.gross - nt.transfers);
+  const gEnt = buildLocalGraph(file, { view: 'enterprise', depth: 3 });
+  assert.equal(gEnt.totals.gross, 339_500_924_000);
+  const entExp = enterpriseExpense(file);
+  assert.ok(entExp);
+  assert.equal(entExp.accounts, 6);
+  assert.equal(entExp.revenueSection + entExp.capitalSection, 339_500_924_000);
 });
 
 test('福岡市の基金データ（R7 決算・38調書）が検証を通り、設置目的と所管が取れる', () => {

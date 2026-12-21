@@ -75,6 +75,126 @@
       "id": "special:shisai-kanri",
       "kind": "special",
       "name": "市債管理特別会計"
+    },
+    {
+      "id": "enterprise:motorboat",
+      "kind": "enterprise",
+      "name": "モーターボート競走事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 5663692000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 5663692000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 73
+          }
+        }
+      }
+    },
+    {
+      "id": "enterprise:shuraku-haisui",
+      "kind": "enterprise",
+      "name": "集落排水事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 121084000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 121084000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 76
+          }
+        }
+      }
+    },
+    {
+      "id": "enterprise:gesuido",
+      "kind": "enterprise",
+      "name": "下水道事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 26087183000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 26087183000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "enterprise:suido",
+      "kind": "enterprise",
+      "name": "水道事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 18598392000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 18598392000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 84
+          }
+        }
+      }
+    },
+    {
+      "id": "enterprise:kogyoyo-suido",
+      "kind": "enterprise",
+      "name": "工業用水道事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 42235000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 42235000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 90
+          }
+        }
+      }
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo",
+      "kind": "enterprise",
+      "name": "高速鉄道事業会計",
+      "enterprise": {
+        "capital_shortfall": {
+          "amount": 15410382000,
+          "items": [
+            {
+              "name": "損益勘定留保資金等",
+              "amount": 15410382000
+            }
+          ],
+          "source": {
+            "source": "r8-yosanan",
+            "page": 92
+          }
+        }
+      }
     }
   ],
   "rows": [
@@ -75538,6 +75658,2672 @@
           "no_amount_printed": true
         }
       ]
+    },
+    {
+      "id": "enterprise:motorboat/revenue/3-1-1-1",
+      "account": "enterprise:motorboat",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "モーターボート競走事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 73049078000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 73
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/revenue/3-1-2-1",
+      "account": "enterprise:motorboat",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "モーターボート競走事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 106601000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 73
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/3-1-1-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "モーターボート競走事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 69321551000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 73
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/3-1-2-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "モーターボート競走事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 11923000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 73
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/3-1-3-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "モーターボート競走事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 73
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/revenue/4-1-1-1",
+      "account": "enterprise:motorboat",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 300000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/4-1-1-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1962692000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/4-1-2-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "利益剰余金繰出金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "利益剰余金繰出金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 4000000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "id": "enterprise:motorboat/expense/4-1-3-1",
+      "account": "enterprise:motorboat",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/3-1-1-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業収益\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 224001000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/3-1-2-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業収益\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 235058000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/3-1-1-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 445548000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/3-1-2-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6912000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/3-1-3-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別損失\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別損失\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 12000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/3-1-4-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "集落排水事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 100000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/4-1-1-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "企業債\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 46000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/4-1-2-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "補助金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "補助金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 33500000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/4-1-3-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "負担金及び分担金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "負担金及び分担金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 66000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/4-1-4-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "他会計出資金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "他会計出資金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 38794000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/revenue/4-1-5-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 5,
+        "name": "預託金元利収入\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "預託金元利収入\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/4-1-1-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 104960000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/4-1-2-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "償還金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "償還金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 134384000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/4-1-3-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "水洗便所改造資金貸付金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "水洗便所改造資金貸付金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:shuraku-haisui/expense/4-1-4-1",
+      "account": "enterprise:shuraku-haisui",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 100000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/3-1-1-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業収益\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 49572190000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/3-1-2-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業収益\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 9831716000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/3-1-3-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業収益\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別利益\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別利益\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 36344000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/3-1-1-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 48699272000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/3-1-2-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 3807220000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/3-1-3-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別損失\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別損失\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 36175000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/3-1-4-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "下水道事業費用\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 30000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 79
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-1-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "企業債\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 18577000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-2-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "国庫補助金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "国庫補助金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5882700000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-3-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "負担金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "負担金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 300337000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-4-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "他会計負担金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "他会計負担金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 4285718000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-5-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 5,
+        "name": "固定資産売却代金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "固定資産売却代金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 105000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-6-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 6,
+        "name": "水洗化貸付事業収入\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "水洗化貸付事業収入\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1162000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-7-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 7,
+        "name": "企業債償還金積立金戻入\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債償還金積立金戻入\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6623580000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/revenue/4-1-8-1",
+      "account": "enterprise:gesuido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 8,
+        "name": "雑収入\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "雑収入\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 15987000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-1-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 30521159000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-2-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "償還金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "償還金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 25191586000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-3-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "水洗化貸付事業費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "水洗化貸付事業費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2355000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-4-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "国庫返還金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "国庫返還金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5712000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-5-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 5,
+        "name": "企業債償還金積立金\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債償還金積立金\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6047960000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:gesuido/expense/4-1-6-1",
+      "account": "enterprise:gesuido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出\b",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 6,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費\b",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 80
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/3-1-1-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 36456475000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/3-1-2-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5299990000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/3-1-3-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別利益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別利益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 28328000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/3-1-1-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 35206638000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/3-1-2-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1496085000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/3-1-3-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別損失",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別損失",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 38502000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/3-1-4-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 50000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-1-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "企業債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6992000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-2-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 167692000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-3-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1625452000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-4-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "負担金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "負担金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 474943000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-5-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 5,
+        "name": "加入金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "加入金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 886787000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-6-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 6,
+        "name": "預託金返還金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "預託金返還金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/revenue/4-1-7-1",
+      "account": "enterprise:suido",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 7,
+        "name": "その他の資本的収入",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "その他の資本的収入",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 432722000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-1-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 20691726000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-2-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "償還金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "償還金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 7757960000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-3-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 718198000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-4-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "預託金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "預託金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-5-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 5,
+        "name": "国庫補助金返還金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "国庫補助金返還金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 104000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:suido/expense/4-1-6-1",
+      "account": "enterprise:suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 6,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 10000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 84
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/revenue/3-1-1-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "工業用水道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 235538000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/revenue/3-1-2-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "工業用水道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 12207000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/3-1-1-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "工業用水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 336469000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/3-1-2-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "工業用水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 30997000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/3-1-3-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "工業用水道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 89
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/4-1-1-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 14064000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/4-1-2-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "償還金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "償還金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 27171000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kogyoyo-suido/expense/4-1-3-1",
+      "account": "enterprise:kogyoyo-suido",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 90
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/3-1-1-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 43051027000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/3-1-2-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外収益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 4405876000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/3-1-3-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業収益",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別利益",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別利益",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 193445000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/3-1-1-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 36793473000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/3-1-2-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "営業外費用",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2997519000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/3-1-3-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "特別損失",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "特別損失",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 9562000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/3-1-4-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "収益的",
+      "kan": {
+        "no": 1,
+        "name": "高速鉄道事業費用",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 10000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/4-1-1-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "企業債",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 20201000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/4-1-2-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "出資金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 3757887000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/4-1-3-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 3,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "補助金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 3292005000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/revenue/4-1-4-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "revenue",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的収入",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 4,
+        "name": "雑収入",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "雑収入",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 306559000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/4-1-1-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "建設改良費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 18855429000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "id": "enterprise:kosoku-tetsudo/expense/4-1-2-1",
+      "account": "enterprise:kosoku-tetsudo",
+      "side": "expense",
+      "enterprise_section": "資本的",
+      "kan": {
+        "no": 1,
+        "name": "資本的支出",
+        "name_src": "text"
+      },
+      "kou": {
+        "no": 2,
+        "name": "企業債償還金",
+        "name_src": "text"
+      },
+      "moku": {
+        "no": 1,
+        "name": "企業債償還金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 24112404000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-yosanan",
+          "page": 92
+        }
+      ]
     }
   ],
   "previous_only_kan": [
@@ -75885,8 +78671,8 @@
     ]
   },
   "checks": {
-    "rows": 580,
-    "all_ok": 580,
+    "rows": 666,
+    "all_ok": 666,
     "rules": {
       "funding": 143,
       "comparison": 580,
@@ -75897,6 +78683,7 @@
       "説明書_予算書本体_一般会計歳入": "全61項・200目・合計 1,131,811,000,000 円 一致",
       "説明書_予算書本体_一般会計歳出": "全50項・143目（うち現行140目）・合計 1,131,811,000,000 円 一致",
       "説明書_予算書本体_特別会計": "全13会計・146項・237目・合計 691,900,951,000 円 一致",
+      "予算書本体_公営企業会計": "全6会計・86項（収益的支出 199,329,958,000 円・資本的支出 140,170,966,000 円・補填財源すべて一致）",
       "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
     }
   }

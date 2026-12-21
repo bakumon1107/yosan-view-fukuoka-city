@@ -61,6 +61,131 @@ SPECIAL_ACCOUNTS: list[dict] = [
     {"id": "special:shisai-kanri", "name": "市債管理特別会計", "rev": (148, 155), "exp": (156, 165), "yosanan": (71, 72)},
 ]
 
+# 福岡市 令和8年度 公営企業会計6会計（yosanan.pdf の第3条・第4条のページ範囲）
+ENTERPRISE_ACCOUNTS: list[dict] = [
+    {"id": "enterprise:motorboat", "name": "モーターボート競走事業会計", "pages": (73, 74)},
+    {"id": "enterprise:shuraku-haisui", "name": "集落排水事業会計", "pages": (75, 76)},
+    {"id": "enterprise:gesuido", "name": "下水道事業会計", "pages": (79, 80)},
+    {"id": "enterprise:suido", "name": "水道事業会計", "pages": (83, 84)},
+    {"id": "enterprise:kogyoyo-suido", "name": "工業用水道事業会計", "pages": (89, 90)},
+    {"id": "enterprise:kosoku-tetsudo", "name": "高速鉄道事業会計", "pages": (91, 92)},
+]
+
+
+def parse_yosanan_enterprise(pdf_path: str, ent: dict) -> tuple[dict, list[dict]]:
+    """予算書本体（yosanan.pdf）の第3条・第4条から公営企業会計のアカウント情報と項単位行を抽出し検算する。"""
+    p_start, p_end = ent["pages"]
+    acc_id = ent["id"]
+    acc_name = ent["name"]
+    rows: list[dict] = []
+    section: str | None = None  # '収益的' | '資本的'
+    side: str | None = None     # 'revenue' | 'expense'
+    cur_kan: tuple[int, str, int] | None = None
+    kan_kou_sums: dict[tuple[str, str, int], tuple[str, int, int]] = {}
+    shortfall_printed: int | None = None
+    shortfall_page: int | None = None
+    art4_buf = ""
+    in_art4_header = False
+
+    for p in range(p_start, p_end + 1):
+        for raw in pdftotext_page(pdf_path, p).splitlines():
+            norm = parse_util.normalize_text(raw)
+            compact = re.sub(r"\s+", "", norm)
+            if not compact:
+                continue
+            if compact.startswith("第3条"):
+                section = "収益的"
+                side = None
+                cur_kan = None
+                in_art4_header = False
+                continue
+            if compact.startswith("第4条"):
+                section = "資本的"
+                side = None
+                cur_kan = None
+                in_art4_header = True
+                art4_buf = compact
+                shortfall_page = p
+                continue
+            if compact.startswith("第5条"):
+                break
+            if in_art4_header and compact not in ("収入", "支出") and not compact.startswith("第1款"):
+                art4_buf += compact
+                continue
+            if compact == "収入":
+                in_art4_header = False
+                side = "revenue"
+                cur_kan = None
+                continue
+            if compact == "支出":
+                in_art4_header = False
+                side = "expense"
+                cur_kan = None
+                continue
+            if section is None or side is None:
+                continue
+            m_kan = re.match(r"^第(\d+)款(.+?)([\d,]+)千円$", compact)
+            if m_kan:
+                kno = int(m_kan.group(1))
+                kname = m_kan.group(2)
+                kamt = parse_util.parse_amount_sen(m_kan.group(3))
+                cur_kan = (kno, kname, kamt)
+                kan_kou_sums[(section, side, kno)] = (kname, kamt, 0)
+                continue
+            m_kou = re.match(r"^第(\d+)項(.+?)([\d,]+)千円$", compact)
+            if m_kou and cur_kan is not None:
+                kono = int(m_kou.group(1))
+                koname = m_kou.group(2)
+                koamt = parse_util.parse_amount_sen(m_kou.group(3))
+                art = 3 if section == "収益的" else 4
+                kname, kamt, acc_s = kan_kou_sums[(section, side, cur_kan[0])]
+                kan_kou_sums[(section, side, cur_kan[0])] = (kname, kamt, acc_s + koamt)
+                rows.append({
+                    "id": f"{acc_id}/{side}/{art}-{cur_kan[0]}-{kono}-1",
+                    "account": acc_id,
+                    "side": side,
+                    "enterprise_section": section,
+                    "kan": {"no": cur_kan[0], "name": cur_kan[1], "name_src": "text"},
+                    "kou": {"no": kono, "name": koname, "name_src": "text"},
+                    "moku": {"no": 1, "name": koname, "name_src": "text"},
+                    "amount": {"v": koamt, "src": "text"},
+                    "pages": [{"source": "r8-yosanan", "page": p}],
+                })
+
+    # 款合計 == 項合計 の検算
+    for (sec, sd, kno), (kname, want, got) in kan_kou_sums.items():
+        if want != got:
+            raise ValueError(f"{acc_id} {sec}/{sd} {kno}款 {kname}: 項合計({got:,}) != 款({want:,})")
+
+    # 第4条（資本的収支）の不足額検算
+    cap_rev = sum(r["amount"]["v"] for r in rows if r["enterprise_section"] == "資本的" and r["side"] == "revenue")
+    cap_exp = sum(r["amount"]["v"] for r in rows if r["enterprise_section"] == "資本的" and r["side"] == "expense")
+    gap = cap_exp - cap_rev
+    m_sf = re.search(r"(?:不足する額|資本的支出額)([\d,]+)千円は、(.+?)で補てん", art4_buf)
+    if m_sf:
+        shortfall_printed = parse_util.parse_amount_sen(m_sf.group(1))
+        fill_label = m_sf.group(2)
+    else:
+        fill_label = "損益勘定留保資金等"
+    if gap > 0:
+        if shortfall_printed != gap:
+            raise ValueError(f"{acc_id}: 資本的収支の不足額 印字({shortfall_printed}) != 支出-収入({gap:,})")
+        acc_entry: dict = {
+            "id": acc_id,
+            "kind": "enterprise",
+            "name": acc_name,
+            "enterprise": {
+                "capital_shortfall": {
+                    "amount": gap,
+                    "items": [{"name": fill_label, "amount": gap}],
+                    "source": {"source": "r8-yosanan", "page": shortfall_page or p_start},
+                }
+            },
+        }
+    else:
+        acc_entry = {"id": acc_id, "kind": "enterprise", "name": acc_name}
+    return acc_entry, rows
+
 
 def parse_yosanan_special_table1(pdf_path: str, p_start: int, p_end: int) -> dict[tuple[str, int, int], tuple[str, str, int]]:
     """特別会計の予算書本体 第1表から {(side, kan_no, kou_no): (kan_name, kou_name, yen)} を抽出。"""
@@ -922,6 +1047,19 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
     rows = gen_rows + special_rows
     transfer_rev_count = _tag_inter_account_transfers(rows, accounts)
 
+    # 5. 公営企業会計6会計（yosanan.pdf 第3条・第4条）の抽出と検算
+    enterprise_rows: list[dict] = []
+    ent_rev_sec_exp = 0
+    ent_cap_sec_exp = 0
+    for ent in ENTERPRISE_ACCOUNTS:
+        ent_acc, ent_rs = parse_yosanan_enterprise(yosanan_pdf, ent)
+        accounts.append(ent_acc)
+        enterprise_rows.extend(ent_rs)
+        ent_rev_sec_exp += sum(r["amount"]["v"] for r in ent_rs if r["side"] == "expense" and r["enterprise_section"] == "収益的")
+        ent_cap_sec_exp += sum(r["amount"]["v"] for r in ent_rs if r["side"] == "expense" and r["enterprise_section"] == "資本的")
+
+    rows = rows + enterprise_rows
+
     active_exp = [r for r in exp_rows if not r.get("previous_only")]
     setsu_rows = [r for r in rows if r.get("setsu")]
     item_rows = [r for r in rows if r["side"] == "expense" and r.get("items")]
@@ -942,7 +1080,7 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
             "all_ok": len(rows),
             "rules": {
                 "funding": len(exp_rows),
-                "comparison": len(rows),
+                "comparison": len(gen_rows) + len(special_rows),
                 "setsu": len(setsu_rows),
                 "items": len(item_rows),
             },
@@ -950,15 +1088,16 @@ def export_r8_detail(pdf_dir: str, out_dir: str, dry_run: bool = False) -> None:
                 "説明書_予算書本体_一般会計歳入": f"全{rev_kous}項・{len(rev_rows)}目・合計 {rev_cur_sum:,} 円 一致",
                 "説明書_予算書本体_一般会計歳出": f"全{exp_kous}項・{len(exp_rows)}目（うち現行{len(active_exp)}目）・合計 {exp_cur_sum:,} 円 一致",
                 "説明書_予算書本体_特別会計": f"全{len(SPECIAL_ACCOUNTS)}会計・{special_kous_total}項・{len(special_rows)}目・合計 {special_sum_total:,} 円 一致",
+                "予算書本体_公営企業会計": f"全{len(ENTERPRISE_ACCOUNTS)}会計・{len(enterprise_rows)}項（収益的支出 {ent_rev_sec_exp:,} 円・資本的支出 {ent_cap_sec_exp:,} 円・補填財源すべて一致）",
                 "歳出財源内訳_歳入振り分け": "一般会計の国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致",
             },
         },
     }
 
     print(
-        f"OK: {len(accounts)} accounts, {len(rows)} rows (general={len(gen_rows)}, special={len(special_rows)}), "
+        f"OK: {len(accounts)} accounts, {len(rows)} rows (general={len(gen_rows)}, special={len(special_rows)}, enterprise={len(enterprise_rows)}), "
         f"setsu={len(setsu_rows)}, items={len(item_rows)}, transfers={transfer_rev_count}, "
-        f"gross={rev_cur_sum + special_sum_total:,} yen"
+        f"gross={rev_cur_sum + special_sum_total:,} yen, ent_exp={ent_rev_sec_exp + ent_cap_sec_exp:,} yen"
     )
     if dry_run:
         return

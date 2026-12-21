@@ -239,6 +239,20 @@ function LocalGovAboutContent() {
             <li>目を足し上げた合計を、予算書の本体（議案）の項の額と説明書の総括表の款・合計額と突き合わせる</li>
             <li>歳入の款 → 財源の振り分けの合計が、歳出の財源内訳の合計と一致することを確かめる</li>
           </ul>
+          {file.accounts.some(a => a.kind === 'enterprise') && (
+            <>
+              <p>
+                上の説明は一般会計・特別会計のものです。公営企業会計（
+                {file.accounts.filter(a => a.kind === 'enterprise').map(a => a.name).join('・')}
+                ）は、予算書の本体（第3条・第4条）から款・項ごとの予定額と資本的収支の補填財源を取り出しています（前年度・財源内訳・節・説明欄はありません）。
+              </p>
+              <ul className="list-disc space-y-0.5 pl-5">
+                <li>
+                  公営企業会計の検算は、款ごとの項の合計 = 款の額、および資本的収支の補填財源の合計 = 不足額 = 資本的支出 − 資本的収入を確かめています
+                </li>
+              </ul>
+            </>
+          )}
         </section>
         ) : (
         <section className="space-y-2 rounded-2xl bg-card p-4 shadow-soft">

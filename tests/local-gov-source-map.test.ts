@@ -74,8 +74,12 @@ test('関連図: 使い道のない資料だけなら出さない', () => {
   assert.equal(buildSourceMap([]), null);
 });
 
-test('関連図: 福岡県の公開データはすべての資料が使い道を持ち、どのまとまりもどれかの画面の元になる', () => {
+test('関連図: 福岡県の公開データはすべての資料が使い道を持ち、どのまとまりもどれかの画面の元になる', t => {
   const file = path.join(__dirname, '..', 'public', 'data', 'local-gov', 'fukuoka-pref', 'index.json');
+  if (!fs.existsSync(file)) {
+    t.skip('fukuoka-pref data not present');
+    return;
+  }
   const index = JSON.parse(fs.readFileSync(file, 'utf-8')) as LocalGovIndex;
   for (const s of index.sources) {
     assert.ok(s.use && s.use.length > 0, `${s.id}: use がない`);

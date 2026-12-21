@@ -1,4 +1,4 @@
-# 地方版（予算ビュー＠福岡県）を GitHub Pages の静的サイトとして書き出してデプロイする（フォーク独自。本家のワークフローは変えない）。
+# 地方版（予算ビュー＠福岡市）を GitHub Pages の静的サイトとして書き出してデプロイする（フォーク独自。本家のワークフローは変えない）。
 # - PR: 書き出しと公開物の組み立てだけを確かめる（本家を取り込んだときに地方版の書き出しが壊れていないか）
 # - local-main への push・手動実行: 書き出してデプロイする
 # 設計: docs/local-gov/tasks/20261127_1752_サイト全体から国版を外す設計.md 10章
@@ -38,7 +38,7 @@ jobs:
       pages: read
     # 自治体 ID は書き出しと公開物の組み立てで同じ値を使う（片方だけ変えると、組み立てが別の自治体を探して止まる）
     env:
-      NEXT_PUBLIC_LOCAL_GOV_ID: fukuoka-pref
+      NEXT_PUBLIC_LOCAL_GOV_ID: fukuoka-city
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,8 +57,8 @@ jobs:
         run: npx next build || (echo "::warning::build failed, retrying (next/font fetch is flaky)" && sleep 20 && npx next build) || (sleep 60 && npx next build)
         env:
           NEXT_PUBLIC_SITE_EDITION: local
-          NEXT_PUBLIC_BASE_PATH: ${{ github.event_name == 'pull_request' && '/yosan-view-fukuoka-pref' || steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ github.event_name == 'pull_request' && 'https://bakumon1107.github.io/yosan-view-fukuoka-pref' || steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: ${{ github.event_name == 'pull_request' && '/yosan-view-fukuoka-city' || steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ github.event_name == 'pull_request' && 'https://bakumon1107.github.io/yosan-view-fukuoka-city' || steps.pages.outputs.base_url }}
           NEXT_TELEMETRY_DISABLED: '1'
       - name: Assemble the published files
         run: node scripts/local-gov/assemble-pages.mjs .next-local out

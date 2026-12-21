@@ -1,0 +1,1647 @@
+{
+  "schema_version": 1,
+  "gov_id": "fukuoka-city",
+  "year": 2026,
+  "year_label": "令和8年度",
+  "basis": "initial",
+  "granularity": "kan",
+  "unit_source": "千円",
+  "accounts": [
+    {
+      "id": "general",
+      "kind": "general",
+      "name": "一般会計"
+    }
+  ],
+  "rows": [
+    {
+      "id": "general/revenue/1",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 1,
+        "name": "市税",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 426320009000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 403458594000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/2",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 2,
+        "name": "地方譲与税",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6700000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 7036000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/3",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 3,
+        "name": "利子割交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 584000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 89000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/4",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 4,
+        "name": "配当割交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1666000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1442000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/5",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 5,
+        "name": "株式等譲渡所得割交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1662000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 568000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/6",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 6,
+        "name": "分離課税所得割交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 266000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 266000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/7",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 7,
+        "name": "法人事業税交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 6241000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 5903000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/8",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 8,
+        "name": "地方消費税交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 49591000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 46095000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/9",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 9,
+        "name": "ゴルフ場利用税交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 33000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 34000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/10",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 10,
+        "name": "環境性能割交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 996000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/11",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 11,
+        "name": "軽油引取税交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 2587000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 5099000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/12",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 12,
+        "name": "国有提供施設等所在市助成交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 57000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 56000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/13",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 13,
+        "name": "地方特例交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5053000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1810000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/14",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 14,
+        "name": "地方交付税",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 43500000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 49500000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/15",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 15,
+        "name": "交通安全対策特別交付金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 410000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 410000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/16",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 16,
+        "name": "分担金及び負担金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5927412000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 8031011000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/17",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 17,
+        "name": "使用料及び手数料",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 27822557000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 27829492000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/18",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 18,
+        "name": "国庫支出金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 229702922000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 221807370000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/19",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 19,
+        "name": "県支出金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 62697122000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 55501060000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/20",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 20,
+        "name": "財産収入",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 4617513000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 4518928000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/21",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 21,
+        "name": "寄附金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 4307015000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 3332898000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/22",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 22,
+        "name": "繰入金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 20902814000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 15786186000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/23",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 23,
+        "name": "繰越金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 100000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 100000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/24",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 24,
+        "name": "諸収入",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 177959303000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 198643127000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/revenue/25",
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "no": 25,
+        "name": "市債",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 53102333000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 54517333000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    },
+    {
+      "id": "general/expense/1",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 1,
+        "name": "議会費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 1876555000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1913149000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 1745000,
+          "src": "text"
+        },
+        "general": {
+          "v": 1874810000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/2",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 2,
+        "name": "総務費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 73921422000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 68388270000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 7395304000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 4751000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 9145973000,
+          "src": "text"
+        },
+        "general": {
+          "v": 52629145000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/3",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 3,
+        "name": "こども育成費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 177730337000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 168112263000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 108543147000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 562000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 6841871000,
+          "src": "text"
+        },
+        "general": {
+          "v": 61783319000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/4",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 4,
+        "name": "保健福祉費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 263476880000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 260607727000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 126656237000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 1601333000,
+          "src": "text"
+        },
+        "other": {
+          "v": 5837443000,
+          "src": "text"
+        },
+        "general": {
+          "v": 129381867000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/5",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 5,
+        "name": "環境費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 35729937000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 32679348000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 1034198000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 4153000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 10467340000,
+          "src": "text"
+        },
+        "general": {
+          "v": 20075399000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/6",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 6,
+        "name": "農林水産業費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 9581807000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 8366380000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 818681000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 870000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 2770095000,
+          "src": "text"
+        },
+        "general": {
+          "v": 5123031000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/7",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 7,
+        "name": "経済観光文化費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 175146143000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 199395812000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 966085000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 2501000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 151880358000,
+          "src": "text"
+        },
+        "general": {
+          "v": 19798700000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/8",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 8,
+        "name": "土木費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 55122571000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 48398996000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 10764302000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 19500000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 16097967000,
+          "src": "text"
+        },
+        "general": {
+          "v": 8760302000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/9",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 9,
+        "name": "都市計画費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 52322153000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 50234455000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 3988871000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 6606000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 5012191000,
+          "src": "text"
+        },
+        "general": {
+          "v": 36715091000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/10",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 10,
+        "name": "港湾空港費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 10134970000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 10163130000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 510667000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 2962000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 1770823000,
+          "src": "text"
+        },
+        "general": {
+          "v": 4891480000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/11",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 11,
+        "name": "消防費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 20880466000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 19808499000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 141408000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 3679000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 2341863000,
+          "src": "text"
+        },
+        "general": {
+          "v": 14718195000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/12",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 12,
+        "name": "教育費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 165365489000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 152890994000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 31581144000,
+          "src": "text"
+        },
+        "bond": {
+          "v": 5917000000,
+          "src": "text"
+        },
+        "other": {
+          "v": 9447511000,
+          "src": "text"
+        },
+        "general": {
+          "v": 118419834000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/13",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 13,
+        "name": "災害復旧費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 5000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 5000000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 5000000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/14",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 14,
+        "name": "公債費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 90155934000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 91531123000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 4632556000,
+          "src": "text"
+        },
+        "general": {
+          "v": 85523378000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/15",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 15,
+        "name": "諸支出金",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 61336000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 34854000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 61336000,
+          "src": "text"
+        },
+        "general": {
+          "v": 0,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    },
+    {
+      "id": "general/expense/16",
+      "account": "general",
+      "side": "expense",
+      "kan": {
+        "no": 16,
+        "name": "予備費",
+        "name_src": "text"
+      },
+      "amount": {
+        "v": 300000000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 300000000,
+        "src": "text"
+      },
+      "funding": {
+        "national": {
+          "v": 0,
+          "src": "text"
+        },
+        "bond": {
+          "v": 0,
+          "src": "text"
+        },
+        "other": {
+          "v": 0,
+          "src": "text"
+        },
+        "general": {
+          "v": 300000000,
+          "src": "text"
+        }
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 40
+        }
+      ]
+    }
+  ],
+  "previous_only_kan": [
+    {
+      "account": "general",
+      "side": "revenue",
+      "kan": {
+        "name": "自動車取得税交付金"
+      },
+      "previous": {
+        "v": 1000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r8-setsumeisho1",
+          "page": 39
+        }
+      ]
+    }
+  ],
+  "general_fund": {
+    "rows": [
+      {
+        "label": "市税",
+        "amount": 426320009000,
+        "basis": "revenue_kan",
+        "kan": 1
+      },
+      {
+        "label": "地方譲与税",
+        "amount": 6700000000,
+        "basis": "revenue_kan",
+        "kan": 2
+      },
+      {
+        "label": "利子割交付金",
+        "amount": 584000000,
+        "basis": "revenue_kan",
+        "kan": 3
+      },
+      {
+        "label": "配当割交付金",
+        "amount": 1666000000,
+        "basis": "revenue_kan",
+        "kan": 4
+      },
+      {
+        "label": "株式等譲渡所得割交付金",
+        "amount": 1662000000,
+        "basis": "revenue_kan",
+        "kan": 5
+      },
+      {
+        "label": "分離課税所得割交付金",
+        "amount": 266000000,
+        "basis": "revenue_kan",
+        "kan": 6
+      },
+      {
+        "label": "法人事業税交付金",
+        "amount": 6241000000,
+        "basis": "revenue_kan",
+        "kan": 7
+      },
+      {
+        "label": "地方消費税交付金",
+        "amount": 49591000000,
+        "basis": "revenue_kan",
+        "kan": 8
+      },
+      {
+        "label": "ゴルフ場利用税交付金",
+        "amount": 33000000,
+        "basis": "revenue_kan",
+        "kan": 9
+      },
+      {
+        "label": "環境性能割交付金",
+        "amount": 2000000,
+        "basis": "revenue_kan",
+        "kan": 10
+      },
+      {
+        "label": "軽油引取税交付金",
+        "amount": 2587000000,
+        "basis": "revenue_kan",
+        "kan": 11
+      },
+      {
+        "label": "国有提供施設等所在市助成交付金",
+        "amount": 57000000,
+        "basis": "revenue_kan",
+        "kan": 12
+      },
+      {
+        "label": "地方特例交付金",
+        "amount": 5053000000,
+        "basis": "revenue_kan",
+        "kan": 13
+      },
+      {
+        "label": "地方交付税",
+        "amount": 43500000000,
+        "basis": "revenue_kan",
+        "kan": 14
+      },
+      {
+        "label": "交通安全対策特別交付金",
+        "amount": 410000000,
+        "basis": "revenue_kan",
+        "kan": 15
+      },
+      {
+        "label": "繰越金",
+        "amount": 100000000,
+        "basis": "revenue_kan",
+        "kan": 23
+      },
+      {
+        "label": "財産収入（土地貸付収入〔一部〕）",
+        "amount": 785130000,
+        "basis": "matched",
+        "kan": 20
+      },
+      {
+        "label": "財産収入（土地売払収入〔一部〕）",
+        "amount": 1000000,
+        "basis": "matched",
+        "kan": 20
+      },
+      {
+        "label": "財産収入（出資金返還金）",
+        "amount": 300000000,
+        "basis": "matched",
+        "kan": 20
+      },
+      {
+        "label": "寄附金（ふるさと寄附金〔一部〕）",
+        "amount": 1241412000,
+        "basis": "matched",
+        "kan": 21
+      },
+      {
+        "label": "繰入金（財政調整基金繰入金）",
+        "amount": 5000000000,
+        "basis": "matched",
+        "kan": 22
+      },
+      {
+        "label": "諸収入（宝くじ収入〔一部〕）",
+        "amount": 3900000000,
+        "basis": "matched",
+        "kan": 24
+      },
+      {
+        "label": "諸収入（モーターボート競走事業収入）",
+        "amount": 4000000000,
+        "basis": "matched",
+        "kan": 24
+      }
+    ],
+    "total": 559999551000,
+    "notes": [
+      "一般財源の内訳は、令和8年度予算案説明書（その一）の一般会計総括表（p.34）の「（注）一般財源内訳」に記載された23項目の額そのままです。",
+      "歳入の「国庫支出金」と「県支出金」の合計が、歳出の財源内訳の「国県支出金」と千円単位まで一致します。",
+      "歳入の「市債」が、歳出の財源内訳の「地方債」と千円単位まで一致します。"
+    ],
+    "checked_on": "2026-12-21",
+    "flows": [
+      {
+        "kan": 1,
+        "kan_name": "市税",
+        "funding": "general",
+        "amount": 426320009000
+      },
+      {
+        "kan": 2,
+        "kan_name": "地方譲与税",
+        "funding": "general",
+        "amount": 6700000000
+      },
+      {
+        "kan": 3,
+        "kan_name": "利子割交付金",
+        "funding": "general",
+        "amount": 584000000
+      },
+      {
+        "kan": 4,
+        "kan_name": "配当割交付金",
+        "funding": "general",
+        "amount": 1666000000
+      },
+      {
+        "kan": 5,
+        "kan_name": "株式等譲渡所得割交付金",
+        "funding": "general",
+        "amount": 1662000000
+      },
+      {
+        "kan": 6,
+        "kan_name": "分離課税所得割交付金",
+        "funding": "general",
+        "amount": 266000000
+      },
+      {
+        "kan": 7,
+        "kan_name": "法人事業税交付金",
+        "funding": "general",
+        "amount": 6241000000
+      },
+      {
+        "kan": 8,
+        "kan_name": "地方消費税交付金",
+        "funding": "general",
+        "amount": 49591000000
+      },
+      {
+        "kan": 9,
+        "kan_name": "ゴルフ場利用税交付金",
+        "funding": "general",
+        "amount": 33000000
+      },
+      {
+        "kan": 10,
+        "kan_name": "環境性能割交付金",
+        "funding": "general",
+        "amount": 2000000
+      },
+      {
+        "kan": 11,
+        "kan_name": "軽油引取税交付金",
+        "funding": "general",
+        "amount": 2587000000
+      },
+      {
+        "kan": 12,
+        "kan_name": "国有提供施設等所在市助成交付金",
+        "funding": "general",
+        "amount": 57000000
+      },
+      {
+        "kan": 13,
+        "kan_name": "地方特例交付金",
+        "funding": "general",
+        "amount": 5053000000
+      },
+      {
+        "kan": 14,
+        "kan_name": "地方交付税",
+        "funding": "general",
+        "amount": 43500000000
+      },
+      {
+        "kan": 15,
+        "kan_name": "交通安全対策特別交付金",
+        "funding": "general",
+        "amount": 410000000
+      },
+      {
+        "kan": 16,
+        "kan_name": "分担金及び負担金",
+        "funding": "other",
+        "amount": 5927412000
+      },
+      {
+        "kan": 17,
+        "kan_name": "使用料及び手数料",
+        "funding": "other",
+        "amount": 27822557000
+      },
+      {
+        "kan": 18,
+        "kan_name": "国庫支出金",
+        "funding": "national",
+        "amount": 229702922000
+      },
+      {
+        "kan": 19,
+        "kan_name": "県支出金",
+        "funding": "national",
+        "amount": 62697122000
+      },
+      {
+        "kan": 20,
+        "kan_name": "財産収入",
+        "funding": "general",
+        "amount": 1086130000
+      },
+      {
+        "kan": 20,
+        "kan_name": "財産収入",
+        "funding": "other",
+        "amount": 3531383000
+      },
+      {
+        "kan": 21,
+        "kan_name": "寄附金",
+        "funding": "general",
+        "amount": 1241412000
+      },
+      {
+        "kan": 21,
+        "kan_name": "寄附金",
+        "funding": "other",
+        "amount": 3065603000
+      },
+      {
+        "kan": 22,
+        "kan_name": "繰入金",
+        "funding": "general",
+        "amount": 5000000000
+      },
+      {
+        "kan": 22,
+        "kan_name": "繰入金",
+        "funding": "other",
+        "amount": 15902814000
+      },
+      {
+        "kan": 23,
+        "kan_name": "繰越金",
+        "funding": "general",
+        "amount": 100000000
+      },
+      {
+        "kan": 24,
+        "kan_name": "諸収入",
+        "funding": "general",
+        "amount": 7900000000
+      },
+      {
+        "kan": 24,
+        "kan_name": "諸収入",
+        "funding": "other",
+        "amount": 170059303000
+      },
+      {
+        "kan": 25,
+        "kan_name": "市債",
+        "funding": "bond",
+        "amount": 53102333000
+      }
+    ]
+  },
+  "checks": {
+    "rows": 41,
+    "all_ok": 41,
+    "rules": {
+      "funding": 16,
+      "comparison": 41
+    },
+    "external": {
+      "説明書_予算書本体_歳入": "全25款・合計 1,131,811,000,000 円 一致",
+      "説明書_予算書本体_歳出": "全16款・合計 1,131,811,000,000 円 一致",
+      "歳出財源内訳_歳入振り分け": "国県支出金・地方債・その他・一般財源の4区分すべて差 0 円で一致"
+    }
+  }
+}

@@ -61,7 +61,12 @@ test('福岡市の基金データ（R7 決算・38調書）が検証を通り、
 
   const profiles = fundProfiles(undefined, fundsFile.funds.items);
   assert.equal(profiles.size, 38);
+  for (const [name, p] of profiles) {
+    assert.ok(!p.owner.includes('電話') && !p.owner.includes('条例'), `${name}: owner に余分な文字 (${p.owner})`);
+    assert.ok(p.purpose.length >= 10, `${name}: purpose が短すぎる (${p.purpose})`);
+  }
   assert.ok(profiles.get('財政調整基金')?.purpose.includes('財政の健全な運営'));
+  assert.ok(profiles.get('市債管理基金')?.purpose.startsWith('本市の市債'));
   assert.equal(profiles.get('市債管理基金')?.owner, '財政局財政部総務資金課');
 
   const rows = fundRows(fundsFile.funds, null);

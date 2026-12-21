@@ -65,9 +65,9 @@ def parse_overview(text: str) -> dict[str, tuple[int, int, int]]:
 
 
 def extract_fields(lines: list[str]) -> dict[str, str]:
-    """調書の上半分（＜基金残高等の推移＞まで）から、ラベルごとのテキストを抽出する（前後折り返し対応）。"""
-    # 表の開始前だけを見る
-    top = []
+    """調書の上半分（＜基金残高等の推移＞まで）から、ラベルごとのテキストを抽出する。
+    名称・所管課・設置目的がラベル行の上下に折り返す場合も、確定ラベルの区間で拾うことで1行目欠けを防ぐ。"""
+    top: list[str] = []
     for ln in lines:
         if "＜基金残高等の推移＞" in ln:
             break
@@ -75,57 +75,60 @@ def extract_fields(lines: list[str]) -> dict[str, str]:
             continue
         top.append(ln)
 
-    # 左端（0..12文字）にラベルがある行を探す
-    label_rows: list[tuple[int, str, int]] = []
+    # 左端（インデント 0..2）にラベルがある行の位置を記録
+    label_pos: dict[str, int] = {}
     for idx, ln in enumerate(top):
         stripped = ln.lstrip()
-        if not stripped:
+        if not stripped or (len(ln) - len(stripped)) > 2:
             continue
-        indent = len(ln) - len(stripped)
-        if indent <= 2:
-            for lbl in FIELD_LABELS:
-                if stripped.startswith(lbl):
-                    label_rows.append((idx, lbl, len(lbl)))
-                    break
+        for lbl in FIELD_LABELS:
+            if stripped.startswith(lbl) and lbl not in label_pos:
+                label_pos[lbl] = idx
+                break
 
-    # ラベル行の上下にある折り返し行をどのラベルに属するか判定
-    # 値の列はだいたい10文字目以降に始まる
-    fields: dict[str, list[str]] = {lbl: [] for lbl in FIELD_LABELS}
-    # 各ラベルの担当行範囲: 前のラベルの直後から次のラベルの前までだが、
-    # 「上の行に折り返し → ラベル行（右空） → 下の行に折り返し」パターンがあるため、
-    # ラベル行に右テキストがない場合は直前の非空行もこのラベルに含める
-    claimed: set[int] = set()
-    for pos, (row_idx, lbl, lbl_len) in enumerate(label_rows):
-        ln = top[row_idx]
-        right = ln[ln.index(lbl) + lbl_len:].strip()
-        if right:
-            fields[lbl].append(right)
-            claimed.add(row_idx)
-        else:
-            # 右が空 → 上下の折り返し行を拾う
-            claimed.add(row_idx)
-            if row_idx > 0 and (row_idx - 1) not in claimed and top[row_idx - 1].strip():
-                fields[lbl].append(top[row_idx - 1].strip())
-                claimed.add(row_idx - 1)
-            if row_idx + 1 < len(top) and (row_idx + 1) not in claimed:
-                # 次のラベル行でなければ拾う
-                next_lbl_idx = label_rows[pos + 1][0] if pos + 1 < len(label_rows) else len(top)
-                if row_idx + 1 < next_lbl_idx and top[row_idx + 1].strip():
-                    fields[lbl].append(top[row_idx + 1].strip())
-                    claimed.add(row_idx + 1)
+    def strip_label(ln: str, lbl: str) -> str:
+        stripped = ln.lstrip()
+        if (len(ln) - len(stripped)) <= 2 and stripped.startswith(lbl):
+            return stripped[len(lbl):].strip()
+        return ln.strip()
 
-    # まだ未割当の継続行（設置目的の3行目など）は直前のラベルに足す
-    for pos, (row_idx, lbl, _) in enumerate(label_rows):
-        next_lbl_idx = label_rows[pos + 1][0] if pos + 1 < len(label_rows) else len(top)
-        for j in range(row_idx + 1, next_lbl_idx):
-            if j in claimed:
-                continue
-            txt = top[j].strip()
-            if txt:
-                fields[lbl].append(txt)
-                claimed.add(j)
+    def slice_between(start_idx: int, end_idx: int, own_lbl: str) -> str:
+        parts = []
+        for j in range(start_idx, end_idx):
+            s = strip_label(top[j], own_lbl)
+            if s:
+                parts.append(s)
+        return "".join(parts).strip()
 
-    return {k: "".join(v).strip() for k, v in fields.items()}
+    # 根拠法令等・設置年月日・種別は常に1行（またはラベル行に値がある）
+    def single_line(lbl: str) -> str:
+        idx = label_pos.get(lbl)
+        return strip_label(top[idx], lbl) if idx is not None else ""
+
+    # 名称: 先頭〜所管課の前（ただし所管課が上折り返しの場合は、名称ラベル行の次まで）
+    # 所管課: 名称ラベルの直後（上折り返し含む）〜根拠法令等の前
+    # 設置目的: 根拠法令等の直後〜設置年月日の前
+    out: dict[str, str] = {lbl: single_line(lbl) for lbl in FIELD_LABELS}
+
+    name_i = label_pos.get("名称")
+    owner_i = label_pos.get("所管課")
+    law_i = label_pos.get("根拠法令等")
+    est_i = label_pos.get("設置年月日")
+
+    if name_i is not None and owner_i is not None and law_i is not None:
+        # 名称と所管課の境界: 名称行の右が空なら name_i + 1 が名称の2行目、そうでなければ name_i までが名称
+        name_right = strip_label(top[name_i], "名称")
+        name_end = min((name_i + 2) if not name_right else (name_i + 1), owner_i)
+        # 根拠法令等が2行折り返し（右が空: 22番・23番）のときは、law_i - 1 が1行目・law_i + 1 が2行目
+        law_right = strip_label(top[law_i], "根拠法令等")
+        law_start = (law_i - 1) if not law_right and law_i - 1 > owner_i else law_i
+        law_end = (law_i + 2) if not law_right else (law_i + 1)
+        out["名称"] = slice_between(0, name_end, "名称")
+        out["所管課"] = slice_between(name_end, law_start, "所管課")
+        if est_i is not None:
+            out["設置目的"] = slice_between(law_end, est_i, "設置目的")
+
+    return out
 
 
 def normalize_fund_name(raw_name: str) -> str:
@@ -150,7 +153,7 @@ def parse_sheet(text: str, page: int, seq: int) -> dict:
     if not raw_name:
         raise ValueError(f"p.{page}: 名称が取れない")
     name = normalize_fund_name(raw_name)
-    owner = re.sub(r"\s*（電話[:：][^）]*）\s*$", "", fields["所管課"]).strip()
+    owner = re.sub(r"\s*[（(]電話[:：][^）)]*[）)]\s*$", "", fields["所管課"]).strip()
     purpose = fields["設置目的"].strip()
     kind_str = fields["種別"].strip()
     kind = "operating" if kind_str == "定額運用基金" else "stock"

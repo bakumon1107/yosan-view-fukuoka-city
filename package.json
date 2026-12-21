@@ -95,7 +95,7 @@
     "d3-scale": "^4.0.2",
     "dagre": "^0.8.5",
     "lucide-react": "^1.45.0",
-    "mcp-handler": "^2.3.0",
+    "mcp-handler": "^2.6.0",
     "next": "15.5.28",
     "re2js": "2.8.6",
     "react": "^18.3.1",

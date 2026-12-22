@@ -209,11 +209,10 @@ function LocalGovContent() {
   );
   // かんたんの図は見方の左2列だけ。スマートフォン（縦・横）のくわしくの図は、選んだ箱の列を真ん中にした3列だけを描く（設計書 4.3）
   const shown = useMemo(() => {
-    // かんたんの3列（一般会計の当初予算・補正後）: スマートフォン（縦・指で操作する横）では、歳入の 1% 未満の款を「その他の収入」にまとめる
-    // （名前が詰まるので）。パソコンの高さの低いウィンドウ（landscapePhone に当たる）は幅があるのでまとめない
-    if (state.status === 'ready' && simple) return simpleDisplay(state.file, view, simpleFirstNow ? SIMPLE_GROUP_BELOW : 0, nationalFundingLabel);
+    // かんたんの3列（当初・補正後・款単位決算）: PC でもスマホでも 1% 未満の細かい歳入の款を「その他の収入」にまとめて見やすくする
+    if (state.status === 'ready' && simple) return simpleDisplay(state.file, view, SIMPLE_GROUP_BELOW, nationalFundingLabel);
     return display && compact ? windowColumns(display) : display;
-  }, [state, simple, view, display, compact, simpleFirstNow, nationalFundingLabel]);
+  }, [state, simple, view, display, compact, nationalFundingLabel]);
   // かんたんの図・一覧で押した箱の扱い: 款のみのデータは下に内訳を開く（sel のみ切替）。通常はくわしくの図でその箱を選ぶ
   const openDetail = (id: string) =>
     kanOnly

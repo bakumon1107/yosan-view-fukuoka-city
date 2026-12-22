@@ -274,6 +274,83 @@ export function windowColumns(display: LocalGraphDisplay, size = 3): LocalGraphD
 export const SIMPLE_DEPTH = 2;
 
 /**
+ * 款単位の一般会計決算（granularity === 'kan'、部局内訳なし）のかんたん 3 列サンキー図:
+ * 歳入の款（収入済額）→ 一般会計 → 歳出の款（支出済額）＋ 歳入歳出差引（黒字）。
+ * 按分や推計は一切行わず、1 円単位の収入済額・支出済額・差引をそのまま結ぶ。
+ */
+function simpleKanSettlementGraph(file: LocalBudgetFile, groupBelow: number): LocalGraph | null {
+  if (file.basis !== 'settlement' || file.granularity !== 'kan' || !file.revenue_by_kan?.length) return null;
+  const revRows = file.revenue_by_kan
+    .filter(r => r.account === 'general' && (r.amount.v ?? 0) > 0)
+    .sort((a, b) => (b.amount.v ?? 0) - (a.amount.v ?? 0));
+  const expRows = file.rows
+    .filter(r => r.account === 'general' && r.side === 'expense' && (r.amount.v ?? 0) > 0)
+    .sort((a, b) => (b.amount.v ?? 0) - (a.amount.v ?? 0));
+  if (revRows.length === 0 || expRows.length === 0) return null;
+
+  const revTotal = revRows.reduce((s, r) => s + (r.amount.v ?? 0), 0);
+  const expTotal = expRows.reduce((s, r) => s + (r.amount.v ?? 0), 0);
+  const hubVal = Math.max(revTotal, expTotal);
+  const hubId = 'account:general';
+  const nodes: LocalGraph['nodes'] = [];
+  const edges: LocalGraph['edges'] = [];
+
+  const threshold = groupBelow > 0 ? revTotal * groupBelow : 0;
+  let otherRev = 0;
+  for (const r of revRows) {
+    const v = r.amount.v ?? 0;
+    if (threshold > 0 && v < threshold) {
+      otherRev += v;
+      continue;
+    }
+    const id = `revenue:${r.kan.name}`;
+    nodes.push({ id, col: 'revenue', name: r.kan.name, value: v });
+    edges.push({ source: id, target: hubId, value: v });
+  }
+  if (otherRev > 0) {
+    const id = 'revenue:その他の収入';
+    nodes.push({ id, col: 'revenue', name: 'その他の収入', value: otherRev });
+    edges.push({ source: id, target: hubId, value: otherRev });
+  }
+  if (expTotal > revTotal) {
+    const id = 'revenue:歳入不足差引';
+    const diff = expTotal - revTotal;
+    nodes.push({ id, col: 'revenue', name: '歳入歳出差引（不足）', value: diff });
+    edges.push({ source: id, target: hubId, value: diff });
+  }
+
+  nodes.push({ id: hubId, col: 'account', name: '一般会計', value: hubVal });
+
+  for (const r of expRows) {
+    const v = r.amount.v ?? 0;
+    const id = `kan:general:expense:${r.kan.no}`;
+    nodes.push({ id, col: 'kan', name: r.kan.name, value: v });
+    edges.push({ source: hubId, target: id, value: v });
+  }
+  if (revTotal > expTotal) {
+    const id = 'kan:general:surplus';
+    const surplus = revTotal - expTotal;
+    nodes.push({ id, col: 'kan', name: '歳入歳出差引（黒字）', value: surplus });
+    edges.push({ source: hubId, target: id, value: surplus });
+  }
+
+  return {
+    schema_version: file.schema_version,
+    gov_id: file.gov_id,
+    year: file.year,
+    basis: 'settlement',
+    columns: [
+      { key: 'revenue', label: '歳入の款（収入済額）' },
+      { key: 'account', label: '一般会計' },
+      { key: 'kan', label: '歳出の款（支出済額）・差引' },
+    ],
+    nodes,
+    edges,
+    totals: { gross: expTotal },
+  };
+}
+
+/**
  * かんたんの図（設計: スマートフォンのサンキー図と簡易表示 2.3 案A）。見方の左の2列だけの、絞り込まない全体のグラフ。
  * 箱・帯の額はくわしくの図と同じ（推計しない）。選択はなく、箱を押すとくわしくの図でその箱を選ぶ（page.tsx）
  */
@@ -287,6 +364,8 @@ export function simpleDisplay(
   // 一般会計の予算で歳入の款 → 財源の帯（当初は general_fund.flows、補正後は composed.flows）があれば、歳入の款 → 財源 → 歳出の款の
   // 3列にし、財源の色で塗る（設計: かんたんの図に歳入から財源への振り分けを足す設計・かんたんの図を補正後に広げる設計）。ほかは今の2列
   if (view === 'general') {
+    const kanSettle = simpleKanSettlementGraph(file, groupBelow);
+    if (kanSettle) return { graph: kanSettle, ...empty };
     // 歳入の款の箱の ※ は、押すと開く全会計の見方の歳入の款の箱と同じにする
     const revenueFlags = new Map(fullGraph(file, 'all', 1, nationalFundingLabel).nodes.map(n => [n.id, n.flags]));
     const flow = simpleFundingFlow(file, fullGraph(file, view, SIMPLE_DEPTH, nationalFundingLabel), groupBelow, revenueFlags);

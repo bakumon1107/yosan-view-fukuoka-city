@@ -541,7 +541,6 @@ function LocalGovContent() {
         {/* 選択中の表示と、選択の解除（全部の流れを見る）を常に出す */}
         {partial && <PartialNotice govId={gov} year={file.year} basis={file.basis} />}
 
-        {!(file.basis === 'settlement' && kanOnly && view === 'general') && (
         <div className="mb-2 flex min-h-8 flex-wrap items-center gap-2 text-sm">
           {simple ? (
             kanOnly && breakdown ? (
@@ -632,45 +631,38 @@ function LocalGovContent() {
             </span>
           )}
         </div>
-        )}
 
-        {file.basis === 'settlement' && kanOnly && view === 'general' ? (
-          <SettlementKanOverview file={file} view="general" />
+        <div className="overflow-x-auto rounded-2xl bg-card p-2 shadow-soft">
+          {shown && (
+            <LocalSankeyChart
+              display={shown}
+              size={isNarrow ? 'narrow' : landscapePhone ? 'medium' : 'wide'}
+              simple={simple}
+              deltas={deltas}
+              // かんたんの図で押したら、くわしくの図でその箱を選ぶ
+              onSelect={id => (simple ? openDetail(id) : setQuery({ sel: id === selectedId ? null : id }))}
+            />
+          )}
+        </div>
+
+        {file.basis === 'settlement' && kanOnly && (view === 'general' || view === 'all') ? (
+          <div className="mt-3">
+            <SettlementKanOverview file={file} view={view} />
+          </div>
         ) : (
-          <>
-            <div className="overflow-x-auto rounded-2xl bg-card p-2 shadow-soft">
-              {shown && (
-                <LocalSankeyChart
-                  display={shown}
-                  size={isNarrow ? 'narrow' : landscapePhone ? 'medium' : 'wide'}
-                  simple={simple}
-                  deltas={deltas}
-                  // かんたんの図で押したら、くわしくの図でその箱を選ぶ
-                  onSelect={id => (simple ? openDetail(id) : setQuery({ sel: id === selectedId ? null : id }))}
-                />
-              )}
+          simple &&
+          shown && (
+            <div className="mt-3">
+              <SimpleRanking
+                graph={shown.graph}
+                deltas={deltas}
+                previous={previous}
+                previousOnlyIn={previous ? id => previousOnlyKanIn(file, id) : undefined}
+                note={kanOnly ? '名前を押すと、財源の内訳を表で見られます。' : undefined}
+                onSelect={openDetail}
+              />
             </div>
-
-            {file.basis === 'settlement' && kanOnly && view === 'all' ? (
-              <div className="mt-3">
-                <SettlementKanOverview file={file} view="all" />
-              </div>
-            ) : (
-              simple &&
-              shown && (
-                <div className="mt-3">
-                  <SimpleRanking
-                    graph={shown.graph}
-                    deltas={deltas}
-                    previous={previous}
-                    previousOnlyIn={previous ? id => previousOnlyKanIn(file, id) : undefined}
-                    note={kanOnly ? '名前を押すと、財源の内訳を表で見られます。' : undefined}
-                    onSelect={openDetail}
-                  />
-                </div>
-              )
-            )}
-          </>
+          )
         )}
 
         {/* 補正後: 当初からの増減の表（図の下に折りたたみ。歳出・歳入。2026-11-27 ユーザー決定） */}

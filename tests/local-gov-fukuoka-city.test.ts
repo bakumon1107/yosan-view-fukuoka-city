@@ -205,6 +205,11 @@ test('福岡市の R7 決算データ（14会計・1円単位）が検証を通�
 
   const gGen = simpleDisplay(file, 'general', 0, '国県支出金');
   assert.equal(gGen.graph.totals.gross, 1_134_940_721_760);
+  assert.deepEqual(
+    gGen.graph.columns.map(c => c.key),
+    ['revenue', 'account', 'kan']
+  );
+  assert.equal(gGen.graph.nodes.find(n => n.id === 'kan:general:surplus')?.value, 18_336_024_569);
   const gAll = simpleDisplay(file, 'all', 0, '国県支出金');
   assert.equal(gAll.graph.totals.gross, 1_788_782_842_669);
 

@@ -72,7 +72,8 @@
       "label": "事務事業分析（R7）",
       "description": "福岡市の令和7年度 277 事業のKPI達成度・予算増減・効率分析（mirai-gikai）",
       "url": "https://mirai-gikai-fukuoka-city-web-6wib.vercel.app/jimu-jigyo/r7",
-      "bureau_param": "bureau"
+      "bureau_param": "bureau",
+      "projects_file": "evaluation-projects.json"
     }
   },
   "sources": [

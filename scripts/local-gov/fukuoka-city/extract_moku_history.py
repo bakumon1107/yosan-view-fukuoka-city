@@ -94,6 +94,21 @@ def _record_rows(entries: dict, year: int, rows: list[dict]) -> None:
             items_map = ent.setdefault("items", {})
             item_years = items_map.setdefault(it["name"], {})
             item_years[yk] = item_years.get(yk, 0) + iv
+        # 節・細節（18. 負担金、補助及び交付金 などの個別内訳を含む）の推移を名前で名寄せして記録する
+        for s in r.get("setsu") or []:
+            sv = s["amount"]["v"]
+            if sv is None:
+                continue
+            setsu_map = ent.setdefault("setsu", {})
+            s_ent = setsu_map.setdefault(s["name"], {"years": {}})
+            s_ent["years"][yk] = s_ent["years"].get(yk, 0) + sv
+            for sb in s.get("sub") or []:
+                sbv = sb["amount"]["v"]
+                if sbv is None:
+                    continue
+                sub_map = s_ent.setdefault("sub", {})
+                sb_years = sub_map.setdefault(sb["name"], {})
+                sb_years[yk] = sb_years.get(yk, 0) + sbv
 
 
 def _verify_general_year(pdf_path: str, cfg: dict) -> list[dict]:
@@ -158,6 +173,8 @@ def export_moku_history(history_pdf_dir: str, out_dir: str) -> None:
     for ent in entries.values():
         if "items" in ent and not ent["items"]:
             del ent["items"]
+        if "setsu" in ent and not ent["setsu"]:
+            del ent["setsu"]
 
     history_file = {
         "schema_version": 1,

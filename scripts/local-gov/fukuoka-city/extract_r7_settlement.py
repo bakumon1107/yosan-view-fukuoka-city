@@ -78,7 +78,7 @@ def _data_lines(text: str, min_tokens: int) -> list[str]:
             continue
         if re.match(r"^[－-]\s*\d+\s*[－-]$", s):
             continue
-        if any(k in s for k in ("第２表", "第５表", "単位：円", "構成比", "予算現額", "調定額", "繰越明許費", "金額", "会計区分", "入済額")):
+        if any(k in s for k in ("第２表", "第５表", "第６表", "第７表", "単位：円", "構成比", "予算現額", "調定額", "繰越明許費", "金額", "会計区分", "入済額", "対前年度", "７年度")):
             continue
         toks = NUM_OR_DASH_RE.findall(parse_util.normalize_text(s))
         if len(toks) >= min_tokens:
@@ -262,10 +262,147 @@ def parse_table5_expense(pdf_path: str) -> tuple[list[dict], tuple[int, int, int
     return rows, gen_total, sp_total
 
 
+def parse_table6_expense_prev(pdf_path: str) -> tuple[dict[tuple[str, str], tuple[int, int]], tuple[int, int], tuple[int, int]]:
+    """第6表（p.102）から一般会計16款＋特別会計13会計の R7・R6 支出済額（1円単位）を抽出・検算する。"""
+    lines = _data_lines(pdftotext_page(pdf_path, 102), 3)
+    special_by_label = {lbl: (aid, aname) for lbl, aid, aname in SPECIAL_MAP}
+    out: dict[tuple[str, str], tuple[int, int]] = {}
+    gen_total = None
+    sp_total = None
+    grand_total = None
+    mode = "init"
+
+    for raw in lines:
+        norm = parse_util.normalize_text(raw)
+        toks = NUM_OR_DASH_RE.findall(norm)
+        label = re.sub(r"\s+", "", norm[: norm.index(toks[0])])
+        r7, r6 = parse_yen_token(toks[-3]), parse_yen_token(toks[-2])
+
+        if label.startswith("一般会計"):
+            gen_total = (r7, r6)
+            mode = "general"
+            continue
+        if label == "特別会計":
+            sp_total = (r7, r6)
+            mode = "special"
+            continue
+        if label == "合計":
+            grand_total = (r7, r6)
+            continue
+
+        if mode == "general":
+            out[("general", label)] = (r7, r6)
+        elif mode == "special":
+            if r7 == 0 and r6 == 0:
+                continue  # 廃止済み（集落排水事業など）
+            if label not in special_by_label:
+                raise ValueError(f"第6表 未知の特別会計: {label!r}")
+            aid, aname = special_by_label[label]
+            out[(aid, aname)] = (r7, r6)
+
+    assert gen_total is not None and sp_total is not None and grand_total is not None
+    for idx, ylbl in ((0, "R7"), (1, "R6")):
+        g_sum = sum(v[idx] for (a, _), v in out.items() if a == "general")
+        s_sum = sum(v[idx] for (a, _), v in out.items() if a != "general")
+        if g_sum != gen_total[idx]:
+            raise ValueError(f"第6表 一般会計 {ylbl} 縦計不一致: {g_sum:,} != {gen_total[idx]:,}")
+        if s_sum != sp_total[idx]:
+            raise ValueError(f"第6表 特別会計 {ylbl} 縦計不一致: {s_sum:,} != {sp_total[idx]:,}")
+        if g_sum + s_sum != grand_total[idx]:
+            raise ValueError(f"第6表 合計 {ylbl} 不一致: {g_sum + s_sum:,} != {grand_total[idx]:,}")
+    return out, gen_total, sp_total
+
+
+def parse_table7_setsu(pdf_path: str, exp_gen_spent: int, exp_sp_spent: int) -> list[dict]:
+    """第7表（p.104-105）から一般会計・特別会計の歳出節別決算（1円単位）を抽出・検算する。"""
+    t7_tok = re.compile(r"(?:△\s*[\d,]+(?:\.\d+)?|[\d,]+(?:\.\d+)?|[－-]|皆減|皆増|著増)")
+    left_lines = _data_lines(pdftotext_page(pdf_path, 104), 6)
+    right_lines = _data_lines(pdftotext_page(pdf_path, 105), 10)
+    if len(left_lines) != len(right_lines):
+        raise ValueError(f"第7表の左右ページ行数が不一致: left={len(left_lines)} vs right={len(right_lines)}")
+
+    out: list[dict] = []
+    gen_r7_sum = 0
+    sp_r7_sum = 0
+    saw_total = False
+
+    for lraw, rraw in zip(left_lines, right_lines):
+        lnorm = parse_util.normalize_text(lraw)
+        rnorm = parse_util.normalize_text(rraw)
+        ltoks = t7_tok.findall(lnorm)
+        rtoks = t7_tok.findall(rnorm)
+        m_head = re.match(r"^\s*(?:(\d+)\s+)?([^\d－-]+)", lnorm)
+        if not m_head:
+            raise ValueError(f"第7表 見出しが取れない: {lnorm!r}")
+        no_str, raw_name = m_head.group(1), re.sub(r"\s+", "", m_head.group(2))
+        if raw_name == "合計":
+            g_tot = parse_yen_token(ltoks[-6])
+            s_tot = parse_yen_token(rtoks[3])
+            all_tot = parse_yen_token(rtoks[12])
+            if g_tot != exp_gen_spent or s_tot != exp_sp_spent or g_tot + s_tot != all_tot:
+                raise ValueError(f"第7表 合計行不一致: gen={g_tot:,} sp={s_tot:,} all={all_tot:,}")
+            saw_total = True
+            continue
+
+        if not no_str:
+            raise ValueError(f"第7表 節番号が取れない: {lnorm!r}")
+        no = int(no_str)
+        name = raw_name
+        gen_r7, gen_r6 = parse_yen_token(ltoks[-6]), parse_yen_token(ltoks[-5])
+        # 右ページ: 一般対前年度(3) + 特別R7,R6,R5(3) + 特別構成比(3) + 特別対前年度(3) + 合計R7,R6,R5(3) + ...
+        sp_r7, sp_r6 = parse_yen_token(rtoks[3]), parse_yen_token(rtoks[4])
+        tot_r7, tot_r6 = parse_yen_token(rtoks[12]), parse_yen_token(rtoks[13])
+        if gen_r7 + sp_r7 != tot_r7 or gen_r6 + sp_r6 != tot_r6:
+            raise ValueError(f"第7表 節{no} {name}: 一般+特別 != 合計 (R7: {gen_r7}+{sp_r7}!={tot_r7}, R6: {gen_r6}+{sp_r6}!={tot_r6})")
+
+        gen_r7_sum += gen_r7
+        sp_r7_sum += sp_r7
+        if gen_r7 > 0 or gen_r6 > 0:
+            out.append({
+                "scope": "general",
+                "no": no,
+                "name": name,
+                "amount": {"v": gen_r7, "src": "text"},
+                "previous": {"v": gen_r6, "src": "text"},
+                "pages": [{"source": SOURCE_ID, "page": 104}],
+            })
+        if sp_r7 > 0 or sp_r6 > 0:
+            out.append({
+                "scope": "special",
+                "no": no,
+                "name": name,
+                "amount": {"v": sp_r7, "src": "text"},
+                "previous": {"v": sp_r6, "src": "text"},
+                "pages": [{"source": SOURCE_ID, "page": 105}],
+            })
+
+    if not saw_total:
+        raise ValueError("第7表の合計行が見つからない")
+    if gen_r7_sum != exp_gen_spent:
+        raise ValueError(f"第7表 一般会計 縦計不一致: {gen_r7_sum:,} != {exp_gen_spent:,}")
+    if sp_r7_sum != exp_sp_spent:
+        raise ValueError(f"第7表 特別会計 縦計不一致: {sp_r7_sum:,} != {exp_sp_spent:,}")
+    return out
+
+
 def export_r7_settlement(pdf_dir: str, out_dir: str) -> None:
     pdf_path = os.path.join(pdf_dir, PDF_NAME)
     rev_by_kan, rev_gen, rev_sp = parse_table2_revenue(pdf_path)
     exp_rows, exp_gen, exp_sp = parse_table5_expense(pdf_path)
+    prev_map, t6_gen, t6_sp = parse_table6_expense_prev(pdf_path)
+    setsu_rows = parse_table7_setsu(pdf_path, exp_gen[1], exp_sp[1])
+
+    # 第6表（前年度比較表）を全29行へ結合し、R7額の一致を1円単位で検証
+    for r in exp_rows:
+        key = (r["account"], r["kan"]["name"])
+        if key not in prev_map:
+            if r["amount"]["v"] == 0:
+                continue  # 予備費など支出済0円の款は第6表に載らない
+            raise ValueError(f"第6表に対応する行がない: {key}")
+        r7, r6 = prev_map[key]
+        if r7 != r["amount"]["v"]:
+            raise ValueError(f"第5表と第6表の R7 支出済額が不一致 {key}: {r['amount']['v']:,} != {r7:,}")
+        r["previous"] = {"v": r6, "src": "text"}
 
     # 予算現額の歳入・歳出一致検算（一般会計・特別会計それぞれ）
     if rev_gen[0] != exp_gen[0] or rev_sp[0] != exp_sp[0]:
@@ -286,6 +423,7 @@ def export_r7_settlement(pdf_dir: str, out_dir: str) -> None:
         "accounts": accounts,
         "rows": exp_rows,
         "revenue_by_kan": rev_by_kan,
+        "settlement_by_setsu": setsu_rows,
         "checks": {
             "rows": len(exp_rows),
             "all_ok": len(exp_rows),
@@ -296,6 +434,8 @@ def export_r7_settlement(pdf_dir: str, out_dir: str) -> None:
             "external": {
                 "審査意見書_第5表_歳出": f"一般会計16款（支出済 {exp_gen[1]:,} 円）・特別会計13会計（支出済 {exp_sp[1]:,} 円）1円単位で縦横一致",
                 "審査意見書_第2表_歳入": f"一般会計26款（収入済 {rev_gen[2]:,} 円）・特別会計13会計（収入済 {rev_sp[2]:,} 円）1円単位で縦横一致",
+                "審査意見書_第6表_前年度比較": f"R6支出済額（一般 {t6_gen[1]:,} 円・特別 {t6_sp[1]:,} 円）と全29行1円単位一致",
+                "審査意見書_第7表_歳出節別": f"一般会計・特別会計の節別合計（{len(setsu_rows)} 行）が支出済額と1円単位一致",
             },
         },
     }

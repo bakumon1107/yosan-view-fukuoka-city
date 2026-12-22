@@ -45,6 +45,8 @@ def _summarize_budget(path: str) -> dict:
     if "revenue_by_kan" in d:
         summary["revenue_by_kan"] = len(d["revenue_by_kan"])
         summary["revenue_collected"] = sum(r["amount"]["v"] for r in d["revenue_by_kan"] if r["amount"]["v"] is not None)
+    if "settlement_by_setsu" in d:
+        summary["settlement_by_setsu"] = len(d["settlement_by_setsu"])
     return summary
 
 

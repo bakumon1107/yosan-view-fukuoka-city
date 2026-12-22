@@ -113,7 +113,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 1806930306,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/2",
@@ -149,7 +153,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 79422998782,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/3",
@@ -185,7 +193,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 157243513355,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/4",
@@ -221,7 +233,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 272282427570,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/5",
@@ -257,7 +273,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 31213624617,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/6",
@@ -293,7 +313,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 6806667696,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/7",
@@ -329,7 +353,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 191671026412,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/8",
@@ -365,7 +393,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 42523242922,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/9",
@@ -401,7 +433,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 49339962237,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/10",
@@ -437,7 +473,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 10693216668,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/11",
@@ -473,7 +513,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 15813174030,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/12",
@@ -509,7 +553,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 156333736929,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/13",
@@ -545,7 +593,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 360038393,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/14",
@@ -581,7 +633,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 93189134586,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/15",
@@ -617,7 +673,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 80898321,
+        "src": "text"
+      }
     },
     {
       "id": "general/expense/16",
@@ -689,7 +749,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 24647132738,
+        "src": "text"
+      }
     },
     {
       "id": "special:kokumin-kenko-hoken/expense/1",
@@ -725,7 +789,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 143508288062,
+        "src": "text"
+      }
     },
     {
       "id": "special:kaigo-hoken/expense/1",
@@ -761,7 +829,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 124310126134,
+        "src": "text"
+      }
     },
     {
       "id": "special:boshi-fushi-kafu-fukushi-shikin/expense/1",
@@ -797,7 +869,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 810333247,
+        "src": "text"
+      }
     },
     {
       "id": "special:kigyo-seicho-shien/expense/1",
@@ -833,7 +909,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 1073063500,
+        "src": "text"
+      }
     },
     {
       "id": "special:chuo-oroshiuri-shijo/expense/1",
@@ -869,7 +949,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 6664005111,
+        "src": "text"
+      }
     },
     {
       "id": "special:kowan-seibi/expense/1",
@@ -905,7 +989,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 27092815733,
+        "src": "text"
+      }
     },
     {
       "id": "special:shiei-tosen/expense/1",
@@ -941,7 +1029,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 1519234597,
+        "src": "text"
+      }
     },
     {
       "id": "special:kashii-kukaku-seiri/expense/1",
@@ -977,7 +1069,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 775806012,
+        "src": "text"
+      }
     },
     {
       "id": "special:kaizuka-kukaku-seiri/expense/1",
@@ -1013,7 +1109,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 1523995636,
+        "src": "text"
+      }
     },
     {
       "id": "special:zaisanku/expense/1",
@@ -1049,7 +1149,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 177296813,
+        "src": "text"
+      }
     },
     {
       "id": "special:byoin-kiko-shisai-kanri/expense/1",
@@ -1085,7 +1189,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 834178940,
+        "src": "text"
+      }
     },
     {
       "id": "special:shisai-kanri/expense/1",
@@ -1121,7 +1229,11 @@
           "source": "r7-kessan-shinsa",
           "page": 101
         }
-      ]
+      ],
+      "previous": {
+        "v": 383993645939,
+        "src": "text"
+      }
     }
   ],
   "revenue_by_kan": [
@@ -2608,6 +2720,939 @@
       ]
     }
   ],
+  "settlement_by_setsu": [
+    {
+      "scope": "general",
+      "no": 1,
+      "name": "報酬",
+      "amount": {
+        "v": 11330861629,
+        "src": "text"
+      },
+      "previous": {
+        "v": 9621571400,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 1,
+      "name": "報酬",
+      "amount": {
+        "v": 684044488,
+        "src": "text"
+      },
+      "previous": {
+        "v": 638179052,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 2,
+      "name": "給料",
+      "amount": {
+        "v": 72704208354,
+        "src": "text"
+      },
+      "previous": {
+        "v": 68458589878,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 2,
+      "name": "給料",
+      "amount": {
+        "v": 2331977328,
+        "src": "text"
+      },
+      "previous": {
+        "v": 2222074226,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 3,
+      "name": "職員手当等",
+      "amount": {
+        "v": 59741203653,
+        "src": "text"
+      },
+      "previous": {
+        "v": 61301425139,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 3,
+      "name": "職員手当等",
+      "amount": {
+        "v": 1896962884,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1798857432,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 4,
+      "name": "共済費",
+      "amount": {
+        "v": 28366092716,
+        "src": "text"
+      },
+      "previous": {
+        "v": 26135402260,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 4,
+      "name": "共済費",
+      "amount": {
+        "v": 1010986290,
+        "src": "text"
+      },
+      "previous": {
+        "v": 963028288,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 5,
+      "name": "災害補償費",
+      "amount": {
+        "v": 12720350,
+        "src": "text"
+      },
+      "previous": {
+        "v": 11827801,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 7,
+      "name": "報償費",
+      "amount": {
+        "v": 2780349976,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1840061466,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 7,
+      "name": "報償費",
+      "amount": {
+        "v": 40541635,
+        "src": "text"
+      },
+      "previous": {
+        "v": 38937350,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 8,
+      "name": "旅費",
+      "amount": {
+        "v": 1303842836,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1192446038,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 8,
+      "name": "旅費",
+      "amount": {
+        "v": 45802253,
+        "src": "text"
+      },
+      "previous": {
+        "v": 46100852,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 9,
+      "name": "交際費",
+      "amount": {
+        "v": 5809409,
+        "src": "text"
+      },
+      "previous": {
+        "v": 6635053,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 10,
+      "name": "需用費",
+      "amount": {
+        "v": 21532125318,
+        "src": "text"
+      },
+      "previous": {
+        "v": 20756544164,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 10,
+      "name": "需用費",
+      "amount": {
+        "v": 1432209983,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1409418322,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 11,
+      "name": "役務費",
+      "amount": {
+        "v": 4842921870,
+        "src": "text"
+      },
+      "previous": {
+        "v": 4625817891,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 11,
+      "name": "役務費",
+      "amount": {
+        "v": 1165901150,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1269592083,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 12,
+      "name": "委託料",
+      "amount": {
+        "v": 113479155818,
+        "src": "text"
+      },
+      "previous": {
+        "v": 105665037842,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 12,
+      "name": "委託料",
+      "amount": {
+        "v": 6833457405,
+        "src": "text"
+      },
+      "previous": {
+        "v": 6913098425,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 13,
+      "name": "使用料及び賃借料",
+      "amount": {
+        "v": 12483791452,
+        "src": "text"
+      },
+      "previous": {
+        "v": 10931336586,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 13,
+      "name": "使用料及び賃借料",
+      "amount": {
+        "v": 242032211,
+        "src": "text"
+      },
+      "previous": {
+        "v": 250176462,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 14,
+      "name": "工事請負費",
+      "amount": {
+        "v": 63649304570,
+        "src": "text"
+      },
+      "previous": {
+        "v": 56052109797,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 14,
+      "name": "工事請負費",
+      "amount": {
+        "v": 7128587672,
+        "src": "text"
+      },
+      "previous": {
+        "v": 5024486226,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 15,
+      "name": "原材料費",
+      "amount": {
+        "v": 395613979,
+        "src": "text"
+      },
+      "previous": {
+        "v": 321537221,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 15,
+      "name": "原材料費",
+      "amount": {
+        "v": 1502545,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1586035,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 16,
+      "name": "公有財産購入費",
+      "amount": {
+        "v": 10953887403,
+        "src": "text"
+      },
+      "previous": {
+        "v": 17744764748,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 17,
+      "name": "備品購入費",
+      "amount": {
+        "v": 2103370307,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1585549701,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 17,
+      "name": "備品購入費",
+      "amount": {
+        "v": 4658367,
+        "src": "text"
+      },
+      "previous": {
+        "v": 8445522,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 18,
+      "name": "負担金、補助及び交付金",
+      "amount": {
+        "v": 75766598382,
+        "src": "text"
+      },
+      "previous": {
+        "v": 70732431068,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 18,
+      "name": "負担金、補助及び交付金",
+      "amount": {
+        "v": 287062669654,
+        "src": "text"
+      },
+      "previous": {
+        "v": 283700322360,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 19,
+      "name": "扶助費",
+      "amount": {
+        "v": 310306259787,
+        "src": "text"
+      },
+      "previous": {
+        "v": 298598268733,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 19,
+      "name": "扶助費",
+      "amount": {
+        "v": 344257132,
+        "src": "text"
+      },
+      "previous": {
+        "v": 313978441,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 20,
+      "name": "貸付金",
+      "amount": {
+        "v": 173229977289,
+        "src": "text"
+      },
+      "previous": {
+        "v": 174915285214,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 20,
+      "name": "貸付金",
+      "amount": {
+        "v": 167264800,
+        "src": "text"
+      },
+      "previous": {
+        "v": 165042600,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 21,
+      "name": "補償、補填及び賠償金",
+      "amount": {
+        "v": 2397539492,
+        "src": "text"
+      },
+      "previous": {
+        "v": 2885674484,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 21,
+      "name": "補償、補填及び賠償金",
+      "amount": {
+        "v": 105523523,
+        "src": "text"
+      },
+      "previous": {
+        "v": 195907781,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 22,
+      "name": "償還金、利子及び割引料",
+      "amount": {
+        "v": 3572723470,
+        "src": "text"
+      },
+      "previous": {
+        "v": 4243151673,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 22,
+      "name": "償還金、利子及び割引料",
+      "amount": {
+        "v": 182052363641,
+        "src": "text"
+      },
+      "previous": {
+        "v": 218119046468,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 23,
+      "name": "投資及び出資金",
+      "amount": {
+        "v": 4839678846,
+        "src": "text"
+      },
+      "previous": {
+        "v": 3942721979,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 23,
+      "name": "投資及び出資金",
+      "amount": {
+        "v": 0,
+        "src": "text"
+      },
+      "previous": {
+        "v": 500000000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 24,
+      "name": "積立金",
+      "amount": {
+        "v": 17577669990,
+        "src": "text"
+      },
+      "previous": {
+        "v": 21984388677,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 24,
+      "name": "積立金",
+      "amount": {
+        "v": 60787487115,
+        "src": "text"
+      },
+      "previous": {
+        "v": 60400580836,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 25,
+      "name": "寄附金",
+      "amount": {
+        "v": 5880000,
+        "src": "text"
+      },
+      "previous": {
+        "v": 1694000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 25,
+      "name": "寄附金",
+      "amount": {
+        "v": 137010,
+        "src": "text"
+      },
+      "previous": {
+        "v": 388394,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 26,
+      "name": "公課費",
+      "amount": {
+        "v": 10793800,
+        "src": "text"
+      },
+      "previous": {
+        "v": 9978300,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 26,
+      "name": "公課費",
+      "amount": {
+        "v": 130127300,
+        "src": "text"
+      },
+      "previous": {
+        "v": 198055000,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "scope": "general",
+      "no": 27,
+      "name": "繰出金",
+      "amount": {
+        "v": 141548341064,
+        "src": "text"
+      },
+      "previous": {
+        "v": 145216341711,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 104
+        }
+      ]
+    },
+    {
+      "scope": "special",
+      "no": 27,
+      "name": "繰出金",
+      "amount": {
+        "v": 100373626523,
+        "src": "text"
+      },
+      "previous": {
+        "v": 132752620307,
+        "src": "text"
+      },
+      "pages": [
+        {
+          "source": "r7-kessan-shinsa",
+          "page": 105
+        }
+      ]
+    }
+  ],
   "checks": {
     "rows": 29,
     "all_ok": 29,
@@ -2617,7 +3662,9 @@
     },
     "external": {
       "審査意見書_第5表_歳出": "一般会計16款（支出済 1,134,940,721,760 円）・特別会計13会計（支出済 653,842,120,909 円）1円単位で縦横一致",
-      "審査意見書_第2表_歳入": "一般会計26款（収入済 1,153,276,746,329 円）・特別会計13会計（収入済 659,274,748,659 円）1円単位で縦横一致"
+      "審査意見書_第2表_歳入": "一般会計26款（収入済 1,153,276,746,329 円）・特別会計13会計（収入済 659,274,748,659 円）1円単位で縦横一致",
+      "審査意見書_第6表_前年度比較": "R6支出済額（一般 1,108,780,592,824 円・特別 716,929,922,462 円）と全29行1円単位一致",
+      "審査意見書_第7表_歳出節別": "一般会計・特別会計の節別合計（49 行）が支出済額と1円単位一致"
     }
   }
 }

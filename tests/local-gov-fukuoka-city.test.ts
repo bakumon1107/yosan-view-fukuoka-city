@@ -243,3 +243,18 @@ test('福岡市の目・事項 過去推移データ（R5〜R8・4年分）が�
   assert.equal(sumExp('2025'), 1_112_830_000_000);
   assert.equal(sumExp('2026'), 1_131_811_000_000);
 });
+
+test('福岡市の事務事業評価一覧（R7・277事業・12局）が有効な個別詳細URLを持つ', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  assert.equal(index.external_links?.evaluation?.projects_file, 'evaluation-projects.json');
+  const data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'evaluation-projects.json'), 'utf-8')) as {
+    projects: { name: string; bureau: string; url: string }[];
+  };
+  assert.equal(data.projects.length, 277);
+  const bureaus = new Set(data.projects.map(p => p.bureau));
+  assert.equal(bureaus.size, 12);
+  for (const p of data.projects) {
+    assert.ok(p.name.length > 0);
+    assert.ok(p.url.startsWith('https://mirai-gikai-fukuoka-city-web-6wib.vercel.app/jimu-jigyo/r7/'));
+  }
+});

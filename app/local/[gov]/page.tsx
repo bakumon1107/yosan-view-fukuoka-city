@@ -16,6 +16,7 @@ import { SidePanelChrome } from '@/client/components/SidePanelChrome';
 import { SIDE_PANEL_WIDTH_MAX, SIDE_PANEL_WIDTH_MIN, useSidePanel } from '@/client/hooks/useSidePanel';
 import { type BasisChoice, pickDataset, supplementDatasets, useLocalBudget, yearFromQuery } from '@/client/hooks/useLocalBudget';
 import { useLocalMokuHistory } from '@/client/hooks/useLocalMokuHistory';
+import { useLocalEvaluationProjects } from '@/client/hooks/useLocalEvaluationProjects';
 import type { Basis } from '@/types/local-gov';
 import { useIsLandscapePhone, useIsNarrow, useMediaQuery } from '@/client/hooks/useMediaQuery';
 import { LocalSankeyChart } from '@/client/components/local-gov/LocalSankeyChart';
@@ -98,6 +99,7 @@ function LocalGovContent() {
   const year = yearFromQuery(searchParams.get('year'));
   const state = useLocalBudget(gov, year, basis);
   const mokuHistory = useLocalMokuHistory(gov, state.status === 'ready' ? state.index : null);
+  const evaluationProjects = useLocalEvaluationProjects(gov, state.status === 'ready' ? state.index : null);
   // 款までしかないデータ（段階1〜4の総括表ベース）は「かんたん」固定で、箱・一覧を押すと下に内訳の表を開く（設計: 段階1 5章）
   const kanOnly = state.status === 'ready' && state.file.granularity === 'kan';
   const nationalFundingLabel = state.status === 'ready' && state.index.gov.kind === 'municipality' ? '国県支出金' : '国庫支出金';
@@ -760,7 +762,14 @@ function LocalGovContent() {
             className="mt-3 scroll-mt-24 rounded-2xl bg-card shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-accent"
           >
             {row ? (
-              <LocalDetailPanel row={row} index={index} accountName={accountName} layout="below" history={mokuHistory} />
+              <LocalDetailPanel
+                row={row}
+                index={index}
+                accountName={accountName}
+                layout="below"
+                history={mokuHistory}
+                evaluationProjects={evaluationProjects}
+              />
             ) : (
               <div className="max-w-2xl">
                 {fund && <GeneralFundPanel fund={fund} aboutHref={aboutHref('#funding')} />}
@@ -792,7 +801,13 @@ function LocalGovContent() {
           {/* シートの枠は中身を切り取るだけなので、ここで高さを決めてスクロールさせる（説明欄の事項が多い目で下が切れていた） */}
           <div ref={sheetRef} tabIndex={-1} className="h-full overflow-y-auto overscroll-contain focus:outline-none">
             {row ? (
-              <LocalDetailPanel row={row} index={index} accountName={accountName} history={mokuHistory} />
+              <LocalDetailPanel
+                row={row}
+                index={index}
+                accountName={accountName}
+                history={mokuHistory}
+                evaluationProjects={evaluationProjects}
+              />
             ) : (
               <>
                 {fund && <GeneralFundPanel fund={fund} aboutHref={aboutHref('#funding')} />}

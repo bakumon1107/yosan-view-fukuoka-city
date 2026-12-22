@@ -4,7 +4,18 @@
  * 選んだ目の詳細（表示専用）。本年度・前年度・増減、財源内訳、説明欄の事項、節、出典（PDF のページ）、値・名前の出典の印。
  * 設計: docs/local-gov/tasks/20261106_1327_地方版サンキー図の画面とグラフの設計.md 4.2・4.4
  */
-import type { LocalGovIndex, LocalMokuHistoryFile, MokuRow, NameSource, Value, Yen } from '@/types/local-gov';
+import { useEffect, useMemo, useState } from 'react';
+import type {
+  EvaluationMetric,
+  EvaluationProject,
+  LocalEvaluationProjectsFile,
+  LocalGovIndex,
+  LocalMokuHistoryFile,
+  MokuRow,
+  NameSource,
+  Value,
+  Yen,
+} from '@/types/local-gov';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 import { formatSignedYen } from '@/client/lib/local-gov-yen';
 import { NAME_SRC_LABEL } from '@/client/lib/local-gov-labels';
@@ -114,19 +125,75 @@ function NameMark({ src }: { src?: NameSource }) {
  * side ではこの部品はスクロールしない。置く側が高さの決まった overflow-y-auto の枠で包むこと
  * （SidePanelChrome の中身は切り取るだけ。包まないと下が切れる）
  */
+function MetricBadge({ prefix, m }: { prefix: string; m?: EvaluationMetric }) {
+  if (!m || m.dir === 'none') return null;
+  const arrow = m.dir === 'up' ? '↑' : m.dir === 'down' ? '↓' : '→';
+  const cls =
+    m.dir === 'up'
+      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      : m.dir === 'down'
+        ? 'bg-red-50 text-red-700 border-red-200'
+        : 'bg-slate-50 text-slate-600 border-slate-200';
+  return (
+    <span className={`inline-flex items-center gap-0.5 rounded-full border px-1.5 py-0 text-[10px] font-bold tabular-nums ${cls}`}>
+      <span>{prefix}</span>
+      <span>{arrow}</span>
+      {m.label && <span className="font-medium">{m.label}</span>}
+    </span>
+  );
+}
+
+const GENERIC_WORDS = new Set(['推進', '事業', '経費', '管理', '対策', '運営', '支援', '施設', '整備', '事務', '総務', '一般', '特別', '関係', '活動', '補助', '助成']);
+
+function extractKeywords(row: MokuRow): string[] {
+  const raw = [row.moku?.name ?? '', ...(row.items ?? []).map(i => i.name)].join(' ');
+  const tokens = raw.match(/[一-龥ぁ-んァ-ヶーA-Za-z0-9]{2,}/g) ?? [];
+  const out = new Set<string>();
+  for (const t of tokens) {
+    const clean = t.replace(/(?:事業|経費|費|等|推進|対策|運営|管理|支援|助成|補助)$/, '');
+    if (clean.length >= 2 && !GENERIC_WORDS.has(clean)) out.add(clean);
+  }
+  return [...out];
+}
+
+function rankBureauProjects(projects: EvaluationProject[], row: MokuRow): EvaluationProject[] {
+  const kws = extractKeywords(row);
+  const mokuCore = (row.moku?.name ?? '').replace(/費$/, '');
+  return [...projects]
+    .map(p => {
+      const hay = `${p.name} ${p.dept ?? ''}`;
+      let score = 0;
+      if (mokuCore.length >= 2 && hay.includes(mokuCore)) score += 10;
+      for (const kw of kws) {
+        if (hay.includes(kw)) score += 3;
+      }
+      if (p.kpi?.dir === 'down') score += 0.6;
+      else if (p.kpi?.dir === 'up') score += 0.4;
+      return { p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.p);
+}
+
 export function LocalDetailPanel({
   row,
   index,
   accountName,
   layout = 'side',
   history,
+  evaluationProjects,
 }: {
   row: MokuRow;
   index: LocalGovIndex;
   accountName: string;
   layout?: 'side' | 'below';
   history?: LocalMokuHistoryFile | null;
+  evaluationProjects?: LocalEvaluationProjectsFile | null;
 }) {
+  const [showAllEval, setShowAllEval] = useState(false);
+  useEffect(() => {
+    setShowAllEval(false);
+  }, [row.id]);
   const histKey = mokuHistoryKey(row);
   const histEntry = history && histKey ? history.entries[histKey] ?? null : null;
   const diff = row.amount.v !== null && row.previous?.v != null ? row.amount.v - row.previous.v : null;
@@ -419,42 +486,93 @@ export function LocalDetailPanel({
   );
 
   const evalLink = index.external_links?.evaluation;
-  const bureaus = (row.notes ?? [])
-    .map(n => /^(.+?)所管$/.exec(n.trim())?.[1])
-    .filter((b): b is string => Boolean(b));
+  const bureaus = useMemo(
+    () =>
+      (row.notes ?? [])
+        .map(n => /^(.+?)所管$/.exec(n.trim())?.[1])
+        .filter((b): b is string => Boolean(b)),
+    [row.notes]
+  );
+  const matchedProjects = useMemo(() => {
+    if (!evaluationProjects || bureaus.length === 0) return [];
+    const set = new Set(bureaus);
+    const own = evaluationProjects.projects.filter(p => set.has(p.bureau));
+    return rankBureauProjects(own, row);
+  }, [evaluationProjects, bureaus, row]);
+
+  const INITIAL_EVAL_SHOW = 5;
+  const visibleProjects = showAllEval ? matchedProjects : matchedProjects.slice(0, INITIAL_EVAL_SHOW);
+
   const evaluationBox = evalLink && (
-    <section className="rounded-xl border border-teal-200/90 bg-mirai-surface-teal/40 p-3">
-      <h3 className="text-xs font-bold text-primary-accent">関連する事務事業評価（外部サイト）</h3>
-      {evalLink.description && <p className="mt-0.5 text-[11px] text-mirai-text-muted">{evalLink.description}</p>}
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {bureaus.length > 0 ? (
-          bureaus.map(b => {
-            const href = evalLink.bureau_param
-              ? `${evalLink.url}${evalLink.url.includes('?') ? '&' : '?'}${encodeURIComponent(evalLink.bureau_param)}=${encodeURIComponent(b)}`
-              : evalLink.url;
-            return (
-              <a
-                key={b}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full border border-primary-accent bg-card px-3 py-1 text-xs font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
-              >
-                {b}の{evalLink.label}を見る ↗
-              </a>
-            );
-          })
-        ) : (
-          <a
-            href={evalLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-primary-accent bg-card px-3 py-1 text-xs font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
-          >
-            {evalLink.label}を見る ↗
-          </a>
-        )}
+    <section className="rounded-xl border border-teal-200/90 bg-mirai-surface-teal/35 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-xs font-bold text-primary-accent">
+          {bureaus.length > 0 ? `${bureaus.join('・')}の事務事業評価` : '関連する事務事業評価'}
+          {matchedProjects.length > 0 && <span className="ml-1 font-normal text-mirai-text-muted">（全{matchedProjects.length}事業）</span>}
+        </h3>
+        <a
+          href={evalLink.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-medium text-primary-accent underline"
+        >
+          一覧を見る ↗
+        </a>
       </div>
+      {matchedProjects.length > 0 ? (
+        <>
+          <p className="mt-0.5 text-[11px] text-mirai-text-muted">
+            押すと mirai-gikai の個別事業ページ（KPI・予算推移・効率分析）が開きます
+          </p>
+          <ul className="mt-2 space-y-1.5">
+            {visibleProjects.map(p => (
+              <li key={p.url}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-1 rounded-lg border border-mirai-border/70 bg-card px-2.5 py-2 transition-colors hover:border-primary-accent hover:bg-mirai-surface-teal/40"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-xs font-bold leading-snug text-foreground group-hover:text-primary-accent group-hover:underline">
+                      {p.name}
+                    </span>
+                    <span className="shrink-0 text-[11px] text-mirai-text-muted group-hover:text-primary-accent">↗</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {p.dept && <span className="text-[10px] text-mirai-text-muted">{p.dept}</span>}
+                    <MetricBadge prefix="KPI" m={p.kpi} />
+                    <MetricBadge prefix="効率" m={p.eff} />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {matchedProjects.length > INITIAL_EVAL_SHOW && (
+            <button
+              type="button"
+              onClick={() => setShowAllEval(v => !v)}
+              className="mt-2 w-full rounded-full border border-mirai-border bg-card py-1 text-xs font-medium text-primary-accent transition-colors hover:border-primary-accent hover:bg-mirai-surface-teal/50"
+            >
+              {showAllEval ? '折りたたむ' : `ほか ${matchedProjects.length - INITIAL_EVAL_SHOW} 件の事業をすべて表示`}
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          {evalLink.description && <p className="mt-0.5 text-[11px] text-mirai-text-muted">{evalLink.description}</p>}
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <a
+              href={evalLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-primary-accent bg-card px-3 py-1 text-xs font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
+            >
+              {evalLink.label}を見る ↗
+            </a>
+          </div>
+        </>
+      )}
     </section>
   );
 

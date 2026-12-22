@@ -446,7 +446,33 @@ export interface LocalGovExternalLinks {
     url: string;
     /** 所管局で絞り込むクエリキー（例: 'bureau'。省略時はそのまま url へ遷移） */
     bureau_param?: string;
+    /** 個別事業一覧 JSON のファイル名（LocalEvaluationProjectsFile。設定すると目の詳細パネルに個別事業への直リンクを並べる） */
+    projects_file?: string;
   };
+}
+
+export interface EvaluationMetric {
+  dir: 'up' | 'flat' | 'down' | 'none';
+  label?: string;
+}
+
+export interface EvaluationProject {
+  name: string;
+  bureau: string;
+  dept?: string;
+  url: string;
+  kpi?: EvaluationMetric;
+  eff?: EvaluationMetric;
+}
+
+/** 外部の事務事業評価サイトの個別事業一覧（evaluation-projects.json） */
+export interface LocalEvaluationProjectsFile {
+  schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
+  gov_id: string;
+  year: number;
+  year_label: string;
+  source_url: string;
+  projects: EvaluationProject[];
 }
 
 export interface LocalGovIndex {

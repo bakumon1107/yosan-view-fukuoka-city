@@ -179,5 +179,35 @@
     "use": [
       "indicator"
     ]
+  },
+  {
+    "id": "r5-setsumeisho1",
+    "title": "令和5年度 一般会計及び特別会計予算案説明書（その一）",
+    "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/5Ntoushoyosanan.html",
+    "sha256": "73967f80bb1b973db86c365d70f3d5ddcb5467f5f3442d94209c56769bf07dd7",
+    "retrieved": "2026-12-22",
+    "use": [
+      "initial"
+    ]
+  },
+  {
+    "id": "r6-setsumeisho1",
+    "title": "令和6年度 一般会計及び特別会計予算案説明書（その一）",
+    "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/6Ntoushoyosanan_2.html",
+    "sha256": "c2b018c3da32a33430b09d2bb434ab9a3181af97aee409740d6d371665d42134",
+    "retrieved": "2026-12-22",
+    "use": [
+      "initial"
+    ]
+  },
+  {
+    "id": "r7-setsumeisho1",
+    "title": "令和7年度 一般会計及び特別会計予算案説明書（その一）",
+    "url": "https://www.city.fukuoka.lg.jp/zaisei/zaisei/shisei/7Ntoushoyosanan_2.html",
+    "sha256": "9fda9edb3a4d6284eb4861ae72fd85a1f809b12a11ce6cb3ee0291499e82f8df",
+    "retrieved": "2026-12-22",
+    "use": [
+      "initial"
+    ]
   }
 ]

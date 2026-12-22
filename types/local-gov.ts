@@ -498,12 +498,14 @@ export interface LocalGovIndex {
   sources: SourceDocument[];
 }
 
-/** 1つの目（およびその説明欄の事項）の年度別予算額推移 */
+/** 1つの目（およびその説明欄の事項・節・細節）の年度別予算額推移 */
 export interface MokuHistoryEntry {
   /** 西暦年度（文字列）→ 目の本年度予算額（円） */
   years: Record<string, Yen>;
   /** 親レベルの事項名 → { 西暦年度: 事項額（円） } */
   items?: Record<string, Record<string, Yen>>;
+  /** 節名 → { years: 節額推移, sub?: { 細節名: 細節額推移 } }（18. 負担金、補助及び交付金 などの内訳を含む） */
+  setsu?: Record<string, { years: Record<string, Yen>; sub?: Record<string, Record<string, Yen>> }>;
 }
 
 /** 目・事項の複数年度推移ファイル（moku-history.json） */

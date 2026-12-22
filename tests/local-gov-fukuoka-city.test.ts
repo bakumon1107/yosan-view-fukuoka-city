@@ -228,12 +228,21 @@ test('福岡市の目・事項 過去推移データ（R5〜R8・4年分）が�
   assert.equal(index.moku_history, 'moku-history.json');
   const hist = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'moku-history.json'), 'utf-8')) as {
     years: number[];
-    entries: Record<string, { years: Record<string, number>; items?: Record<string, Record<string, number>> }>;
+    entries: Record<
+      string,
+      {
+        years: Record<string, number>;
+        items?: Record<string, Record<string, number>>;
+        setsu?: Record<string, { years: Record<string, number>; sub?: Record<string, Record<string, number>> }>;
+      }
+    >;
   };
   assert.deepEqual(hist.years, [2023, 2024, 2025, 2026]);
   const gikai = hist.entries['general/expense/議会費/議会費/議会費'];
   assert.ok(gikai);
   assert.equal(Object.keys(gikai.years).length, 4);
+  assert.equal(Object.keys(gikai.setsu?.['負担金、補助及び交付金']?.years ?? {}).length, 4);
+  assert.equal(Object.keys(gikai.setsu?.['負担金、補助及び交付金']?.sub?.['政務活動費交付金'] ?? {}).length, 4);
   const sumExp = (yr: string) =>
     Object.entries(hist.entries)
       .filter(([k]) => k.startsWith('general/expense/'))

@@ -454,33 +454,42 @@ export function LocalDetailPanel({
           <h3 className="mb-1 text-xs font-bold text-mirai-text-muted">
             節（{row.side === 'expense' ? '性質' : '内訳'}{settlement ? '。支出済額' : ''}）
           </h3>
-          <ul className="space-y-0.5">
-            {row.setsu.map((s, i) => (
-              <li key={i}>
-                <div className="flex justify-between gap-2">
-                  <span>
-                    {s.no !== null ? `${s.no} ` : ''}
-                    {s.name}
-                    <NameMark src={s.name_src} />
-                  </span>
-                  <span className="shrink-0">{yen(s.amount)}<Mark v={s.amount} /></span>
-                </div>
-                {/* 細節（節の内訳。旅費の「普通旅費」「費用弁償」など） */}
-                {s.sub && s.sub.length > 0 && (
-                  <ul className="mt-0.5 space-y-0.5 border-l border-mirai-border pl-3 text-xs text-mirai-text-secondary">
-                    {s.sub.map((sb, j) => (
-                      <li key={j} className="flex justify-between gap-2">
-                        <span>
-                          {sb.name}
-                          <NameMark src={sb.name_src} />
-                        </span>
-                        <span className="shrink-0">{yen(sb.amount)}<Mark v={sb.amount} /></span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
+          <ul className="space-y-1.5">
+            {row.setsu.map((s, i) => {
+              const sHist = histEntry?.setsu?.[s.name];
+              return (
+                <li key={i}>
+                  <div className="flex justify-between gap-2">
+                    <span>
+                      {s.no !== null ? `${s.no} ` : ''}
+                      {s.name}
+                      <NameMark src={s.name_src} />
+                    </span>
+                    <span className="shrink-0">{yen(s.amount)}<Mark v={s.amount} /></span>
+                  </div>
+                  {history && sHist?.years && <ItemHistorySpark years={history.years} values={sHist.years} />}
+                  {/* 細節（節の内訳。負担金・補助金・交付金や旅費の「普通旅費」「費用弁償」など） */}
+                  {s.sub && s.sub.length > 0 && (
+                    <ul className="mt-1 space-y-1 border-l border-mirai-border pl-3 text-xs text-mirai-text-secondary">
+                      {s.sub.map((sb, j) => (
+                        <li key={j}>
+                          <div className="flex justify-between gap-2">
+                            <span>
+                              {sb.name}
+                              <NameMark src={sb.name_src} />
+                            </span>
+                            <span className="shrink-0">{yen(sb.amount)}<Mark v={sb.amount} /></span>
+                          </div>
+                          {history && sHist?.sub?.[sb.name] && (
+                            <ItemHistorySpark years={history.years} values={sHist.sub[sb.name]} />
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
   );

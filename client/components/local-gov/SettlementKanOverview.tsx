@@ -5,7 +5,8 @@
  * 予算ページでは見えない 4 つの視点（執行率・繰越・不用／歳出の節別（性質）／R6→R7 実績前年度比／歳入の調定・未済・収支差引）を
  * 1 円単位の原資料データから一覧で見せる。
  */
-import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import type { LocalBudgetFile, Yen } from '@/types/local-gov';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 
@@ -36,8 +37,26 @@ function YoYBadge({ current, previous }: { current: Yen; previous: Yen | null | 
   );
 }
 
-export function SettlementKanOverview({ file, view }: { file: LocalBudgetFile; view: 'general' | 'all' }) {
+export function SettlementKanOverview({
+  file,
+  view,
+  selectedId,
+  onClearSelect,
+  gov,
+}: {
+  file: LocalBudgetFile;
+  view: 'general' | 'all';
+  selectedId?: string | null;
+  onClearSelect?: () => void;
+  gov?: string;
+}) {
   const [tab, setTab] = useState<TabKey>('expense');
+
+  useEffect(() => {
+    if (!selectedId) return;
+    if (selectedId.startsWith('revenue:')) setTab('revenue');
+    else if (selectedId.startsWith('kan:') || selectedId.startsWith('account:')) setTab('expense');
+  }, [selectedId]);
 
   const accountNames = useMemo(() => new Map(file.accounts.map(a => [a.id, a.name])), [file.accounts]);
 
@@ -130,8 +149,140 @@ export function SettlementKanOverview({ file, view }: { file: LocalBudgetFile; v
   const maxSetsu = setsuRows[0]?.amount ?? 1;
   const maxRev = revenueRows[0]?.amount.v ?? 1;
 
+  // サンキー図で選んだ箱に対応する行（歳出の款/会計・歳入の款・歳入歳出差引）
+  const selectedExpRow = useMemo(() => {
+    if (!selectedId) return null;
+    if (selectedId.startsWith('kan:')) {
+      const m = /^kan:([^:]+):expense:(\d+)$/.exec(selectedId);
+      if (m) return expenseRows.find(r => r.account === m[1] && r.kan.no === Number(m[2])) ?? null;
+    }
+    if (selectedId.startsWith('account:')) {
+      const aid = selectedId.slice('account:'.length);
+      if (aid !== 'general') return expenseRows.find(r => r.account === aid) ?? null;
+    }
+    return null;
+  }, [selectedId, expenseRows]);
+
+  const selectedRevRow = useMemo(() => {
+    if (!selectedId || !selectedId.startsWith('revenue:')) return null;
+    const name = selectedId.slice('revenue:'.length);
+    return revenueRows.find(r => r.kan.name === name) ?? null;
+  }, [selectedId, revenueRows]);
+
+  const selectedSurplus = selectedId === 'kan:general:surplus';
+
   return (
     <div className="space-y-4">
+      {/* サンキー図で選んだ箱の決算詳細カード */}
+      {(selectedExpRow || selectedRevRow || selectedSurplus) && (
+        <div className="rounded-2xl border-2 border-primary-accent bg-mirai-surface-teal/40 p-4 shadow-soft">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-bold">
+              {selectedExpRow
+                ? `選択中（歳出）：${
+                    selectedExpRow.account === 'general'
+                      ? selectedExpRow.kan.name
+                      : accountNames.get(selectedExpRow.account) ?? selectedExpRow.kan.name
+                  }`
+                : selectedRevRow
+                  ? `選択中（歳入）：${selectedRevRow.kan.name}`
+                  : '選択中：歳入歳出差引（黒字）'}
+            </h3>
+            <div className="flex items-center gap-2">
+              {selectedExpRow && selectedExpRow.account === 'general' && gov && (
+                <Link
+                  href={`/local/${gov}?mode=detail&sel=kan:general:expense:${selectedExpRow.kan.no}`}
+                  className="rounded-full border border-primary-accent bg-card px-3 py-0.5 text-xs font-medium text-primary-accent hover:bg-mirai-surface-teal"
+                >
+                  予算側で「{selectedExpRow.kan.name}」の項・目・節を見る →
+                </Link>
+              )}
+              {onClearSelect && (
+                <button
+                  type="button"
+                  onClick={onClearSelect}
+                  className="rounded-full border border-mirai-border bg-card px-3 py-0.5 text-xs"
+                >
+                  選択を外す
+                </button>
+              )}
+            </div>
+          </div>
+
+          {selectedExpRow && (
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
+              <div>
+                <div className="text-xs text-mirai-text-muted">支出済額</div>
+                <div className="font-bold tabular-nums">{formatBudgetFromYen(selectedExpRow.amount.v ?? 0)}</div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">予算現額（執行率）</div>
+                <div className="font-medium tabular-nums">
+                  {formatBudgetFromYen(selectedExpRow.budget_current?.v ?? 0)}（
+                  {pct(selectedExpRow.amount.v ?? 0, selectedExpRow.budget_current?.v ?? 0)}）
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">翌年度繰越額</div>
+                <div className="tabular-nums">
+                  {(selectedExpRow.carried_over?.v ?? 0) > 0 ? formatBudgetFromYen(selectedExpRow.carried_over?.v ?? 0) : '0円'}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">不用額</div>
+                <div className="tabular-nums">
+                  {(selectedExpRow.unused?.v ?? 0) > 0 ? formatBudgetFromYen(selectedExpRow.unused?.v ?? 0) : '0円'}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">前年度比</div>
+                <div className="text-left">
+                  <YoYBadge current={selectedExpRow.amount.v ?? 0} previous={selectedExpRow.previous?.v} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {selectedRevRow && (
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
+              <div>
+                <div className="text-xs text-mirai-text-muted">収入済額</div>
+                <div className="font-bold tabular-nums">{formatBudgetFromYen(selectedRevRow.amount.v ?? 0)}</div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">予算現額</div>
+                <div className="tabular-nums">{formatBudgetFromYen(selectedRevRow.budget_current.v ?? 0)}</div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">調定額（調定比）</div>
+                <div className="tabular-nums">
+                  {formatBudgetFromYen(selectedRevRow.assessed.v ?? 0)}（
+                  {pct(selectedRevRow.amount.v ?? 0, selectedRevRow.assessed.v ?? 0)}）
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">不納欠損額</div>
+                <div className="tabular-nums">{formatBudgetFromYen(selectedRevRow.deficit_loss.v ?? 0)}</div>
+              </div>
+              <div>
+                <div className="text-xs text-mirai-text-muted">収入未済額</div>
+                <div className="tabular-nums font-medium text-amber-700">
+                  {formatBudgetFromYen(selectedRevRow.uncollected.v ?? 0)}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {selectedSurplus && (
+            <div className="mt-3 text-sm tabular-nums">
+              歳入 収入済額 <b>{formatBudgetFromYen(revTotals.collected)}</b> − 歳出 支出済額{' '}
+              <b>{formatBudgetFromYen(expTotals.spent)}</b> ＝{' '}
+              <b className="text-emerald-700">+{formatBudgetFromYen(balance)}</b>
+              （ここから翌年度へ繰り越すべき財源を除いた額が実質収支です）
+            </div>
+          )}
+        </div>
+      )}
       {/* サマリーカード（4枚） */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-mirai-border bg-card p-4 shadow-soft">
@@ -248,8 +399,14 @@ export function SettlementKanOverview({ file, view }: { file: LocalBudgetFile; v
                       : r.account === 'general'
                         ? `一般会計：${r.kan.name}`
                         : accountNames.get(r.account) ?? r.kan.name;
+                  const isSelected = selectedExpRow?.id === r.id;
                   return (
-                    <tr key={r.id} className="border-b border-mirai-border/60 hover:bg-mirai-surface-teal/30">
+                    <tr
+                      key={r.id}
+                      className={`border-b border-mirai-border/60 ${
+                        isSelected ? 'bg-mirai-surface-teal font-semibold' : 'hover:bg-mirai-surface-teal/30'
+                      }`}
+                    >
                       <td className="py-2 pr-3 font-medium">
                         <div>{label}</div>
                         <div className="mt-1 h-1.5 w-36 overflow-hidden rounded-full bg-mirai-border/40 sm:w-48">
@@ -393,8 +550,14 @@ export function SettlementKanOverview({ file, view }: { file: LocalBudgetFile; v
                       : r.account === 'general'
                         ? `一般会計：${r.kan.name}`
                         : accountNames.get(r.account) ?? r.kan.name;
+                  const isSelected = selectedRevRow?.account === r.account && selectedRevRow?.kan.no === r.kan.no;
                   return (
-                    <tr key={`${r.account}/${r.kan.no}`} className="border-b border-mirai-border/60 hover:bg-mirai-surface-teal/30">
+                    <tr
+                      key={`${r.account}/${r.kan.no}`}
+                      className={`border-b border-mirai-border/60 ${
+                        isSelected ? 'bg-mirai-surface-teal font-semibold' : 'hover:bg-mirai-surface-teal/30'
+                      }`}
+                    >
                       <td className="py-2 pr-3 font-medium">
                         <div>{label}</div>
                         <div className="mt-1 h-1.5 w-36 overflow-hidden rounded-full bg-mirai-border/40 sm:w-48">

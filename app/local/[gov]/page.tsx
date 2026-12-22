@@ -232,13 +232,15 @@ function LocalGovContent() {
       : null;
   // 目以外の箱（財源・款・項・歳入の款・会計など）を選んだときは、その箱から右へ出る内訳の表を出す
   // （設計: 選んだ箱の内訳の表と前年度比 2.1。一般財源は中身の表の下に足す）。款のみのデータではかんたんの図の箱からも開く
+  const isKanSettlement = state.status === 'ready' && state.file.basis === 'settlement' && kanOnly;
   const breakdown = useMemo(() => {
     if (state.status !== 'ready') return null;
+    if (isKanSettlement) return null;
     if (kanOnly) return shown && selectedId ? simpleBoxBreakdown(shown.graph, selectedId) : null;
     return display?.selected && !display.row
       ? boxBreakdown(state.file, view, display.selected.id, display.selected.col, nationalFundingLabel)
       : null;
-  }, [state, kanOnly, shown, selectedId, view, display, nationalFundingLabel]);
+  }, [state, isKanSettlement, kanOnly, shown, selectedId, view, display, nationalFundingLabel]);
   // 箱ごとの前年度の額（同 2.2）。当初予算（補正を足していない）だけ。補正後・決算は前年度の額がない
   const previous = useMemo(() => {
     if (state.status !== 'ready' || state.file.basis !== 'initial' || state.file.composed) return undefined;
@@ -647,7 +649,13 @@ function LocalGovContent() {
 
         {file.basis === 'settlement' && kanOnly && (view === 'general' || view === 'all') ? (
           <div className="mt-3">
-            <SettlementKanOverview file={file} view={view} />
+            <SettlementKanOverview
+              file={file}
+              view={view}
+              selectedId={selectedId}
+              onClearSelect={() => setQuery({ sel: null })}
+              gov={gov}
+            />
           </div>
         ) : (
           simple &&

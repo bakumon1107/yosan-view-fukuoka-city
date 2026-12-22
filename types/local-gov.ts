@@ -434,6 +434,21 @@ export interface LocalGovAboutConfig {
   funding_intro?: string;
 }
 
+/** 関連する外部サイトへのリンク（自治体ごとに index.json で設定。省略時は表示しない） */
+export interface LocalGovExternalLinks {
+  /** 事務事業評価・KPI 分析ページなど */
+  evaluation?: {
+    /** ボタン・見出しのラベル（例: '事務事業分析（R7・277事業）'） */
+    label: string;
+    /** 短い説明 */
+    description?: string;
+    /** 一覧ページの URL */
+    url: string;
+    /** 所管局で絞り込むクエリキー（例: 'bureau'。省略時はそのまま url へ遷移） */
+    bureau_param?: string;
+  };
+}
+
 export interface LocalGovIndex {
   schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
   gov: {
@@ -450,6 +465,8 @@ export interface LocalGovIndex {
   fiscal?: string;
   /** 「データについて」画面の自治体固有の資料・検算説明（省略時は既定文言） */
   about?: LocalGovAboutConfig;
+  /** 関連する外部サイトへのリンク（事務事業評価など。省略時は表示しない） */
+  external_links?: LocalGovExternalLinks;
   sources: SourceDocument[];
 }
 

@@ -418,6 +418,16 @@ function LocalGovContent() {
               >
                 基金と財政の指標 →
               </Link>
+              {index.external_links?.evaluation && (
+                <a
+                  href={index.external_links.evaluation.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-full border border-teal-300 bg-mirai-surface-teal/50 px-3.5 py-1.5 text-sm font-medium text-primary-accent transition-colors hover:border-primary-accent hover:bg-mirai-surface-teal"
+                >
+                  {index.external_links.evaluation.label} ↗
+                </a>
+              )}
               <Link
                 href={aboutHref()}
                 className="inline-flex items-center rounded-full border border-mirai-border bg-card px-3.5 py-1.5 text-sm font-medium text-mirai-text-muted transition-colors hover:border-primary-accent hover:text-foreground"
@@ -714,6 +724,7 @@ function LocalGovContent() {
               selectedId={selectedId}
               onClearSelect={() => setQuery({ sel: null })}
               gov={gov}
+              evaluation={index.external_links?.evaluation}
             />
           </div>
         ) : (

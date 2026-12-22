@@ -329,6 +329,46 @@ export function LocalDetailPanel({
         </section>
   );
 
+  const evalLink = index.external_links?.evaluation;
+  const bureaus = (row.notes ?? [])
+    .map(n => /^(.+?)所管$/.exec(n.trim())?.[1])
+    .filter((b): b is string => Boolean(b));
+  const evaluationBox = evalLink && (
+    <section className="rounded-xl border border-teal-200/90 bg-mirai-surface-teal/40 p-3">
+      <h3 className="text-xs font-bold text-primary-accent">関連する事務事業評価（外部サイト）</h3>
+      {evalLink.description && <p className="mt-0.5 text-[11px] text-mirai-text-muted">{evalLink.description}</p>}
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {bureaus.length > 0 ? (
+          bureaus.map(b => {
+            const href = evalLink.bureau_param
+              ? `${evalLink.url}${evalLink.url.includes('?') ? '&' : '?'}${encodeURIComponent(evalLink.bureau_param)}=${encodeURIComponent(b)}`
+              : evalLink.url;
+            return (
+              <a
+                key={b}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full border border-primary-accent bg-card px-3 py-1 text-xs font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
+              >
+                {b}の{evalLink.label}を見る ↗
+              </a>
+            );
+          })
+        ) : (
+          <a
+            href={evalLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-primary-accent bg-card px-3 py-1 text-xs font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
+          >
+            {evalLink.label}を見る ↗
+          </a>
+        )}
+      </div>
+    </section>
+  );
+
   const sourceList = (
       <section>
         <h3 className="mb-1 text-xs font-bold text-mirai-text-muted">出典</h3>
@@ -361,6 +401,7 @@ export function LocalDetailPanel({
           {head}
           {amounts}
           {funding}
+          {evaluationBox}
           {sourceList}
         </div>
         {cols.map((c, i) => (
@@ -378,6 +419,7 @@ export function LocalDetailPanel({
       {settlementExplain}
       {itemList}
       {setsuList}
+      {evaluationBox}
       {sourceList}
     </div>
   );

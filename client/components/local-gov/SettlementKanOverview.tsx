@@ -7,7 +7,7 @@
  */
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import type { LocalBudgetFile, Yen } from '@/types/local-gov';
+import type { LocalBudgetFile, LocalGovExternalLinks, Yen } from '@/types/local-gov';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 
 type TabKey = 'expense' | 'setsu' | 'revenue';
@@ -43,12 +43,14 @@ export function SettlementKanOverview({
   selectedId,
   onClearSelect,
   gov,
+  evaluation,
 }: {
   file: LocalBudgetFile;
   view: 'general' | 'all';
   selectedId?: string | null;
   onClearSelect?: () => void;
   gov?: string;
+  evaluation?: LocalGovExternalLinks['evaluation'];
 }) {
   const [tab, setTab] = useState<TabKey>('expense');
 
@@ -598,6 +600,23 @@ export function SettlementKanOverview({
           </div>
         )}
       </section>
+
+      {evaluation && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-teal-200/80 bg-card/95 p-4 shadow-soft">
+          <div>
+            <div className="font-rounded text-sm font-bold text-foreground">個別事業の成果（KPI・効率）も見てみませんか？</div>
+            {evaluation.description && <p className="mt-0.5 text-xs text-mirai-text-muted">{evaluation.description}</p>}
+          </div>
+          <a
+            href={evaluation.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full border border-primary-accent bg-mirai-surface-teal/70 px-4 py-1.5 text-sm font-bold text-primary-accent transition-colors hover:bg-mirai-surface-teal"
+          >
+            {evaluation.label}を見る ↗
+          </a>
+        </div>
+      )}
     </div>
   );
 }

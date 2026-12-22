@@ -67,6 +67,14 @@
     },
     "funding_intro": "一般会計の見方の左端は歳出の財源内訳（国県支出金・地方債・その他・一般財源）、全会計の見方の左端は歳入の款（市税・国庫支出金・県支出金・市債・繰入金など）です。国県支出金や市債の額が2つの見方で違うのは、主に全会計の見方が特別会計の分も含むためです。一般会計だけで比べても、歳入では国庫支出金・県支出金・市債・繰入金などに入っているお金の一部を、歳出の財源内訳では一般財源として数えているため、額が合いません。"
   },
+  "external_links": {
+    "evaluation": {
+      "label": "事務事業分析（R7）",
+      "description": "福岡市の令和7年度 277 事業のKPI達成度・予算増減・効率分析（mirai-gikai）",
+      "url": "https://mirai-gikai-fukuoka-city-web-6wib.vercel.app/jimu-jigyo/r7",
+      "bureau_param": "bureau"
+    }
+  },
   "sources": [
     {
       "id": "r8-setsumeisho1",

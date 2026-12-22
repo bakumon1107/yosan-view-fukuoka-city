@@ -467,7 +467,27 @@ export interface LocalGovIndex {
   about?: LocalGovAboutConfig;
   /** 関連する外部サイトへのリンク（事務事業評価など。省略時は表示しない） */
   external_links?: LocalGovExternalLinks;
+  /** 目・事項の過去推移ファイル（LocalMokuHistoryFile。省略時は推移グラフを出さない） */
+  moku_history?: string;
   sources: SourceDocument[];
+}
+
+/** 1つの目（およびその説明欄の事項）の年度別予算額推移 */
+export interface MokuHistoryEntry {
+  /** 西暦年度（文字列）→ 目の本年度予算額（円） */
+  years: Record<string, Yen>;
+  /** 親レベルの事項名 → { 西暦年度: 事項額（円） } */
+  items?: Record<string, Record<string, Yen>>;
+}
+
+/** 目・事項の複数年度推移ファイル（moku-history.json） */
+export interface LocalMokuHistoryFile {
+  schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
+  gov_id: string;
+  /** 収録年度（昇順。例: [2023, 2024, 2025, 2026]） */
+  years: number[];
+  /** キー: `${account}/${side}/${kan.name}/${kou.name}/${moku.name}` */
+  entries: Record<string, MokuHistoryEntry>;
 }
 
 /** 独立した基金ファイル（funds.json。決算ファイルがない段階でも基金タブを表示するための入れ物） */

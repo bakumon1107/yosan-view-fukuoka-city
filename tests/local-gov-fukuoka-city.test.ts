@@ -222,3 +222,24 @@ test('福岡市の R7 決算データ（14会計・1円単位）が検証を通�
   assert.equal(genSetsu, 1_134_940_721_760);
   assert.equal(spSetsu, 653_842_120_909);
 });
+
+test('福岡市の目・事項 過去推移データ（R5〜R8・4年分）が全年度合計と一致し、複数年度つながる', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'index.json'), 'utf-8')) as LocalGovIndex;
+  assert.equal(index.moku_history, 'moku-history.json');
+  const hist = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'moku-history.json'), 'utf-8')) as {
+    years: number[];
+    entries: Record<string, { years: Record<string, number>; items?: Record<string, Record<string, number>> }>;
+  };
+  assert.deepEqual(hist.years, [2023, 2024, 2025, 2026]);
+  const gikai = hist.entries['general/expense/議会費/議会費/議会費'];
+  assert.ok(gikai);
+  assert.equal(Object.keys(gikai.years).length, 4);
+  const sumExp = (yr: string) =>
+    Object.entries(hist.entries)
+      .filter(([k]) => k.startsWith('general/expense/'))
+      .reduce((s, [, e]) => s + (e.years[yr] ?? 0), 0);
+  assert.equal(sumExp('2023'), 1_049_756_000_000);
+  assert.equal(sumExp('2024'), 1_082_537_000_000);
+  assert.equal(sumExp('2025'), 1_112_830_000_000);
+  assert.equal(sumExp('2026'), 1_131_811_000_000);
+});

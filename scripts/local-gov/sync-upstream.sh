@@ -37,6 +37,7 @@ SHARED_PATHS=(
   "client/hooks/useLocalBudget.ts"
   "client/hooks/useLocalFiscal.ts"
   "client/hooks/useLocalFunds.ts"
+  "client/hooks/useLocalMokuHistory.ts"
   "client/hooks/useMediaQuery.ts"
   "client/lib/local-gov-labels.ts"
   "client/lib/local-gov-tooltip.ts"

@@ -4,12 +4,94 @@
  * 選んだ目の詳細（表示専用）。本年度・前年度・増減、財源内訳、説明欄の事項、節、出典（PDF のページ）、値・名前の出典の印。
  * 設計: docs/local-gov/tasks/20261106_1327_地方版サンキー図の画面とグラフの設計.md 4.2・4.4
  */
-import type { LocalGovIndex, MokuRow, NameSource, Value } from '@/types/local-gov';
+import type { LocalGovIndex, LocalMokuHistoryFile, MokuRow, NameSource, Value, Yen } from '@/types/local-gov';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
 import { formatSignedYen } from '@/client/lib/local-gov-yen';
 import { NAME_SRC_LABEL } from '@/client/lib/local-gov-labels';
 import { ValueSourceMark } from './ValueSourceMark';
 import { FUNDING_KINDS, fundingLabel, isOcrName } from '@/app/lib/local-gov/graph';
+import { mokuHistoryKey } from '@/client/hooks/useLocalMokuHistory';
+
+function eraShort(year: number): string {
+  return year >= 2019 ? `R${year - 2018}` : `H${year - 1988}`;
+}
+
+function MokuHistoryChart({ years, values }: { years: number[]; values: Record<string, Yen> }) {
+  const pts = years.map(y => ({ year: y, label: eraShort(y), v: values[String(y)] ?? null }));
+  const present = pts.filter(p => p.v !== null);
+  if (present.length < 2) return null;
+  const max = Math.max(...present.map(p => p.v ?? 0), 1);
+  const first = present[0];
+  const last = present[present.length - 1];
+  const diff = (last.v ?? 0) - (first.v ?? 0);
+  const pct = first.v && first.v > 0 ? `${diff >= 0 ? '+' : '△'}${((Math.abs(diff) / first.v) * 100).toFixed(1)}%` : null;
+
+  return (
+    <section className="rounded-xl border border-mirai-border/70 bg-mirai-surface/50 p-3">
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <h3 className="text-xs font-bold text-mirai-text-muted">
+          当初予算の推移（{first.label}〜{last.label}）
+        </h3>
+        {pct && (
+          <span className={`text-[11px] font-bold tabular-nums ${diff > 0 ? 'text-emerald-700' : diff < 0 ? 'text-red-700' : 'text-mirai-text-muted'}`}>
+            {first.label}比 {pct}
+          </span>
+        )}
+      </div>
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${pts.length}, minmax(0, 1fr))` }}>
+        {pts.map((p, idx) => {
+          const h = p.v != null ? Math.max(6, Math.round((p.v / max) * 44)) : 0;
+          const isLast = idx === pts.length - 1;
+          return (
+            <div key={p.year} className="flex flex-col items-center">
+              <span className="mb-1 text-[10px] leading-tight text-mirai-text-secondary tabular-nums">
+                {p.v != null ? formatBudgetFromYen(p.v) : '—'}
+              </span>
+              <div className="flex h-12 w-full items-end justify-center">
+                {p.v != null ? (
+                  <div
+                    className={`w-6 rounded-t-md transition-all ${isLast ? 'bg-primary-accent' : 'bg-primary/45'}`}
+                    style={{ height: `${h}px` }}
+                  />
+                ) : (
+                  <div className="h-0.5 w-4 bg-mirai-border" />
+                )}
+              </div>
+              <span className={`mt-1 text-[11px] ${isLast ? 'font-bold text-foreground' : 'text-mirai-text-muted'}`}>{p.label}</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function ItemHistorySpark({ years, values }: { years: number[]; values: Record<string, Yen> | undefined }) {
+  if (!values) return null;
+  const pts = years.map(y => ({ year: y, label: eraShort(y), v: values[String(y)] ?? null }));
+  const present = pts.filter(p => p.v !== null);
+  if (present.length < 2) return null;
+  const max = Math.max(...present.map(p => p.v ?? 0), 1);
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 pl-2 text-[11px] text-mirai-text-muted tabular-nums">
+      <span className="inline-flex h-3.5 items-end gap-0.5" aria-hidden="true">
+        {pts.map((p, i) => (
+          <span
+            key={p.year}
+            className={`w-1.5 rounded-t-sm ${i === pts.length - 1 ? 'bg-primary-accent' : 'bg-primary/40'}`}
+            style={{ height: p.v != null ? `${Math.max(2, Math.round((p.v / max) * 14))}px` : '1px' }}
+          />
+        ))}
+      </span>
+      <span>
+        {pts
+          .filter(p => p.v != null)
+          .map(p => `${p.label} ${formatBudgetFromYen(p.v!)}`)
+          .join(' → ')}
+      </span>
+    </div>
+  );
+}
 
 
 function yen(v: Value | undefined) {
@@ -37,12 +119,16 @@ export function LocalDetailPanel({
   index,
   accountName,
   layout = 'side',
+  history,
 }: {
   row: MokuRow;
   index: LocalGovIndex;
   accountName: string;
   layout?: 'side' | 'below';
+  history?: LocalMokuHistoryFile | null;
 }) {
+  const histKey = mokuHistoryKey(row);
+  const histEntry = history && histKey ? history.entries[histKey] ?? null : null;
   const diff = row.amount.v !== null && row.previous?.v != null ? row.amount.v - row.previous.v : null;
   const sources = new Map(index.sources.map(s => [s.id, s]));
   // 説明欄の事項は、親の事項の下に内訳（入れ子の事項）を字下げして並べる。
@@ -273,6 +359,9 @@ export function LocalDetailPanel({
                   </span>
                   <span className="shrink-0">{yen(it.amount)}<Mark v={it.amount} /></span>
                 </div>
+                {history && histEntry?.items?.[it.name] && (
+                  <ItemHistorySpark years={history.years} values={histEntry.items[it.name]} />
+                )}
                 {childrenOf(i).length > 0 && (
                   <ul className="mt-0.5 space-y-0.5 border-l border-mirai-border pl-3 text-xs text-mirai-text-secondary">
                     {childrenOf(i).map(({ it: c, j }) => (
@@ -400,6 +489,7 @@ export function LocalDetailPanel({
         <div className="space-y-4">
           {head}
           {amounts}
+          {history && histEntry && <MokuHistoryChart years={history.years} values={histEntry.years} />}
           {funding}
           {evaluationBox}
           {sourceList}
@@ -415,6 +505,7 @@ export function LocalDetailPanel({
     <div className="space-y-4 p-4 text-sm text-mirai-text">
       {head}
       {amounts}
+      {history && histEntry && <MokuHistoryChart years={history.years} values={histEntry.years} />}
       {funding}
       {settlementExplain}
       {itemList}

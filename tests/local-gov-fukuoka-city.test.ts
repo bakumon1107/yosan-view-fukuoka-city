@@ -207,4 +207,13 @@ test('福岡市の R7 決算データ（14会計・1円単位）が検証を通�
   assert.equal(gGen.graph.totals.gross, 1_134_940_721_760);
   const gAll = simpleDisplay(file, 'all', 0, '国県支出金');
   assert.equal(gAll.graph.totals.gross, 1_788_782_842_669);
+
+  // 第6表（R6前年度比）と第7表（歳出節別）が1円単位で入っている
+  const genPrev = file.rows.filter(r => r.account === 'general').reduce((s, r) => s + (r.previous?.v ?? 0), 0);
+  assert.equal(genPrev, 1_108_780_592_824);
+  assert.ok(file.settlement_by_setsu && file.settlement_by_setsu.length > 40);
+  const genSetsu = file.settlement_by_setsu.filter(s => s.scope === 'general').reduce((s, x) => s + (x.amount.v ?? 0), 0);
+  const spSetsu = file.settlement_by_setsu.filter(s => s.scope === 'special').reduce((s, x) => s + (x.amount.v ?? 0), 0);
+  assert.equal(genSetsu, 1_134_940_721_760);
+  assert.equal(spSetsu, 653_842_120_909);
 });

@@ -28,6 +28,7 @@ import { composeDisplay, selectionToFilter, simpleDisplay, windowColumns } from 
 import { enterpriseExpense, formatRatio, netTotal, personnelShare } from '@/app/lib/local-gov/totals';
 import { boxDeltas, initialBoxIds, initialBoxValues, initialGross } from '@/app/lib/local-gov/supplement-diff';
 import { SupplementDiffTable } from '@/client/components/local-gov/SupplementDiffTable';
+import { SettlementKanOverview } from '@/client/components/local-gov/SettlementKanOverview';
 import { fundingNotes, sourcesUsed } from '@/app/lib/local-gov/summary';
 import type { LocalGraphView } from '@/app/lib/local-gov/graph';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
@@ -526,8 +527,9 @@ function LocalGovContent() {
                 {view === 'all' ? '。公営企業会計は含みません' : ''}
                 {/* 予算のかんたんの図は「歳入の款 → 財源 → 歳出の款」。決算の資料には歳出の財源内訳がなく、同じ形にできない
                     （設計: かんたんの図を補正後に広げる設計 1章・調査 3章） */}
-                {simple && view === 'general' && '。決算の資料には歳出の財源の内訳がないため、歳入から財源への流れは描けません（部局 → 款で見せます）'}
-                。歳入（収入済額・調定額など）は
+                {simple && view === 'general' && !kanOnly && '。決算の資料には歳出の財源の内訳がないため、歳入から財源への流れは描けません（部局 → 款で見せます）'}
+                {kanOnly && '。審査意見書の1円単位の集計から、予算現額に対する執行率・繰越・不用・前年度比・節別（性質）・歳入決算を並べて見られます'}
+                。詳細は
                 <Link href={aboutHref('#revenue')} className="text-primary-accent underline">
                   データについて
                 </Link>
@@ -539,6 +541,7 @@ function LocalGovContent() {
         {/* 選択中の表示と、選択の解除（全部の流れを見る）を常に出す */}
         {partial && <PartialNotice govId={gov} year={file.year} basis={file.basis} />}
 
+        {!(file.basis === 'settlement' && kanOnly && view === 'general') && (
         <div className="mb-2 flex min-h-8 flex-wrap items-center gap-2 text-sm">
           {simple ? (
             kanOnly && breakdown ? (
@@ -629,31 +632,45 @@ function LocalGovContent() {
             </span>
           )}
         </div>
+        )}
 
-        <div className="overflow-x-auto rounded-2xl bg-card p-2 shadow-soft">
-          {shown && (
-            <LocalSankeyChart
-              display={shown}
-              size={isNarrow ? 'narrow' : landscapePhone ? 'medium' : 'wide'}
-              simple={simple}
-              deltas={deltas}
-              // かんたんの図で押したら、くわしくの図でその箱を選ぶ
-              onSelect={id => (simple ? openDetail(id) : setQuery({ sel: id === selectedId ? null : id }))}
-            />
-          )}
-        </div>
+        {file.basis === 'settlement' && kanOnly && view === 'general' ? (
+          <SettlementKanOverview file={file} view="general" />
+        ) : (
+          <>
+            <div className="overflow-x-auto rounded-2xl bg-card p-2 shadow-soft">
+              {shown && (
+                <LocalSankeyChart
+                  display={shown}
+                  size={isNarrow ? 'narrow' : landscapePhone ? 'medium' : 'wide'}
+                  simple={simple}
+                  deltas={deltas}
+                  // かんたんの図で押したら、くわしくの図でその箱を選ぶ
+                  onSelect={id => (simple ? openDetail(id) : setQuery({ sel: id === selectedId ? null : id }))}
+                />
+              )}
+            </div>
 
-        {simple && shown && (
-          <div className="mt-3">
-            <SimpleRanking
-              graph={shown.graph}
-              deltas={deltas}
-              previous={previous}
-              previousOnlyIn={previous ? id => previousOnlyKanIn(file, id) : undefined}
-              note={kanOnly ? '名前を押すと、財源の内訳を表で見られます。' : undefined}
-              onSelect={openDetail}
-            />
-          </div>
+            {file.basis === 'settlement' && kanOnly && view === 'all' ? (
+              <div className="mt-3">
+                <SettlementKanOverview file={file} view="all" />
+              </div>
+            ) : (
+              simple &&
+              shown && (
+                <div className="mt-3">
+                  <SimpleRanking
+                    graph={shown.graph}
+                    deltas={deltas}
+                    previous={previous}
+                    previousOnlyIn={previous ? id => previousOnlyKanIn(file, id) : undefined}
+                    note={kanOnly ? '名前を押すと、財源の内訳を表で見られます。' : undefined}
+                    onSelect={openDetail}
+                  />
+                </div>
+              )
+            )}
+          </>
         )}
 
         {/* 補正後: 当初からの増減の表（図の下に折りたたみ。歳出・歳入。2026-11-27 ユーザー決定） */}

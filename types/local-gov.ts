@@ -334,6 +334,17 @@ export interface PreviousOnlyKan {
   pages: { source: string; page: number }[];
 }
 
+/** 決算の歳出節別一覧（款単位の決算でも、審査意見書などから節別合計が取れる自治体用。1円単位） */
+export interface SettlementSetsuRow {
+  /** 'general'（一般会計）または 'special'（特別会計合計）。画面の一般会計／全会計に合わせて集計する */
+  scope: 'general' | 'special';
+  no: number;
+  name: string;
+  amount: Value;
+  previous?: Value;
+  pages: { source: string; page: number }[];
+}
+
 export interface LocalBudgetFile {
   schema_version: typeof LOCAL_GOV_SCHEMA_VERSION;
   gov_id: string;
@@ -348,6 +359,8 @@ export interface LocalBudgetFile {
   rows: MokuRow[];
   /** 決算の歳入（会計 × 款）。決算の行は歳出の目だけなので、歳入はここに持つ */
   revenue_by_kan?: RevenueByKan[];
+  /** 決算の歳出節別（款単位の決算で節別合計だけ取れる場合。scope ごとの合計 = 当該会計の支出済額） */
+  settlement_by_setsu?: SettlementSetsuRow[];
   /**
    * 前年度にだけあった款（当初予算）。本年度は空欄で、款の番号も明細のページもなく、総括表にだけ載るので行にしない
    * （項・目をこしらえない）。前年度の額にだけ使う（R8: 県営埠頭施設整備運営事業特別会計の財産収入 2,530千円）。

@@ -259,6 +259,40 @@ export function validateBudgetFile(file: LocalBudgetFile): ValidationResult {
   });
   if (file.previous_only_kan && file.basis !== 'initial') err('previous_only_kan は当初予算のファイルだけ');
 
+  // 決算の歳出節別一覧（款単位の決算で節別合計だけ取れる場合。scope ごとの合計 = 当該会計の支出済額）
+  if (file.settlement_by_setsu !== undefined) {
+    if (file.basis !== 'settlement') err('settlement_by_setsu は決算のファイルだけ');
+    if (!Array.isArray(file.settlement_by_setsu)) {
+      err('settlement_by_setsu が一覧でない');
+    } else {
+      const seenSetsu = new Set<string>();
+      const byScope = new Map<'general' | 'special', number>();
+      file.settlement_by_setsu.forEach((s, i) => {
+        const where = `settlement_by_setsu[${i}]`;
+        if (s.scope !== 'general' && s.scope !== 'special') {
+          err(`${where}: scope が general・special 以外（${String(s.scope)}）`);
+          return;
+        }
+        if (!Number.isInteger(s.no) || s.no < 1) err(`${where}: 節番号が 1 以上の整数でない`);
+        if (typeof s.name !== 'string' || !s.name) err(`${where}: 節名がない`);
+        const key = `${s.scope}/${s.no}`;
+        if (seenSetsu.has(key)) err(`${where}: ${key} が重複`);
+        seenSetsu.add(key);
+        checkValue(`${where} amount`, s.amount, true);
+        if (s.previous !== undefined) checkValue(`${where} previous`, s.previous, true);
+        if (!Array.isArray(s.pages) || s.pages.length === 0) err(`${where}: 出典のページがない`);
+        byScope.set(s.scope, (byScope.get(s.scope) ?? 0) + (s.amount?.v ?? 0));
+      });
+      const enterpriseIds = new Set(file.accounts.filter(a => a.kind === 'enterprise').map(a => a.id));
+      for (const [scope, sum] of byScope) {
+        const want = file.rows
+          .filter(r => r.side === 'expense' && (scope === 'general' ? r.account === 'general' : r.account !== 'general' && !enterpriseIds.has(r.account)))
+          .reduce((acc, r) => acc + (r.amount.v ?? 0), 0);
+        if (sum !== want) err(`settlement_by_setsu (${scope}): 節の合計 ${sum} ≠ 支出済額の合計 ${want}`);
+      }
+    }
+  }
+
   // 一般財源の中身: 当初予算だけ。行の合計 = total = 一般会計の歳出の目の財源内訳の一般財源の合計。額は 0 以上の整数（円）
   const gf = file.general_fund;
   if (gf) {

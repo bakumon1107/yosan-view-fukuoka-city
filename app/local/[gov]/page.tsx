@@ -29,6 +29,7 @@ import { enterpriseExpense, formatRatio, netTotal, personnelShare } from '@/app/
 import { boxDeltas, initialBoxIds, initialBoxValues, initialGross } from '@/app/lib/local-gov/supplement-diff';
 import { SupplementDiffTable } from '@/client/components/local-gov/SupplementDiffTable';
 import { SettlementKanOverview } from '@/client/components/local-gov/SettlementKanOverview';
+import { LocalFriendlyEntry } from '@/client/components/local-gov/LocalFriendlyEntry';
 import { fundingNotes, sourcesUsed } from '@/app/lib/local-gov/summary';
 import type { LocalGraphView } from '@/app/lib/local-gov/graph';
 import { formatBudgetFromYen } from '@/client/lib/formatBudget';
@@ -251,6 +252,11 @@ function LocalGovContent() {
   // 広い幅では詳細は図の下。図が縦に長い（一般会計で約1,400px）ので、選んだときに自動で動かすと押した箱が画面から消える。
   // 「選択中」の行のボタンを押したときだけ詳細まで動かす
   const detailRef = useRef<HTMLElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const scrollToChart = useCallback(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    chartRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, []);
   // キーボード・読み上げで使う人が図の箱をすべてたどらずに済むよう、フォーカスも詳細へ移す
   const scrollToDetail = useCallback(() => {
     // 動きを減らす設定の人には、なめらかに動かさずに跳ぶ
@@ -383,167 +389,221 @@ function LocalGovContent() {
   );
 
   return (
-    <div className="min-h-screen bg-mirai-surface">
+    <div className="min-h-screen">
       <LocalHeaderSpacer />
       {/* 広い幅では詳細を図の下に置くので、図の幅は選んでも変わらない（横のパネルで図が縮み名前が重なった。2026-11-14 ユーザー決定） */}
       {/* 狭い幅で詳細パネル（画面の下から 45dvh）が出ているときは、図の下端と出典の行がパネルの裏に隠れないよう下に余白を足す */}
-      <main className="px-4 pb-16 pt-4" style={{ paddingBottom: hasDetail && isNarrow ? '50dvh' : undefined }}>
-        <div className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 className="text-xl font-bold">
-            {index.gov.name} {dataset.label}
-            {basisTitle}
-          </h1>
-          <span className="text-sm text-mirai-text-muted">
-            {/* 公営企業会計は全会計の見方に描かない（歳入と歳出が一致しない様式。設計書 3.2）ので、いつも「除く」と示す */}
-            {view === 'enterprise'
-              ? `公営企業会計（${ent?.accounts ?? 0}会計）の支出`
-              : view === 'general'
-                ? '一般会計の歳出'
-                : '全会計の歳出（総計・公営企業会計を除く）'}
-            {file.basis === 'settlement' ? '（支出済額）' : ''}{' '}
-            {formatBudgetFromYen(display?.graph.totals.gross ?? 0)}
+      <main className="mx-auto max-w-[90rem] px-3 pb-16 pt-4 sm:px-6 sm:pt-6" style={{ paddingBottom: hasDetail && isNarrow ? '50dvh' : undefined }}>
+        <header className="mb-4 rounded-3xl border border-mirai-border/60 bg-card/95 p-4 shadow-soft sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full bg-mirai-surface-teal px-2.5 py-0.5 text-xs font-medium text-primary-accent">
+                  公開資料ベース・非公式
+                </span>
+                <span className="text-xs text-mirai-text-muted">
+                  {file.basis === 'settlement'
+                    ? '予算の執行状況・性質別・歳入決算を1円単位で表示'
+                    : 'お金の入り口から使い道までを推計なしでたどれます'}
+                </span>
+              </div>
+              <h1 className="font-rounded text-2xl font-bold tracking-tight sm:text-3xl">
+                {index.gov.name} {dataset.label}
+                {basisTitle}
+              </h1>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/local/${gov}/funds`}
+                className="inline-flex items-center rounded-full border border-mirai-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-primary-accent hover:bg-mirai-surface-teal/60"
+              >
+                基金と財政の指標 →
+              </Link>
+              <Link
+                href={aboutHref()}
+                className="inline-flex items-center rounded-full border border-mirai-border bg-card px-3.5 py-1.5 text-sm font-medium text-mirai-text-muted transition-colors hover:border-primary-accent hover:text-foreground"
+              >
+                データについて
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-xs font-medium text-mirai-text-muted">
+              {/* 公営企業会計は全会計の見方に描かない（歳入と歳出が一致しない様式。設計書 3.2）ので、いつも「除く」と示す */}
+              {view === 'enterprise'
+                ? `公営企業会計（${ent?.accounts ?? 0}会計）の支出`
+                : view === 'general'
+                  ? '一般会計の歳出'
+                  : '全会計の歳出（総計・公営企業会計を除く）'}
+              {file.basis === 'settlement' ? '（支出済額）' : ''}
+            </span>
+            <span className="font-rounded text-2xl font-bold tabular-nums text-primary-accent sm:text-3xl">
+              {formatBudgetFromYen(display?.graph.totals.gross ?? 0)}
+            </span>
             {/* 補正後: 当初からの増減を短く（「当初から」は書かない。2026-11-27 ユーザー: 見出しが長くなる） */}
             {totalDelta !== null && totalDelta !== 0 && (
-              <span className={totalDelta > 0 ? 'text-emerald-700' : 'text-red-700'}>
-                {' '}（補正 {totalDelta > 0 ? '+' : '△'}{formatBudgetFromYen(Math.abs(totalDelta))}）
+              <span className={`text-sm font-semibold tabular-nums ${totalDelta > 0 ? 'text-emerald-700' : 'text-red-700'}`}>
+                （補正 {totalDelta > 0 ? '+' : '△'}
+                {formatBudgetFromYen(Math.abs(totalDelta))}）
               </span>
             )}
             {ent && (
-              <>
-                {' '}（収益的支出 {formatBudgetFromYen(ent.revenueSection)}・資本的支出 {formatBudgetFromYen(ent.capitalSection)}）
-              </>
-            )}
-            {net && (
-              <span title="県の資料に純計の数字はないため、このサイトでの計算です">
-                {' '}・純計 {formatBudgetFromYen(net.net)}（会計間の繰入れ {net.count} 件 {formatBudgetFromYen(net.transfers)} を除く。このサイトの計算）
+              <span className="text-xs text-mirai-text-muted tabular-nums">
+                収益的支出 {formatBudgetFromYen(ent.revenueSection)}・資本的支出 {formatBudgetFromYen(ent.capitalSection)}
               </span>
             )}
-          </span>
-          <Link href={`/local/${gov}/funds`} className="text-sm text-primary-accent underline">
-            基金と財政の指標
-          </Link>
-        </div>
+            {net && (
+              <span className="text-xs text-mirai-text-muted tabular-nums" title="資料に純計の数字はないため、このサイトでの計算です">
+                純計 {formatBudgetFromYen(net.net)}（会計間の繰入れ {net.count} 件 {formatBudgetFromYen(net.transfers)} を除く）
+              </span>
+            )}
+          </div>
 
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          {bases.length > 1 && (
-            <div role="group" aria-label="予算と決算" className="flex overflow-hidden rounded-full border border-mirai-border">
-              {bases.map(({ basis: b, ds }) => (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-mirai-border/40 pt-3.5">
+            {bases.length > 1 && (
+              <div role="group" aria-label="予算と決算" className="inline-flex overflow-hidden rounded-full border border-mirai-border bg-mirai-surface/60 p-0.5">
+                {bases.map(({ basis: b, ds }) => (
+                  <button
+                    key={b}
+                    type="button"
+                    aria-pressed={basis === b}
+                    onClick={() =>
+                      // 補正のない年度を見ているときに補正後を選んだら、年度を外して補正のある最新の年度を開く
+                      b === 'latest' && supplementDatasets(index, file.year).length === 0
+                        ? setQuery({ basis: b, year: null })
+                        : setQuery({ basis: b })
+                    }
+                    className={`rounded-full px-3.5 py-1 text-sm transition-colors ${
+                      basis === b ? 'bg-primary-accent font-bold text-white shadow-sm' : 'text-foreground hover:bg-card/80'
+                    }`}
+                  >
+                    {b === 'latest' ? '補正後予算' : BASIS_LABEL[b]}（{ds.label}）
+                  </button>
+                ))}
+              </div>
+            )}
+            {years.length > 1 && (
+              <select
+                aria-label="年度"
+                value={file.year}
+                onChange={e => setQuery({ year: Number(e.target.value) })}
+                className="rounded-full border border-mirai-border bg-card px-3.5 py-1.5 text-sm"
+              >
+                {years.map(y => (
+                  <option key={y} value={y}>
+                    {index.datasets.find(d => d.year === y && d.basis === dataset.basis)?.label ?? y}
+                  </option>
+                ))}
+              </select>
+            )}
+            {simpleOk && !kanOnly && (
+              <div role="group" aria-label="図の細かさ" className="inline-flex overflow-hidden rounded-full border border-mirai-border bg-mirai-surface/60 p-0.5">
+                {(['simple', 'detail'] as const).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => setQuery({ mode: m })}
+                    className={`rounded-full px-3.5 py-1 text-sm transition-colors ${
+                      mode === m ? 'bg-primary-accent font-bold text-white shadow-sm' : 'text-foreground hover:bg-card/80'
+                    }`}
+                  >
+                    {m === 'simple' ? 'かんたん' : 'くわしく'}
+                  </button>
+                ))}
+              </div>
+            )}
+            {views.length > 1 &&
+              views.map(v => (
                 <button
-                  key={b}
+                  key={v.key}
                   type="button"
-                  aria-pressed={basis === b}
-                  onClick={() =>
-                    // 補正のない年度を見ているときに補正後を選んだら、年度を外して補正のある最新の年度を開く
-                    b === 'latest' && supplementDatasets(index, file.year).length === 0
-                      ? setQuery({ basis: b, year: null })
-                      : setQuery({ basis: b })
-                  }
-                  className={`px-3 py-1 text-sm ${basis === b ? 'bg-primary-accent font-bold text-white' : 'bg-card'}`}
+                  onClick={() => setQuery({ view: v.key })}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+                    view === v.key
+                      ? 'border-primary-accent bg-mirai-surface-teal font-bold text-primary-accent'
+                      : 'border-mirai-border bg-card hover:bg-mirai-surface/70'
+                  }`}
+                  title={`${v.note}${v.caveat ?? ''}`}
                 >
-                  {b === 'latest' ? '補正後予算' : BASIS_LABEL[b]}（{ds.label}）
+                  {v.label}
                 </button>
               ))}
-            </div>
-          )}
-          {years.length > 1 && (
-            <select
-              aria-label="年度"
-              value={file.year}
-              onChange={e => setQuery({ year: Number(e.target.value) })}
-              className="rounded-full border border-mirai-border bg-card px-3 py-1 text-sm"
-            >
-              {years.map(y => (
-                <option key={y} value={y}>
-                  {index.datasets.find(d => d.year === y && d.basis === dataset.basis)?.label ?? y}
-                </option>
-              ))}
-            </select>
-          )}
-          {simpleOk && !kanOnly && (
-          <div role="group" aria-label="図の細かさ" className="flex overflow-hidden rounded-full border border-mirai-border">
-            {(['simple', 'detail'] as const).map(m => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={mode === m}
-                onClick={() => setQuery({ mode: m })}
-                className={`px-3 py-1 text-sm ${mode === m ? 'bg-primary-accent font-bold text-white' : 'bg-card'}`}
-              >
-                {m === 'simple' ? 'かんたん' : 'くわしく'}
-              </button>
-            ))}
           </div>
-          )}
-          {views.length > 1 && views.map(v => (
-            <button
-              key={v.key}
-              type="button"
-              onClick={() => setQuery({ view: v.key })}
-              className={`rounded-full border px-3 py-1 text-sm ${view === v.key ? 'border-primary-accent bg-mirai-surface-teal font-bold' : 'border-mirai-border bg-card'}`}
-              title={`${v.note}${v.caveat ?? ''}`}
-            >
-              {v.label}
-            </button>
-          ))}
-          <span className="text-xs text-mirai-text-muted">
-            {/* 列の並び（「財源 → 款 → …」）はくわしくの図のもの。かんたんの図は列が違い、図の上に自分の列を書くので、
-                断り（総計・支出済額など）だけを出す。その後の断り書き（公営企業会計・歳入の資料）はどちらにも出す */}
-            {lead}
-            {view === 'all' && file.basis === 'initial' && (
-              <>
-                。公営企業会計は含みません
-                {enterpriseOk && (
-                  <>
-                    （
-                    <button type="button" className="text-primary-accent underline" onClick={() => setQuery({ view: 'enterprise' })}>
-                      公営企業会計の見方
-                    </button>
-                    ）
-                  </>
-                )}
-                {'。国庫支出金・地方債（県債・市債など）の額が一般会計の見方の財源と違うのは、全会計の分であることと、' +
-                  '歳出の財源内訳の区分（国庫支出金・地方債・その他・一般財源）が歳入の款の区分と一致しないためです'}
-              </>
-            )}
-            {view === 'enterprise' &&
-              '。収益的収支（毎年の営業）と資本的収支（施設の建設・借金の返済）に分かれます。資本的収支の不足は、会計の中に留保した資金などで' +
-                '埋めます（予算書の第4条の補填財源）。収入には一般会計からの負担金・補助金を含みます（全会計の見方と重なります）。' +
-                '予算実施計画は目までなので、説明欄・財源内訳・節はありません'}
-            {/* 財源内訳と歳入の款の違いを調べた年度（当初は general_fund、補正後は composed.funding_notes に説明がある） */}
-            {/* かんたんの3列（財源の色の図）は左の列が歳入の款（財源ではない）なので、「左端の財源は…」の文は出さない。
-                かんたんでも2列の図（補正後など。左の列が財源）には出す */}
-            {/* 決算の図の左の列は部局なので出さない（今の決算のファイルには general_fund も funding_notes もないが、念のため） */}
-            {view !== 'enterprise' && file.basis !== 'settlement' && !(simple && shown?.fundingColors) && (fundingNotes(file).length > 0 || file.general_fund) && (
-              <>
-                {view === 'all'
-                  ? '（調べた内訳は'
-                  : `${lead ? '。' : ''}左端の財源（歳出の財源内訳）は歳入の款の額と一致しません（${file.general_fund ? '「一般財源」の箱を押すと中身を表で見られます。' : ''}調べた内訳は`}
-                <Link href={aboutHref('#funding')} className="text-primary-accent underline">
-                  データについて
-                </Link>
-                ）
-              </>
-            )}
-            {file.basis === 'settlement' && (
-              <>
-                {view === 'all' ? '。公営企業会計は含みません' : ''}
-                {/* 予算のかんたんの図は「歳入の款 → 財源 → 歳出の款」。決算の資料には歳出の財源内訳がなく、同じ形にできない
-                    （設計: かんたんの図を補正後に広げる設計 1章・調査 3章） */}
-                {simple && view === 'general' && !kanOnly && '。決算の資料には歳出の財源の内訳がないため、歳入から財源への流れは描けません（部局 → 款で見せます）'}
-                {kanOnly && '。審査意見書の1円単位の集計から、予算現額に対する執行率・繰越・不用・前年度比・節別（性質）・歳入決算を並べて見られます'}
-                。詳細は
-                <Link href={aboutHref('#revenue')} className="text-primary-accent underline">
-                  データについて
-                </Link>
-              </>
-            )}
-          </span>
-        </div>
+
+          <details className="mt-3 text-xs text-mirai-text-muted">
+            <summary className="cursor-pointer select-none font-medium text-mirai-text-muted hover:text-foreground">
+              読み方のヒント・注記を開く
+            </summary>
+            <p className="mt-1.5 leading-relaxed">
+              {/* 列の並び（「財源 → 款 → …」）はくわしくの図のもの。かんたんの図は列が違い、図の上に自分の列を書くので、
+                  断り（総計・支出済額など）だけを出す。その後の断り書き（公営企業会計・歳入の資料）はどちらにも出す */}
+              {lead}
+              {view === 'all' && file.basis === 'initial' && (
+                <>
+                  。公営企業会計は含みません
+                  {enterpriseOk && (
+                    <>
+                      （
+                      <button type="button" className="text-primary-accent underline" onClick={() => setQuery({ view: 'enterprise' })}>
+                        公営企業会計の見方
+                      </button>
+                      ）
+                    </>
+                  )}
+                  {'。国庫支出金・地方債（県債・市債など）の額が一般会計の見方の財源と違うのは、全会計の分であることと、' +
+                    '歳出の財源内訳の区分（国庫支出金・地方債・その他・一般財源）が歳入の款の区分と一致しないためです'}
+                </>
+              )}
+              {view === 'enterprise' &&
+                '。収益的収支（毎年の営業）と資本的収支（施設の建設・借金の返済）に分かれます。資本的収支の不足は、会計の中に留保した資金などで' +
+                  '埋めます（予算書の第4条の補填財源）。収入には一般会計からの負担金・補助金を含みます（全会計の見方と重なります）。' +
+                  '予算実施計画は目までなので、説明欄・財源内訳・節はありません'}
+              {view !== 'enterprise' && file.basis !== 'settlement' && !(simple && shown?.fundingColors) && (fundingNotes(file).length > 0 || file.general_fund) && (
+                <>
+                  {view === 'all'
+                    ? '（調べた内訳は'
+                    : `${lead ? '。' : ''}左端の財源（歳出の財源内訳）は歳入の款の額と一致しません（${file.general_fund ? '「一般財源」の箱を押すと中身を表で見られます。' : ''}調べた内訳は`}
+                  <Link href={aboutHref('#funding')} className="text-primary-accent underline">
+                    データについて
+                  </Link>
+                  ）
+                </>
+              )}
+              {file.basis === 'settlement' && (
+                <>
+                  {view === 'all' ? '。公営企業会計は含みません' : ''}
+                  {simple && view === 'general' && !kanOnly && '。決算の資料には歳出の財源の内訳がないため、歳入から財源への流れは描けません（部局 → 款で見せます）'}
+                  {kanOnly && '。審査意見書の1円単位の集計から、予算現額に対する執行率・繰越・不用・前年度比・節別（性質）・歳入決算を並べて見られます'}
+                  。詳細は
+                  <Link href={aboutHref('#revenue')} className="text-primary-accent underline">
+                    データについて
+                  </Link>
+                </>
+              )}
+            </p>
+          </details>
+        </header>
+
+        {/* 暮らしのテーマ＆3つの注目ポイント（一般会計の見方で、未選択のときに表示。押すと該当の款を開いて図へ移動） */}
+        {view === 'general' && !selectedId && (
+          <LocalFriendlyEntry
+            file={file}
+            index={index}
+            gov={gov}
+            onSelectKan={id => {
+              if (kanOnly) setQuery({ sel: id });
+              else setQuery({ mode: 'detail', sel: id });
+              scrollToChart();
+            }}
+          />
+        )}
 
         {/* 選択中の表示と、選択の解除（全部の流れを見る）を常に出す */}
         {partial && <PartialNotice govId={gov} year={file.year} basis={file.basis} />}
 
-        <div className="mb-2 flex min-h-8 flex-wrap items-center gap-2 text-sm">
+        <div ref={chartRef} className="mb-2 flex min-h-8 scroll-mt-20 flex-wrap items-center gap-2 text-sm">
           {simple ? (
             kanOnly && breakdown ? (
               <>
@@ -634,7 +694,7 @@ function LocalGovContent() {
           )}
         </div>
 
-        <div className="overflow-x-auto rounded-2xl bg-card p-2 shadow-soft">
+        <div className="overflow-x-auto rounded-3xl border border-mirai-border/60 bg-card p-3 shadow-soft sm:p-5">
           {shown && (
             <LocalSankeyChart
               display={shown}

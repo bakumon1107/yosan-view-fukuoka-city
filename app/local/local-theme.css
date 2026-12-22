@@ -1,0 +1,7 @@
+.local-theme {
+  background: linear-gradient(155deg, #ebf7f3 0%, #faf6ee 52%, #f2f7f0 100%);
+}
+
+.font-rounded {
+  font-family: var(--font-zen-maru), var(--font-noto-sans-jp), -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
